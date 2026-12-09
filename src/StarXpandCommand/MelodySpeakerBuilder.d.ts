@@ -1,8 +1,3 @@
-import { BaseStarXpandCommandBuilder } from './BaseStarXpandCommandBuilder';
-import { StarXpandCommand } from '../../index';
-export declare class MelodySpeakerBuilder extends BaseStarXpandCommandBuilder {
-    _parameters: Map<string, any>;
-    constructor();
-    actionDriveRegisteredSound(parameter: StarXpandCommand.MelodySpeaker.DriveRegisteredSoundParameter): MelodySpeakerBuilder;
-    actionDriveOneTimeSound(soundParameter: StarXpandCommand.MelodySpeaker.DriveOneTimeSoundParameter): MelodySpeakerBuilder;
-}
+import * as _new from "../star-xpand-command/MelodySpeakerBuilder";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.MelodySpeakerBuilder` instead. */
+export import MelodySpeakerBuilder = _new.MelodySpeakerBuilder;

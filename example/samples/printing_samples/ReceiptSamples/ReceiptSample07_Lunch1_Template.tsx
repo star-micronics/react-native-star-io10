@@ -1,16 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CjkCharacterType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CjkCharacterType';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { ImageParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/ImageParameter';
-import { InternationalCharacterType } from 'react-native-star-io10/src/StarXpandCommand/Printer/InternationalCharacterType';
-import { PrinterParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PrinterParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { TextWidthType } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthType';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
-import { TemplateExtensionParameter } from 'react-native-star-io10/src/StarXpandCommand/TemplateExtensionParameter';
 
 export class ReceiptSample07_Lunch1_Template {
     static async createReceiptTemplate(): Promise<string> {
@@ -20,12 +8,12 @@ export class ReceiptSample07_Lunch1_Template {
             new StarXpandCommand.DocumentBuilder()
                 .settingPrintableArea(48.0)
                 .addPrinter(
-                    new PrinterBuilder()
-                        .styleAlignment(Alignment.Center)
-                        .styleCjkCharacterPriority([CjkCharacterType.Japanese])
-                        .styleInternationalCharacter(InternationalCharacterType.Japan)
+                    new StarXpandCommand.PrinterBuilder()
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
+                        .styleCjkCharacterPriority([StarXpandCommand.Printer.CjkCharacterType.Japanese])
+                        .styleInternationalCharacter(StarXpandCommand.Printer.InternationalCharacterType.Japan)
                         .actionPrintImage(
-                            new ImageParameter("logo_01.png", 400)
+                            new StarXpandCommand.Printer.ImageParameter("logo_01.png", 400)
                         )
                         .actionFeedLine(1)
                         .actionPrintText(
@@ -43,7 +31,7 @@ export class ReceiptSample07_Lunch1_Template {
                             "${store_name}\n"
                         )
                         .add(
-                            new PrinterBuilder()
+                            new StarXpandCommand.PrinterBuilder()
                                 .styleLineSpace(3.00)
                                 .actionPrintText(
                                     "${address}"
@@ -53,7 +41,7 @@ export class ReceiptSample07_Lunch1_Template {
                             "\nTEL:${telephone_number}\n" +
                             "登録番号:${registration_number}\n"
                         )
-                        .styleAlignment(Alignment.Left)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                         .actionPrintText(
                             "${datetime}\n" +
                             "レジ:${register_number%04d}" + "    担当:${staff_number%04d}\n" +
@@ -67,29 +55,29 @@ export class ReceiptSample07_Lunch1_Template {
                         )
                         .actionFeedLine(1)
                         .add(
-                            new PrinterBuilder(
-                                new PrinterParameter()
+                            new StarXpandCommand.PrinterBuilder(
+                                new StarXpandCommand.Printer.PrinterParameter()
                                     .setTemplateExtension(
-                                        new TemplateExtensionParameter()
+                                        new StarXpandCommand.TemplateExtensionParameter()
                                             .setEnableArrayFieldData(true)
                                     )
                             )
                                 .actionPrintText(
                                     "${item_list.name}\n",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             16,
-                                            new TextWidthParameter()
-                                                .setWidthType(TextWidthType.Full)
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                         )
                                 )
                                 .actionPrintText(
                                     "\\${item_list.unit_price}  ${item_list.number_of_items}点  \\${item_list.price}\n",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             32,
-                                            new TextWidthParameter()
-                                                .setAlignment(TextAlignment.Right)
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                         )
                                 )
                         )
@@ -101,11 +89,11 @@ export class ReceiptSample07_Lunch1_Template {
                         )
                         .actionPrintText(
                             "${total_number_of_items}点  \\${subtotal_price}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     28,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionFeed(2.0)
@@ -115,11 +103,11 @@ export class ReceiptSample07_Lunch1_Template {
                         .styleBold(true)
                         .actionPrintText(
                             "\\${total_price}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     28,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .styleBold(false)
@@ -128,11 +116,11 @@ export class ReceiptSample07_Lunch1_Template {
                         )
                         .actionPrintText(
                             "\\${total_tax})\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     21,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -140,11 +128,11 @@ export class ReceiptSample07_Lunch1_Template {
                         )
                         .actionPrintText(
                             "\\${tax_rate_10_target})\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     20,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -152,11 +140,11 @@ export class ReceiptSample07_Lunch1_Template {
                         )
                         .actionPrintText(
                             "\\${tax_rate_10_tax})\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     20,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -164,20 +152,20 @@ export class ReceiptSample07_Lunch1_Template {
                         )
                         .actionPrintText(
                             "${payment_method}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     10,
-                                    new TextWidthParameter()
-                                        .setWidthType(TextWidthType.Full)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                 )
                         )
                         .actionPrintText(
                             "\\${payment_amount})\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     11,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -185,11 +173,11 @@ export class ReceiptSample07_Lunch1_Template {
                         )
                         .actionPrintText(
                             "\\${deposit_amount}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     24,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -198,25 +186,25 @@ export class ReceiptSample07_Lunch1_Template {
                         .styleBold(true)
                         .actionPrintText(
                             "\\${change_amount}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     26,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
-                        .styleAlignment(Alignment.Center)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                         .styleBold(false)
                         .actionFeed(2.0)
                         .actionPrintText(
                             "上記正に領収いたしました\n"
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Left)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                         .actionPrintText(
                             "${note}\n"
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

@@ -26,6 +26,7 @@ class StarIO10ErrorWrapper internal constructor(context: ReactApplicationContext
             is StarIO10UnsupportedModelException -> "UnsupportedModel"
             is StarIO10AuthenticationException -> "Authentication"
             is StarIO10ServerCommunicationException -> "ServerCommunication"
+            is StarIO10MemoryAllocationFailedException -> "MemoryAllocationFailed"
             else -> {
                 // StarIO10ExceptionでないそのExceptionはそのままThrowする
                 if (instance is Exception) {

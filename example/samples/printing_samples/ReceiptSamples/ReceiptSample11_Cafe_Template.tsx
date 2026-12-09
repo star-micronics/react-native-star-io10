@@ -1,19 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { PageModeBuilder } from 'react-native-star-io10/src/StarXpandCommand/PageModeBuilder';
-import { CjkCharacterType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CjkCharacterType';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { InternationalCharacterType } from 'react-native-star-io10/src/StarXpandCommand/Printer/InternationalCharacterType';
-import { PageModeAreaParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeAreaParameter';
-import { PageModeImageParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeImageParameter';
-import { PageModePrintDirection } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModePrintDirection';
-import { PageModeRectangleParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeRectangleParameter';
-import { PageModeRuledLineParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeRuledLineParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { TextWidthType } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthType';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
 
 export class ReceiptSample11_Cafe_Template {
     static async createReceiptTemplate(): Promise<string> {
@@ -23,15 +8,15 @@ export class ReceiptSample11_Cafe_Template {
             new StarXpandCommand.DocumentBuilder()
                 .settingPrintableArea(48.0)
                 .addPrinter(
-                    new PrinterBuilder()
-                        .styleCjkCharacterPriority([CjkCharacterType.Japanese])
-                        .styleInternationalCharacter(InternationalCharacterType.Japan)
+                    new StarXpandCommand.PrinterBuilder()
+                        .styleCjkCharacterPriority([StarXpandCommand.Printer.CjkCharacterType.Japanese])
+                        .styleInternationalCharacter(StarXpandCommand.Printer.InternationalCharacterType.Japan)
                         .addPageMode(
-                            new PageModeAreaParameter(48.0, 120.0),
-                            new PageModeBuilder()
-                                .actionPrintRectangle(new PageModeRectangleParameter(0.0, 0.0, 48.0, 120.0)) // 外枠
-                                .actionPrintRectangle(new PageModeRectangleParameter(5.0, 5.0, 16.0, 13.0)) // 収入印紙
-                                .stylePrintDirection(PageModePrintDirection.TopToBottom)
+                            new StarXpandCommand.Printer.PageModeAreaParameter(48.0, 120.0),
+                            new StarXpandCommand.PageModeBuilder()
+                                .actionPrintRectangle(new StarXpandCommand.Printer.PageModeRectangleParameter(0.0, 0.0, 48.0, 120.0)) // 外枠
+                                .actionPrintRectangle(new StarXpandCommand.Printer.PageModeRectangleParameter(5.0, 5.0, 16.0, 13.0)) // 収入印紙
+                                .stylePrintDirection(StarXpandCommand.Printer.PageModePrintDirection.TopToBottom)
                                 .styleHorizontalPositionTo(7.0)
                                 .styleVerticalPositionTo(30.0)
                                 .actionPrintText(
@@ -45,16 +30,16 @@ export class ReceiptSample11_Cafe_Template {
                                 .styleHorizontalPositionTo(0.0)
                                 .styleVerticalPositionTo(5.0)
                                 .add(
-                                    new PageModeBuilder()
-                                        .styleMagnification(new MagnificationParameter(2, 2))
+                                    new StarXpandCommand.PageModeBuilder()
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                         .actionPrintText(
                                             "領　収　証",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     19, // 20文字入りますが、中心位置の都合上19としています。
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
-                                                        .setWidthType(TextWidthType.Full)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
+                                                        .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                                 )
                                         )
                                 )
@@ -66,28 +51,28 @@ export class ReceiptSample11_Cafe_Template {
                                 .styleHorizontalPositionTo(80.0)
                                 .styleVerticalPositionTo(6.0)
                                 .add(
-                                    new PageModeBuilder()
-                                        .styleMagnification(new MagnificationParameter(2, 1))
+                                    new StarXpandCommand.PageModeBuilder()
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 1))
                                         .actionPrintText(
                                             "${year%04d}"
                                         )
-                                        .styleMagnification(new MagnificationParameter(1, 1))
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                         .actionPrintText(
                                             "年"
                                         )
-                                        .styleMagnification(new MagnificationParameter(2, 1))
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 1))
                                         .actionPrintText(
                                             "${month%02d}"
                                         )
-                                        .styleMagnification(new MagnificationParameter(1, 1))
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                         .actionPrintText(
                                             "月"
                                         )
-                                        .styleMagnification(new MagnificationParameter(2, 1))
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 1))
                                         .actionPrintText(
                                             "${day%02d}"
                                         )
-                                        .styleMagnification(new MagnificationParameter(1, 1))
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                         .actionPrintText(
                                             "日"
                                         )
@@ -95,22 +80,22 @@ export class ReceiptSample11_Cafe_Template {
                                 .styleHorizontalPositionTo(4.0)
                                 .styleVerticalPositionTo(12.0)
                                 .add(
-                                    new PageModeBuilder()
-                                        .styleMagnification(new MagnificationParameter(2, 2))
+                                    new StarXpandCommand.PageModeBuilder()
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                         .actionPrintText(
                                             "${name}",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     7,
-                                                    new TextWidthParameter()
-                                                        .setWidthType(TextWidthType.Full)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                                 )
                                         )
                                         .actionPrintText(
                                             "様"
                                         )
                                         .actionPrintRuledLine(
-                                            new PageModeRuledLineParameter(4.0, 16.0, 53.0, 16.0)
+                                            new StarXpandCommand.Printer.PageModeRuledLineParameter(4.0, 16.0, 53.0, 16.0)
                                                 .setThickness(0.2)
                                         )
                                 )
@@ -121,30 +106,30 @@ export class ReceiptSample11_Cafe_Template {
                                 )
                                 .actionPrintText(
                                     "${description}",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             12,
-                                            new TextWidthParameter()
-                                                .setWidthType(TextWidthType.Full)
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                         )
                                 )
                                 .styleHorizontalPositionTo(20.0)
                                 .styleVerticalPositionTo(20.0)
                                 .add(
-                                    new PageModeBuilder()
-                                        .styleMagnification(new MagnificationParameter(2, 2))
+                                    new StarXpandCommand.PageModeBuilder()
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                         .actionPrintText(
                                             "金${price}円",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     9,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Right)
-                                                        .setWidthType(TextWidthType.Full)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
+                                                        .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                                 )
                                         )
                                         .actionPrintRuledLine(
-                                            new PageModeRuledLineParameter(20.0, 24.0, 75.0, 24.0)
+                                            new StarXpandCommand.Printer.PageModeRuledLineParameter(20.0, 24.0, 75.0, 24.0)
                                                 .setThickness(0.2)
                                         )
                                 )
@@ -160,11 +145,11 @@ export class ReceiptSample11_Cafe_Template {
                                 )
                                 .actionPrintText(
                                     "\\${excluding_tax})",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             15,
-                                            new TextWidthParameter()
-                                                .setAlignment(TextAlignment.Right
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Right
                                                 )
                                         )
                                 )
@@ -175,46 +160,46 @@ export class ReceiptSample11_Cafe_Template {
                                 )
                                 .actionPrintText(
                                     "\\${tax})",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             15,
-                                            new TextWidthParameter()
-                                                .setAlignment(TextAlignment.Right)
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                         )
                                 )
-                                .actionPrintImage(new PageModeImageParameter("cafe_template_coffee_cup.png", 65.0, 27.0, 80))
+                                .actionPrintImage(new StarXpandCommand.Printer.PageModeImageParameter("cafe_template_coffee_cup.png", 65.0, 27.0, 80))
                                 .addPageMode(
-                                    new PageModeAreaParameter(8.0, 30.0)
+                                    new StarXpandCommand.Printer.PageModeAreaParameter(8.0, 30.0)
                                         .setX(11.0)
                                         .setY(76.0),
-                                    new PageModeBuilder()
+                                    new StarXpandCommand.PageModeBuilder()
                                         .styleHorizontalPositionTo(0.0)
                                         .actionPrintText(
                                             "${store_name}\n"
                                         )
                                 )
                                 .addPageMode(
-                                    new PageModeAreaParameter(10.0, 44.0)
+                                    new StarXpandCommand.Printer.PageModeAreaParameter(10.0, 44.0)
                                         .setX(0.0)
                                         .setY(62.0),
-                                    new PageModeBuilder()
+                                    new StarXpandCommand.PageModeBuilder()
                                         .styleHorizontalPositionTo(0.0)
                                         .actionPrintText(
                                             "${address}\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     29, // 全角文字を考慮する必要
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .actionPrintText(
                                             "TEL ${telephone_number}\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     29,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                 )
@@ -224,7 +209,7 @@ export class ReceiptSample11_Cafe_Template {
                                     "印"
                                 )
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

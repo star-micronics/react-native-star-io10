@@ -16,7 +16,8 @@ import {
     InterfaceType,
     StarConnectionSettings,
     StarXpandCommand,
-    StarPrinter
+    StarPrinter,
+    Options
 } from 'react-native-star-io10';
 
 export default function App() {
@@ -25,7 +26,18 @@ export default function App() {
     const [identifier, setIdentifier] = useState("00:11:62:00:00:00");
     const [statusText, setStatusText] = useState('\n');
 
+    function _appendStatusText(text: string) {
+        setStatusText((previous) => previous + text);
+    }
+
+    function _currentTimeText(): string {
+        // HH:mm:ss
+        return new Date().toTimeString().slice(0, 8);
+    }
+
     async function _onPressPrintButton() {
+        setStatusText('');
+
         var settings = new StarConnectionSettings();
         settings.interfaceType = interfaceType;
         settings.identifier = identifier;
@@ -55,21 +67,42 @@ export default function App() {
 
         var printer = new StarPrinter(settings);
 
+        printer.printProgressDelegate.onPrintProgress = (step, requestId) => {
+            console.log(`Progress: ${step} (${requestId})`);
+            _appendStatusText(`Progress: ${step} (${requestId})\n`);
+        };
+        printer.printProgressDelegate.onWaitingForPrinterReady = (requestId, status) => {
+            // Notified when the printer is holding paper. Printing resumes after the paper is removed.
+            console.log(`Waiting for Printer Ready: (${requestId}) paperPresent=${status.detail.paperPresent}`);
+            _appendStatusText(`Waiting for Printer Ready: (${requestId}) paperPresent=${status.detail.paperPresent}\n`);
+        };
+        printer.printProgressDelegate.onPrintError = (step, requestId, error) => {
+            console.log(`Print Error: ${step} (${requestId}) ${String(error)}`);
+            _appendStatusText(`Print Error: ${step} (${requestId}) ${String(error)}\n`);
+        };
+
         try {
             await printer.open();
             
+            var drawerOptions = new Options.PrintOptions();
+            drawerOptions.enableCheckStatus = false;
+            drawerOptions.requestId = `drawer-${_currentTimeText()}`;
+
             var commands = await _createDrawerCommand();
-            await printer.print(commands);
+            await printer.print(commands, drawerOptions);
+
+            var printerOptions = new Options.PrintOptions();
+            printerOptions.requestId = `receipt-${_currentTimeText()}`;
 
             commands = await _createPrinterCommand();
-            await printer.print(commands);
+            await printer.print(commands, printerOptions);
 
-            setStatusText(statusText + `Success\n`);
+            _appendStatusText(`\nSuccess\n`);
             console.log(`Success`);
         }
         catch (error) {
             console.log(`Error: ${String(error)}`);
-            setStatusText(statusText + `Error: ${String(error)}\n\n`);
+            _appendStatusText(`\nError: ${String(error)}\n\n`);
         }
         finally {
             await printer.close();

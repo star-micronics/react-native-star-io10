@@ -1,7 +1,3 @@
-export declare class MagnificationParameter {
-    private _width;
-    private _height;
-    get width(): number;
-    get height(): number;
-    constructor(width: number, height: number);
-}
+import * as _new from "../star-xpand-command/MagnificationParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.MagnificationParameter` instead. */
+export import MagnificationParameter = _new.MagnificationParameter;

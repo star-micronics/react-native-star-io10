@@ -1,7 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
 
 export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel_Template {
     static async createFoodDeliveryLabel(): Promise<string> {
@@ -16,7 +13,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel_Template {
         .add(
             new StarXpandCommand.PrinterBuilder()
                 .styleBold(true)
-                .styleMagnification(new MagnificationParameter(3, 3))
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(3, 3))
                 .actionPrintText(
                     "${store_name}\n"
                 )
@@ -28,7 +25,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel_Template {
                         )
                 )
         )
-        .styleAlignment(Alignment.Center)
+        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
         .actionPrintText(
             "Placed at ${time}\n"
         )
@@ -42,7 +39,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel_Template {
         .add(
             new StarXpandCommand.PrinterBuilder()
                 .styleBold(true)
-                .styleMagnification(new MagnificationParameter(2, 2))
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                 .actionPrintText(
                     "${order_types}\n"
                 )
@@ -127,7 +124,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel_Template {
         .actionPrintText(
             "${note}\n"
         )
-        .actionCut(CutType.Partial)
+        .actionCut(StarXpandCommand.Printer.CutType.Partial)
         )
         );
 

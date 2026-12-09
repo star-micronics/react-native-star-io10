@@ -35,7 +35,7 @@ android {
         minSdkVersion 26
         targetSdkVersion getExtOrIntegerDefault('targetSdkVersion')
         versionCode 1
-        versionName "1.14.0"
+        versionName "1.15.0"
     }
 
     buildTypes {

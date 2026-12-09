@@ -1,17 +1,3 @@
-export declare class PageModeImageParameter {
-    private _source;
-    private _x;
-    private _y;
-    private _width;
-    private _effectDiffusion;
-    private _threshold;
-    get source(): string;
-    get x(): number;
-    get y(): number;
-    get width(): number;
-    get effectDiffusion(): boolean;
-    get threshold(): number;
-    constructor(source: string, x: number, y: number, width: number);
-    setEffectDiffusion(effectDiffusion: boolean): PageModeImageParameter;
-    setThreshold(threshold: number): PageModeImageParameter;
-}
+import * as _new from "../../star-xpand-command/printer/PageModeImageParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Printer.PageModeImageParameter` instead. */
+export import PageModeImageParameter = _new.PageModeImageParameter;

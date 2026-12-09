@@ -1,11 +1,3 @@
-export declare enum Pdf417Level {
-    Ecc0 = "Ecc0",
-    Ecc1 = "Ecc1",
-    Ecc2 = "Ecc2",
-    Ecc3 = "Ecc3",
-    Ecc4 = "Ecc4",
-    Ecc5 = "Ecc5",
-    Ecc6 = "Ecc6",
-    Ecc7 = "Ecc7",
-    Ecc8 = "Ecc8"
-}
+import * as _new from "../../star-xpand-command/printer/Pdf417Level";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Printer.Pdf417Level` instead. */
+export import Pdf417Level = _new.Pdf417Level;

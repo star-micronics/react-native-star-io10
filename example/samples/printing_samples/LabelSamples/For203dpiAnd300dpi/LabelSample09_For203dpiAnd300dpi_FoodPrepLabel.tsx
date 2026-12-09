@@ -1,8 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { RuledLineParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/RuledLineParameter';
 
 export class LabelSample09_FoodPrepLabel {
     static async createFoodPrepLabel(): Promise<string> {
@@ -14,20 +10,20 @@ export class LabelSample09_FoodPrepLabel {
             new StarXpandCommand.PrinterBuilder()
                 .add(
                     new StarXpandCommand.PrinterBuilder()
-                        .styleAlignment(Alignment.Right)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Right)
                         .styleBold(true)
-                        .styleMagnification(new MagnificationParameter(2, 2))
+                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                         .actionPrintText(
                             "WEDNESDAY\n"
                         )
                 )
-                .styleAlignment(Alignment.Left)
+                .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                 .actionPrintText(
                     "Product\n"
                 )
                 .add(
                     new StarXpandCommand.PrinterBuilder()
-                        .styleMagnification(new MagnificationParameter(2, 2))
+                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                         .actionPrintText(
                             "Lettuce\n"
                         )
@@ -37,7 +33,7 @@ export class LabelSample09_FoodPrepLabel {
                 )
                 .add(
                     new StarXpandCommand.PrinterBuilder()
-                        .styleMagnification(new MagnificationParameter(2, 2))
+                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                         .actionPrintText(
                             "3/24/2021\n"
                         )
@@ -47,18 +43,18 @@ export class LabelSample09_FoodPrepLabel {
                 )
                 .add(
                     new StarXpandCommand.PrinterBuilder()
-                        .styleMagnification(new MagnificationParameter(2, 2))
+                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                         .actionPrintText(
                             "3/25/2021\n"
                         )
                 )
                 .actionPrintRuledLine(
-                    new RuledLineParameter(48.0)
+                    new StarXpandCommand.Printer.RuledLineParameter(48.0)
                 )
                 .actionPrintText(
                     "User: A. Star   Manager: M. Star\n"
                 )
-                .actionCut(CutType.Partial)
+                .actionCut(StarXpandCommand.Printer.CutType.Partial)
         )
         );
         

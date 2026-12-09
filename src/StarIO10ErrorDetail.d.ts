@@ -1,7 +1,3 @@
-import { InterfaceType } from './InterfaceType';
-import { StarIO10Error } from './StarIO10Error';
-export declare class StarIO10ErrorDetail {
-    private _autoSwitchInterfaceOpenErrors;
-    get autoSwitchInterfaceOpenErrors(): Map<InterfaceType, StarIO10Error | undefined> | undefined;
-    constructor(openErrors?: Map<InterfaceType, StarIO10Error | undefined> | undefined);
-}
+import * as _new from "./star-io10-error/StarIO10ErrorDetail";
+/** @deprecated Import `StarIO10ErrorDetail` from 'react-native-star-io10' instead. */
+export import StarIO10ErrorDetail = _new.StarIO10ErrorDetail;

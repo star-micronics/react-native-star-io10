@@ -1,14 +1,3 @@
-import { StarPrinterInformationLan } from './StarPrinterInformationLan';
-import { StarPrinterInformationBluetooth } from './StarPrinterInformationBluetooth';
-import { StarPrinterInformationBluetoothLE } from './StarPrinterInformationBluetoothLE';
-import { StarPrinterInformationUsb } from './StarPrinterInformationUsb';
-export declare class StarPrinterInformationDetail {
-    _lan: StarPrinterInformationLan;
-    _bluetooth: StarPrinterInformationBluetooth;
-    _bluetoothLE: StarPrinterInformationBluetoothLE;
-    _usb: StarPrinterInformationUsb;
-    get lan(): StarPrinterInformationLan;
-    get bluetooth(): StarPrinterInformationBluetooth;
-    get bluetoothLE(): StarPrinterInformationBluetoothLE;
-    get usb(): StarPrinterInformationUsb;
-}
+import * as _new from "./star-printer-information/StarPrinterInformationDetail";
+/** @deprecated Import `StarPrinterInformationDetail` from 'react-native-star-io10' instead. */
+export import StarPrinterInformationDetail = _new.StarPrinterInformationDetail;

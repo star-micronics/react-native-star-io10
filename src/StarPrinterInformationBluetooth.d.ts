@@ -1,10 +1,3 @@
-export declare class StarPrinterInformationBluetooth {
-    _portName: string | undefined;
-    _serialNumber: string | undefined;
-    _address: string | undefined;
-    _deviceName: string | undefined;
-    get portName(): string | undefined;
-    get serialNumber(): string | undefined;
-    get address(): string | undefined;
-    get deviceName(): string | undefined;
-}
+import * as _new from "./star-printer-information/StarPrinterInformationBluetooth";
+/** @deprecated Import `StarPrinterInformationBluetooth` from 'react-native-star-io10' instead. */
+export import StarPrinterInformationBluetooth = _new.StarPrinterInformationBluetooth;

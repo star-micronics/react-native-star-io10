@@ -1,10 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { RuledLineParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/RuledLineParameter';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
 
 export class LabelSample08_For203dpiAnd300dpi_NutritionFactsLabel_Template {
     static async createNutritionFactsLabel(): Promise<string> {
@@ -19,15 +13,15 @@ export class LabelSample08_For203dpiAnd300dpi_NutritionFactsLabel_Template {
             new StarXpandCommand.PrinterBuilder()
         .add(
             new StarXpandCommand.PrinterBuilder()
-                .styleAlignment(Alignment.Center)
-                .styleMagnification(new MagnificationParameter(3, 3))
+                .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(3, 3))
                 .actionPrintText(
                     "Nutrition Facts\n"
                 )
         )
-        .styleAlignment(Alignment.Left)
+        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
         .actionPrintRuledLine(
-            new RuledLineParameter(72.0)
+            new StarXpandCommand.Printer.RuledLineParameter(72.0)
                 .setThickness(0.1)
         )
         .actionPrintText(
@@ -41,32 +35,32 @@ export class LabelSample08_For203dpiAnd300dpi_NutritionFactsLabel_Template {
                 )
                 .actionPrintText(
                     "${serving_size}",
-                    new TextParameter()
+                    new StarXpandCommand.Printer.TextParameter()
                         .setWidth(
                             36,
-                            new TextWidthParameter()
+                            new StarXpandCommand.Printer.TextWidthParameter()
                                 .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                         )
                 )
                 .actionPrintRuledLine(
-                    new RuledLineParameter(72.0)
+                    new StarXpandCommand.Printer.RuledLineParameter(72.0)
                         .setThickness(4.0)
                 )
                 .actionPrintText(
                     "Amount per serving\n"
                 )
-                .styleMagnification(new MagnificationParameter(3, 3))
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(3, 3))
                 .actionPrintText(
                     "${amount_per_serving}\n"
                 )
         )
         .actionPrintRuledLine(
-            new RuledLineParameter(72.0)
+            new StarXpandCommand.Printer.RuledLineParameter(72.0)
                 .setThickness(2.0)
         )
         .add(
             new StarXpandCommand.PrinterBuilder()
-                .styleAlignment(Alignment.Right)
+                .styleAlignment(StarXpandCommand.Printer.Alignment.Right)
                 .styleBold(true)
                 .actionPrintText(
                     "% Daily Value*\n"
@@ -81,7 +75,7 @@ export class LabelSample08_For203dpiAnd300dpi_NutritionFactsLabel_Template {
                     )
             )
                 .actionPrintRuledLine(
-                    new RuledLineParameter(72.0)
+                    new StarXpandCommand.Printer.RuledLineParameter(72.0)
                         .setThickness(0.1)
                 )
                 .actionPrintText(
@@ -100,7 +94,7 @@ export class LabelSample08_For203dpiAnd300dpi_NutritionFactsLabel_Template {
                 )
         )
         .actionPrintRuledLine(
-            new RuledLineParameter(72.0)
+            new StarXpandCommand.Printer.RuledLineParameter(72.0)
                 .setThickness(4.0)
         )
         .add(
@@ -126,7 +120,7 @@ export class LabelSample08_For203dpiAnd300dpi_NutritionFactsLabel_Template {
                         )
                 )
                 .actionPrintRuledLine(
-                    new RuledLineParameter(72.0)
+                    new StarXpandCommand.Printer.RuledLineParameter(72.0)
                         .setThickness(0.1)
                 )
         )
@@ -134,7 +128,7 @@ export class LabelSample08_For203dpiAnd300dpi_NutritionFactsLabel_Template {
             "* The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.\n" +
                     "↑ One Serving adds 17g of sugar to your diet and represents 34% of the daily value for addded sugars.\n"
         )
-        .actionCut(CutType.Partial)
+        .actionCut(StarXpandCommand.Printer.CutType.Partial)
         )
         );
         

@@ -29,7 +29,7 @@ Please refer [here](DIAG_INFO.md) for details.
 
 | Platform | Version | Arch | Test Environment[*3](#TestEnvironment) |
 | --- | --- | --- | --- |
-| iOS | iOS 15.1 or later | Device: arm64<br> Simulator: x86_64, arm64 | Xcode 26.4 |
+| iOS | iOS 15.1 or later | Device: arm64<br> Simulator: x86_64, arm64 | Xcode 27.0 |
 | Android | Android 8.0 or later[*1](#AndroidBle) [*2](#OsVersion) | arm64-v8a, armeabi-v7a, x86, x86_64 | Gradle 9.4.1, AGP 9.2.1 |
 
 <a id="AndroidBle"></a>*1 The Bluetooth Low Energy interface is only supported on Android 12.0 and later.<br>
@@ -239,6 +239,16 @@ When using Bluetooth Low Energy communication, pairing is required.
 For pairing instructions, please refer to [here](https://star-m.jp/products/s_print/sdk/react-native-star-io10/manual/en/pairing.html).
 
 Please note that if the Android device is in silent mode, pairing may not be performed correctly. Please disable silent mode when performing pairing.
+
+#### 5. When shrinking, obfuscating, and optimizing your app
+
+If you set `minifyEnabled` to `true` in `android/app/build.gradle` (e.g. by setting `enableProguardInReleaseBuilds` to `true`), the StarIO10 functions may not work correctly.  
+Add the following settings to the `android/app/proguard-rules.pro` file to exclude the StarIO10 packages.
+
+```
+-keep class com.starmicronics.stario10.** { *; }
+-keep class com.starmicronics.starlogger.** { *; }
+```
 
 ## Limitations
 

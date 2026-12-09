@@ -119,6 +119,23 @@ RCT_REMAP_METHOD(activateDisplayDelegate,
     printer.displayDelegate = self;
 }
 
+RCT_REMAP_METHOD(activatePrintProgressDelegate,
+                 activatePrintProgressDelegateWithObjectIdentifier:(nonnull NSString *)objID
+                 resolver:(RCTPromiseResolveBlock)resolve
+                 rejecter:(RCTPromiseRejectBlock)reject)
+{
+    STARIO10StarPrinter *printer = [_objManager getObject:objID];
+    
+    if (printer == nil) {
+        reject(@"Error", @"Fail to get object.", nil);
+        return;
+    }
+    
+    printer.printProgressDelegate = self;
+    
+    resolve(nil);
+}
+
 #pragma mark -
 
 RCT_REMAP_METHOD(getModel,
@@ -190,12 +207,14 @@ RCT_REMAP_METHOD(open,
     
     STARIO10InterfaceType nativeInterfaceType = [StarIO10ValueConverter toInterfaceType:interfaceType];
     
-    printer.openTimeout = openTimeout.integerValue;
     printer.connectionSettings.identifier = identifier;
     printer.connectionSettings.interfaceType = nativeInterfaceType;
     printer.connectionSettings.autoSwitchInterface = autoSwitchInterface;
 
-    [printer openWithCompletion:^(NSError *error) {
+    STARIO10OpenOptions *options = [[STARIO10OpenOptions alloc] init];
+    options.timeout = openTimeout.integerValue;
+
+    [printer openWithOptions:options completion:^(NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -259,6 +278,8 @@ RCT_REMAP_METHOD(printRawData,
                  printRawDataWithObjectIdentifier:(nonnull NSString *)objID
                  dataArray:(nonnull NSArray<NSNumber *> *)dataArray
                  printTimeout:(nonnull NSNumber *)printTimeout
+                 enableCheckStatus:(BOOL)enableCheckStatus
+                 requestId:(nullable NSString *)requestId
                  resolver:(RCTPromiseResolveBlock)resolve
                  rejecter:(RCTPromiseRejectBlock)reject)
 {
@@ -271,9 +292,12 @@ RCT_REMAP_METHOD(printRawData,
     
     NSData *data = [StarIO10ValueConverter toData:dataArray];
     
-    printer.printTimeout = printTimeout.integerValue;
-    
-    [printer printWithRaw:data completion:^(NSError *error) {
+    STARIO10PrintOptions *options = [[STARIO10PrintOptions alloc] init];
+    options.timeout = printTimeout.integerValue;
+    options.enableCheckStatus = enableCheckStatus;
+    options.requestId = requestId;
+
+    [printer printWithRaw:data options:options completion:^(NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -288,6 +312,8 @@ RCT_REMAP_METHOD(print,
                  code:(nonnull NSString *)code
                  template:(nullable NSString *)template
                  printTimeout:(nonnull NSNumber *)printTimeout
+                 enableCheckStatus:(BOOL)enableCheckStatus
+                 requestId:(nullable NSString *)requestId
                  resolver:(RCTPromiseResolveBlock)resolve
                  rejecter:(RCTPromiseRejectBlock)reject)
 {
@@ -298,10 +324,13 @@ RCT_REMAP_METHOD(print,
         return;
     }
     
-    printer.template = template;
-    printer.printTimeout = printTimeout.integerValue;
+    STARIO10PrintOptions *options = [[STARIO10PrintOptions alloc] init];
+    options.template = template;
+    options.timeout = printTimeout.integerValue;
+    options.enableCheckStatus = enableCheckStatus;
+    options.requestId = requestId;
 
-    [printer printWithCommand:code completion:^(NSError *error) {
+    [printer printWithCommand:code options:options completion:^(NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -329,14 +358,15 @@ RCT_REMAP_METHOD(spoolPrint,
         return;
     }
     
-    printer.template = template;
-    printer.printTimeout = printTimeout.integerValue;
+    STARIO10SpoolPrintOptions *options = [[STARIO10SpoolPrintOptions alloc] init];
+    options.template = template;
+    options.timeout = printTimeout.integerValue;
 
     STARIO10StarSpoolJobSettings *jobSettings = [[STARIO10StarSpoolJobSettings alloc] initWithIsRetryEnabled:isRetryEnabled
                                                                                                      timeout:retryTimeout.integerValue
                                                                                                         note:note];
-        
-    [printer printWithCommand:code starSpoolJobSettings:jobSettings completion:^(NSInteger jobId, NSError *error) {
+
+    [printer printWithCommand:code starSpoolJobSettings:jobSettings options:options completion:^(NSInteger jobId, NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -359,9 +389,10 @@ RCT_REMAP_METHOD(getStatus,
         return;
     }
     
-    printer.getStatusTimeout = getStatusTimeout.integerValue;
-    
-    [printer getStatusWithCompletion:^(STARIO10StarPrinterStatus *status, NSError *error) {
+    STARIO10GetStatusOptions *options = [[STARIO10GetStatusOptions alloc] init];
+    options.timeout = getStatusTimeout.integerValue;
+
+    [printer getStatusWithOptions:options completion:^(STARIO10StarPrinterStatus *status, NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -386,9 +417,10 @@ RCT_REMAP_METHOD(getSpoolJobStatus,
         return;
     }
     
-    printer.getStatusTimeout = getStatusTimeout.integerValue;
-    
-    [printer getSpoolJobStatusWithJobId:jobId.integerValue completion:^(STARIO10StarSpoolJobStatus *status, NSError *error) {
+    STARIO10GetSpoolJobStatusOptions *options = [[STARIO10GetSpoolJobStatusOptions alloc] init];
+    options.timeout = getStatusTimeout.integerValue;
+
+    [printer getSpoolJobStatusWithJobId:jobId.integerValue options:options completion:^(STARIO10StarSpoolJobStatus *status, NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -413,9 +445,10 @@ RCT_REMAP_METHOD(getSpoolJobStatusList,
         return;
     }
     
-    printer.getStatusTimeout = getStatusTimeout.integerValue;
-    
-    [printer getSpoolJobStatusListWithSize:size.integerValue completion:^(NSArray<STARIO10StarSpoolJobStatus *> *statusList, NSError *error) {
+    STARIO10GetSpoolJobStatusListOptions *options = [[STARIO10GetSpoolJobStatusListOptions alloc] init];
+    options.timeout = getStatusTimeout.integerValue;
+
+    [printer getSpoolJobStatusListWithSize:size.integerValue options:options completion:^(NSArray<STARIO10StarSpoolJobStatus *> *statusList, NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -440,9 +473,11 @@ RCT_REMAP_METHOD(getStarConfiguration,
         return;
     }
     
-    printer.starConfigurationTimeout = starConfigurationTimeout.integerValue;
-    
-    [printer getStarConfigurationWithPassword:password completion:^(NSString *starConfig, NSError *error) {
+    STARIO10GetStarConfigurationOptions *options = [[STARIO10GetStarConfigurationOptions alloc] init];
+    options.timeout = starConfigurationTimeout.integerValue;
+    options.password = password;
+
+    [printer getStarConfigurationWithOptions:options completion:^(NSString *starConfig, NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -465,9 +500,10 @@ RCT_REMAP_METHOD(getDefaultStarConfiguration,
         return;
     }
     
-    printer.starConfigurationTimeout = starConfigurationTimeout.integerValue;
-    
-    [printer getDefaultStarConfigurationWithCompletion:^(NSString *starConfig, NSError *error) {
+    STARIO10GetStarConfigurationOptions *options = [[STARIO10GetStarConfigurationOptions alloc] init];
+    options.timeout = starConfigurationTimeout.integerValue;
+
+    [printer getDefaultStarConfigurationWithOptions:options completion:^(NSString *starConfig, NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -491,9 +527,10 @@ RCT_REMAP_METHOD(setStarConfiguration,
         return;
     }
     
-    printer.starConfigurationTimeout = starConfigurationTimeout.integerValue;
-    
-    [printer setStarConfigurationWithStarConfiguration:starConfiguration completion:^(STARIO10StarConfigurationSetResult result, NSError *error) {
+    STARIO10SetStarConfigurationOptions *options = [[STARIO10SetStarConfigurationOptions alloc] init];
+    options.timeout = starConfigurationTimeout.integerValue;
+
+    [printer setStarConfigurationWithStarConfiguration:starConfiguration options:options completion:^(STARIO10StarConfigurationSetResult result, NSError *error) {
         if (error) {
             NSString *errorID = [self->_objManager add:error];
             reject(errorID, error.localizedDescription, error);
@@ -557,7 +594,10 @@ RCT_REMAP_METHOD(getErrorDetail,
              kNameInputDeviceDelegateCommunicationError,
              kNameDisplayDelegateConnected,
              kNameDisplayDelegateDisconnected,
-             kNameDisplayDelegateCommunicationError
+             kNameDisplayDelegateCommunicationError,
+             kNamePrintProgressDelegateProgress,
+             kNamePrintProgressDelegateWaitingForPrinterReady,
+             kNamePrintProgressDelegateError
     ];
 }
 
@@ -727,6 +767,48 @@ RCT_REMAP_METHOD(getErrorDetail,
     
     if (objID) {
         [self sendEventWithName:kNameDisplayDelegateDisconnected body:@{kKeyIdentifier: objID}];
+    }
+}
+
+- (void)printer:(STARIO10StarPrinter * _Nonnull)printer printProgressDidChange:(enum STARIO10PrintProgressStep)step requestId:(NSString * _Nullable)requestId
+{
+    NSString *objID = [_objManager getExsitingIdentifier:printer];
+    NSString *stepString = [StarIO10ValueConverter toStringFromPrintProgressStep:step];
+    
+    if (objID) {
+        NSMutableDictionary<NSString *, id> *body = [@{kKeyIdentifier: objID, kKeyPrintProgressStep: stepString} mutableCopy];
+        body[kKeyRequestId] = requestId;
+        
+        [self sendEventWithName:kNamePrintProgressDelegateProgress body:body];
+    }
+}
+
+- (void)printer:(STARIO10StarPrinter * _Nonnull)printer waitingForPrinterReadyDidUpdate:(STARIO10StarPrinterStatus * _Nonnull)status requestId:(NSString * _Nullable)requestId
+{
+    NSString *objID = [_objManager getExsitingIdentifier:printer];
+    
+    if (objID) {
+        NSString *statusID = [_objManager add:status];
+        
+        NSMutableDictionary<NSString *, id> *body = [@{kKeyIdentifier: objID, kKeyStatusIdentifier: statusID} mutableCopy];
+        body[kKeyRequestId] = requestId;
+        
+        [self sendEventWithName:kNamePrintProgressDelegateWaitingForPrinterReady body:body];
+    }
+}
+
+- (void)printer:(STARIO10StarPrinter * _Nonnull)printer printErrorDidOccur:(NSError * _Nonnull)error step:(enum STARIO10PrintProgressStep)step requestId:(NSString * _Nullable)requestId
+{
+    NSString *objID = [_objManager getExsitingIdentifier:printer];
+    NSString *stepString = [StarIO10ValueConverter toStringFromPrintProgressStep:step];
+    
+    if (objID) {
+        NSString *errorID = [_objManager add:error];
+        
+        NSMutableDictionary<NSString *, id> *body = [@{kKeyIdentifier: objID, kKeyPrintProgressStep: stepString, kKeyErrorIdentifier: errorID} mutableCopy];
+        body[kKeyRequestId] = requestId;
+        
+        [self sendEventWithName:kNamePrintProgressDelegateError body:body];
     }
 }
 

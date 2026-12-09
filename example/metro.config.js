@@ -21,6 +21,7 @@ const config = {
       new RegExp(`${path.resolve(__dirname, 'ios', 'build')}/.*`),
       new RegExp(`${path.resolve(__dirname, 'android')}/(?:.*/)?build/.*`),
       new RegExp(`${path.resolve(__dirname, '..', '.git')}/.*`),
+      new RegExp(`^${path.resolve(__dirname, '..', 'node_modules')}/.*`),
     ]),
   },
   transformer: {

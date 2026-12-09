@@ -1,4 +1,3 @@
-import { StarIO10Error } from './StarIO10Error';
-export declare class StarIO10IllegalDeviceStateError extends StarIO10Error {
-    protected get typeName(): string;
-}
+import * as _new from "./star-io10-error/StarIO10IllegalDeviceStateError";
+/** @deprecated Import `StarIO10IllegalDeviceStateError` from 'react-native-star-io10' instead. */
+export import StarIO10IllegalDeviceStateError = _new.StarIO10IllegalDeviceStateError;

@@ -13,6 +13,9 @@ class EventParameter {
         const val KEY_RESERVED = "reserved"
         const val KEY_CONNECTION_IDENTIFIER = "connectionIdentifier"
         const val KEY_FIRMWARE_UPDATE_STEP = "firmwareUpdateStep"
+        const val KEY_PRINT_PROGRESS_STEP = "printProgressStep"
+        const val KEY_REQUEST_ID = "requestId"
+        const val KEY_STATUS_IDENTIFIER = "statusIdentifier"
 
         const val KEY_LAN_MAC_ADDRESS = "macAddress"
         const val KEY_LAN_IP_ADDRESS = "ipAddress"
@@ -43,6 +46,9 @@ class EventParameter {
         const val NAME_DISPLAY_DELEGATE_CONNECTED = "DisplayConnected"
         const val NAME_DISPLAY_DELEGATE_DISCONNECTED = "DisplayDisconnected"
         const val NAME_DISPLAY_DELEGATE_COMMUNICATION_ERROR = "DisplayCommunicationError"
+        const val NAME_PRINT_PROGRESS_DELEGATE_PROGRESS = "PrintProgress"
+        const val NAME_PRINT_PROGRESS_DELEGATE_WAITING_FOR_PRINTER_READY = "PrintWaitingForPrinterReady"
+        const val NAME_PRINT_PROGRESS_DELEGATE_ERROR = "PrintError"
         const val NAME_PRINTER_FOUND = "PrinterFound"
         const val NAME_DISCOVERY_FINISHED = "DiscoveryFinished"
 

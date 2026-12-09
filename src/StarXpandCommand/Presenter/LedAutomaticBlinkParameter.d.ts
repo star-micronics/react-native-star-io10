@@ -1,12 +1,3 @@
-import { LedType } from './LedType';
-export declare class LedAutomaticBlinkParameter {
-    private _type;
-    private _onTime;
-    private _offTime;
-    get type(): LedType;
-    get onTime(): number;
-    get offTime(): number;
-    constructor(type: LedType);
-    setOnTime(onTime: number): LedAutomaticBlinkParameter;
-    setOffTime(offTime: number): LedAutomaticBlinkParameter;
-}
+import * as _new from "../../star-xpand-command/presenter/LedAutomaticBlinkParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Presenter.LedAutomaticBlinkParameter` instead. */
+export import LedAutomaticBlinkParameter = _new.LedAutomaticBlinkParameter;

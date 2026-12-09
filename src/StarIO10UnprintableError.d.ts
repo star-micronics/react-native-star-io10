@@ -1,8 +1,3 @@
-import { StarIO10Error } from './StarIO10Error';
-import { StarPrinterStatus } from './StarPrinterStatus';
-export declare class StarIO10UnprintableError extends StarIO10Error {
-    private _status;
-    get status(): StarPrinterStatus | undefined;
-    constructor(message: string, errorCode: number, status: StarPrinterStatus | undefined);
-    protected get typeName(): string;
-}
+import * as _new from "./star-io10-error/StarIO10UnprintableError";
+/** @deprecated Import `StarIO10UnprintableError` from 'react-native-star-io10' instead. */
+export import StarIO10UnprintableError = _new.StarIO10UnprintableError;

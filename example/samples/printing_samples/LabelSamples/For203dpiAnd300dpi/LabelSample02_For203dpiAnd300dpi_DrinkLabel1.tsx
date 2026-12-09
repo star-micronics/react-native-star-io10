@@ -1,6 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
 
 export class LabelSample02_For203dpiAnd300dpi_DrinkLabel1 {
     static async createDrinkLabel(): Promise<string> {
@@ -16,7 +14,7 @@ export class LabelSample02_For203dpiAnd300dpi_DrinkLabel1 {
                         )
                         .add(
                             new StarXpandCommand.PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(1, 2))
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 2))
                                 .actionPrintText(
                                     "* Jane Smith *\n" +
                                             "Gr Icd Coffee\n"
@@ -41,7 +39,7 @@ export class LabelSample02_For203dpiAnd300dpi_DrinkLabel1 {
                         .actionPrintText(
                             "--------------------------------\n"
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
 

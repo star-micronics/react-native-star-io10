@@ -432,7 +432,7 @@
 					"$(SRCROOT)/../node_modules/react-native/**",
 				);
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 1.14.0;
+				MARKETING_VERSION = 1.15.0;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = StarIo10;
 				SKIP_INSTALL = YES;
@@ -458,7 +458,7 @@
 					"$(SRCROOT)/../node_modules/react-native/**",
 				);
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 1.14.0;
+				MARKETING_VERSION = 1.15.0;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = StarIo10;
 				SKIP_INSTALL = YES;

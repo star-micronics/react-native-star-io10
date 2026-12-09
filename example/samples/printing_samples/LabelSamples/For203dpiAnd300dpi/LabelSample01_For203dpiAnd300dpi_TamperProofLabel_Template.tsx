@@ -1,11 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { ImageParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/ImageParameter';
-import { QRCodeLevel } from 'react-native-star-io10/src/StarXpandCommand/Printer/QRCodeLevel';
-import { QRCodeModel } from 'react-native-star-io10/src/StarXpandCommand/Printer/QRCodeModel';
-import { QRCodeParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/QRCodeParameter';
 
 export class LabelSample01_For203dpiAnd300dpi_TamperProofLabel_Template {
     static async createTamperProofLabel(): Promise<string> {
@@ -17,9 +10,9 @@ export class LabelSample01_For203dpiAnd300dpi_TamperProofLabel_Template {
         .settingPrintableArea(72.0)
         //.settingPrintableArea(48.7)
         .addPrinter(new StarXpandCommand.PrinterBuilder()
-            .styleAlignment(Alignment.Center)
+            .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                 .styleBold(true)
-                .styleMagnification(new MagnificationParameter(4, 4))
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(4, 4))
                 .actionPrintText(
                     "SEALED\n"
                 )
@@ -27,12 +20,12 @@ export class LabelSample01_For203dpiAnd300dpi_TamperProofLabel_Template {
                     "FRESH\n"
                 )
                 .styleBold(false)
-                .styleMagnification(new MagnificationParameter(3, 3))
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(3, 3))
                 .actionPrintText(
                     "for Safety\n"
                 )
                 .actionPrintImage(
-                    new ImageParameter("tamper_proof_label_checked.png", 100)
+                    new StarXpandCommand.Printer.ImageParameter("tamper_proof_label_checked.png", 100)
                 )
                 .styleBold(true)
                 .actionPrintText(
@@ -43,11 +36,11 @@ export class LabelSample01_For203dpiAnd300dpi_TamperProofLabel_Template {
                     "${remarks}\n"
                 )
                 .actionPrintQRCode(
-                    new QRCodeParameter("${store_url}")
+                    new StarXpandCommand.Printer.QRCodeParameter("${store_url}")
                 .setCellSize(8)
-                .setLevel(QRCodeLevel.Q)
-                .setModel(QRCodeModel.Model2))
-                .actionCut(CutType.Partial)
+                .setLevel(StarXpandCommand.Printer.QRCodeLevel.Q)
+                .setModel(StarXpandCommand.Printer.QRCodeModel.Model2))
+                .actionCut(StarXpandCommand.Printer.CutType.Partial)
             )
         );
 

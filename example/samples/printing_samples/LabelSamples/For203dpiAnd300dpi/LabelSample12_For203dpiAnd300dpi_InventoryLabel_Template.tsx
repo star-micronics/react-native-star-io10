@@ -1,8 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { BarcodeParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/BarcodeParameter';
-import { BarcodeSymbology } from 'react-native-star-io10/src/StarXpandCommand/Printer/BarcodeSymbology';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
 
 export class LabelSample12_For203dpiAnd300dpi_InventoryLabel_Template {
     static async createInventoryLabel(): Promise<string> {
@@ -16,7 +12,7 @@ export class LabelSample12_For203dpiAnd300dpi_InventoryLabel_Template {
         //.settingPrintableArea(48.7)
         .addPrinter(
             new StarXpandCommand.PrinterBuilder()
-            .styleAlignment(Alignment.Center)
+            .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
             .add(
                 new StarXpandCommand.PrinterBuilder()
                     .styleBold(true)
@@ -29,7 +25,7 @@ export class LabelSample12_For203dpiAnd300dpi_InventoryLabel_Template {
                 "P/N: ${parts_number%06u}\n"
             )
             .actionPrintBarcode(
-                new BarcodeParameter("${sku}", BarcodeSymbology.Code39)
+                new StarXpandCommand.Printer.BarcodeParameter("${sku}", StarXpandCommand.Printer.BarcodeSymbology.Code39)
                     .setBarDots(3)
                     .setHeight(18.0)
                     .setPrintHri(true)
@@ -38,7 +34,7 @@ export class LabelSample12_For203dpiAnd300dpi_InventoryLabel_Template {
                 "\n" +
                         "ABC: ${abc}\n"
             )
-            .actionCut(CutType.Partial)
+            .actionCut(StarXpandCommand.Printer.CutType.Partial)
         )
         );
 

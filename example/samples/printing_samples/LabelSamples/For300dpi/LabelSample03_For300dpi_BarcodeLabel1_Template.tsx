@@ -1,14 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { PageModeBuilder } from 'react-native-star-io10/src/StarXpandCommand/PageModeBuilder';
-import { BarcodeParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/BarcodeParameter';
-import { BarcodeSymbology } from 'react-native-star-io10/src/StarXpandCommand/Printer/BarcodeSymbology';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { PageModeAreaParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeAreaParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
 
 export class LabelSample03_For300dpi_BarcodeLabel1_Template {
     static async createLabelTemplate(): Promise<string> {
@@ -18,16 +8,16 @@ export class LabelSample03_For300dpi_BarcodeLabel1_Template {
             new StarXpandCommand.DocumentBuilder()
                 .settingPrintableArea(48.7)
                 .addPrinter(
-                    new PrinterBuilder()
+                    new StarXpandCommand.PrinterBuilder()
                         .addPageMode(
-                            new PageModeAreaParameter(48.7, 24.0),
-                            new PageModeBuilder()
+                            new StarXpandCommand.Printer.PageModeAreaParameter(48.7, 24.0),
+                            new StarXpandCommand.PageModeBuilder()
                                 .styleHorizontalPositionTo(2.0)
                                 .styleVerticalPositionTo(3.0)
                                 .add(
-                                    new PageModeBuilder()
+                                    new StarXpandCommand.PageModeBuilder()
                                         .styleBold(true)
-                                        .styleMagnification(new MagnificationParameter(2, 2))
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                         .actionPrintText(
                                             "${shop_name}\n"
                                         )
@@ -43,13 +33,13 @@ export class LabelSample03_For300dpi_BarcodeLabel1_Template {
                                     "${product_number}\n"
                                 )
                                 .addPageMode(
-                                    new PageModeAreaParameter(48.7, 10.0)
+                                    new StarXpandCommand.Printer.PageModeAreaParameter(48.7, 10.0)
                                         .setX(0.0)
                                         .setY(14.0),
-                                    new PageModeBuilder()
+                                    new StarXpandCommand.PageModeBuilder()
                                         .styleHorizontalPositionTo(4.0)
                                         .styleVerticalPositionTo(6.0)
-                                        .actionPrintBarcode(new BarcodeParameter("${sku}", BarcodeSymbology.UpcA)
+                                        .actionPrintBarcode(new StarXpandCommand.Printer.BarcodeParameter("${sku}", StarXpandCommand.Printer.BarcodeSymbology.UpcA)
                                             .setBarDots(3)
                                             .setHeight(8.0)
                                             .setPrintHri(true)
@@ -57,18 +47,18 @@ export class LabelSample03_For300dpi_BarcodeLabel1_Template {
                                         .styleVerticalPositionTo(1.0)
                                         .actionPrintText(
                                             "MSRP \$${msrp%.2f} \n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     48,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Right)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                                 )
                                         )
                                         .add(
-                                            new PageModeBuilder()
+                                            new StarXpandCommand.PageModeBuilder()
                                                 .styleBold(true)
                                                 .styleHorizontalPositionTo(31.0)
-                                                .styleMagnification(new MagnificationParameter(2, 2))
+                                                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                                 .styleVerticalPositionBy(3.0)
                                                 .actionPrintText(
                                                     "\$${selling_price% .2f}\n"
@@ -76,7 +66,7 @@ export class LabelSample03_For300dpi_BarcodeLabel1_Template {
                                         )
                                 )
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

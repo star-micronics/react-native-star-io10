@@ -1,7 +1,3 @@
-export declare class PositionParameter {
-    private _x;
-    private _y;
-    get x(): number;
-    get y(): number;
-    constructor(x: number, y: number);
-}
+import * as _new from "../../star-xpand-command/display/PositionParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Display.PositionParameter` instead. */
+export import PositionParameter = _new.PositionParameter;

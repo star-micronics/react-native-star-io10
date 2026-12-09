@@ -25,6 +25,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (NSString *)toStringFromFirmwareUpdateStep:(STARIO10FirmwareUpdateStep)value;
 
++ (NSString *)toStringFromPrintProgressStep:(STARIO10PrintProgressStep)value;
+
 + (NSString *)toStringFromMaintenanceInformationType:(STARIO10MaintenanceInformationType)value;
 + (NSInteger)toMaintenanceInformationTypeValue:(NSString *)value;
 

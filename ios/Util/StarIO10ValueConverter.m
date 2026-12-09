@@ -14,6 +14,7 @@ NSDictionary<NSNumber *, NSString *> *kSpoolJobStateDictionary;
 NSDictionary<NSNumber *, NSString *> *kSpoolJobReceivedInterfaceDictionary;
 
 NSDictionary<NSNumber *, NSString *> *kFirmwareUpdateStepDictionary;
+NSDictionary<NSNumber *, NSString *> *kPrintProgressStepDictionary;
 
 NSDictionary<NSNumber *, NSString *> *kMaintenanceInformationTypeDictionary;
 
@@ -130,8 +131,24 @@ NSDictionary<NSNumber *, NSString *> *kDisplayInternationalCharacterTypeDictiona
         };
         
         kFirmwareUpdateStepDictionary = @{
-            @(STARIO10FirmwareUpdateStepTransmitting): @"Transmitting",
             @(STARIO10FirmwareUpdateStepDownloading): @"Downloading",
+            @(STARIO10FirmwareUpdateStepTransmitting): @"Transmitting",
+            @(STARIO10FirmwareUpdateStepTransmitting10Percent): @"Transmitting10Percent",
+            @(STARIO10FirmwareUpdateStepTransmitting20Percent): @"Transmitting20Percent",
+            @(STARIO10FirmwareUpdateStepTransmitting30Percent): @"Transmitting30Percent",
+            @(STARIO10FirmwareUpdateStepTransmitting40Percent): @"Transmitting40Percent",
+            @(STARIO10FirmwareUpdateStepTransmitting50Percent): @"Transmitting50Percent",
+            @(STARIO10FirmwareUpdateStepTransmitting60Percent): @"Transmitting60Percent",
+            @(STARIO10FirmwareUpdateStepTransmitting70Percent): @"Transmitting70Percent",
+            @(STARIO10FirmwareUpdateStepTransmitting80Percent): @"Transmitting80Percent",
+            @(STARIO10FirmwareUpdateStepTransmitting90Percent): @"Transmitting90Percent"
+        };
+        
+        kPrintProgressStepDictionary = @{
+            @(STARIO10PrintProgressStepCheckingReadyToPrint): @"CheckingReadyToPrint",
+            @(STARIO10PrintProgressStepTransmitting): @"Transmitting",
+            @(STARIO10PrintProgressStepWaitingForCompletion): @"WaitingForCompletion",
+            @(STARIO10PrintProgressStepCompleted): @"Completed"
         };
         
         kMaintenanceInformationTypeDictionary = @{
@@ -486,6 +503,11 @@ NSDictionary<NSNumber *, NSString *> *kDisplayInternationalCharacterTypeDictiona
 + (NSString *)toStringFromFirmwareUpdateStep:(STARIO10FirmwareUpdateStep)value
 {
     return kFirmwareUpdateStepDictionary[@(value)];
+}
+
++ (NSString *)toStringFromPrintProgressStep:(STARIO10PrintProgressStep)value
+{
+    return kPrintProgressStepDictionary[@(value)];
 }
 
 + (NSString *)toStringFromMaintenanceInformationType:(STARIO10MaintenanceInformationType)value

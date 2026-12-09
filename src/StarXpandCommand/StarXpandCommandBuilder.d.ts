@@ -1,11 +1,3 @@
-import { BaseStarXpandCommandBuilder } from './BaseStarXpandCommandBuilder';
-import { StarXpandCommand } from '../../index';
-export declare class StarXpandCommandBuilder extends BaseStarXpandCommandBuilder {
-    private _preSetting?;
-    private _parameters;
-    set preSetting(preSetting: StarXpandCommand.PreSettingBuilder | undefined);
-    get preSetting(): StarXpandCommand.PreSettingBuilder | undefined;
-    constructor();
-    addDocument(builder: StarXpandCommand.DocumentBuilder): StarXpandCommandBuilder;
-    getCommands(): Promise<string>;
-}
+import * as _new from "../star-xpand-command/StarXpandCommandBuilder";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.StarXpandCommandBuilder` instead. */
+export import StarXpandCommandBuilder = _new.StarXpandCommandBuilder;

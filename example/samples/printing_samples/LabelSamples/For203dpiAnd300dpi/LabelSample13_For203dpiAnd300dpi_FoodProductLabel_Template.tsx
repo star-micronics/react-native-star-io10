@@ -1,7 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
 
 export class LabelSample13_For203dpiAnd300dpi_FoodProductLabel_Template {
     static async createFoodProductLabel(): Promise<string> {
@@ -14,11 +11,11 @@ export class LabelSample13_For203dpiAnd300dpi_FoodProductLabel_Template {
         //.settingPrintableArea(48.7)
         .addPrinter(
             new StarXpandCommand.PrinterBuilder()
-                .styleAlignment(Alignment.Center)
+                .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                 .styleBold(true)
                 .add(
                     new StarXpandCommand.PrinterBuilder()
-                        .styleMagnification(new MagnificationParameter(2, 2))
+                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                         .actionPrintText(
                             "${name}\n"
                         )
@@ -30,7 +27,7 @@ export class LabelSample13_For203dpiAnd300dpi_FoodProductLabel_Template {
                     "------------------------------------------------\n" +
                     "${note}\n"
                 )
-                .actionCut(CutType.Partial)
+                .actionCut(StarXpandCommand.Printer.CutType.Partial)
             )
         );
 

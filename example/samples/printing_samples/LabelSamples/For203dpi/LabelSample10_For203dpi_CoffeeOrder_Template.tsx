@@ -1,14 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { PageModeBuilder } from 'react-native-star-io10/src/StarXpandCommand/PageModeBuilder';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { PageModeAreaParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeAreaParameter';
-import { PageModePrintDirection } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModePrintDirection';
-import { PageModeRectangleParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeRectangleParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
 
 export class LabelSample10_For203dpi_CoffeeOrder_Template {
     static async createLabelTemplate(): Promise<string> {
@@ -18,109 +8,109 @@ export class LabelSample10_For203dpi_CoffeeOrder_Template {
             new StarXpandCommand.DocumentBuilder()
                 .settingPrintableArea(72.0)
                 .addPrinter(
-                    new PrinterBuilder()
+                    new StarXpandCommand.PrinterBuilder()
                         .addPageMode(
-                            new PageModeAreaParameter(72.0, 80.0),
-                            new PageModeBuilder()
+                            new StarXpandCommand.Printer.PageModeAreaParameter(72.0, 80.0),
+                            new StarXpandCommand.PageModeBuilder()
                                 .actionPrintRectangle(
-                                    new PageModeRectangleParameter(20.0, 3.0, 10.0, 10.0)
+                                    new StarXpandCommand.Printer.PageModeRectangleParameter(20.0, 3.0, 10.0, 10.0)
                                         .setThickness(0.4)
                                 )
                                 .actionPrintRectangle(
-                                    new PageModeRectangleParameter(50.0, 3.0, 10.0, 10.0)
+                                    new StarXpandCommand.Printer.PageModeRectangleParameter(50.0, 3.0, 10.0, 10.0)
                                         .setThickness(0.4)
                                 )
                                 .actionPrintRectangle(
-                                    new PageModeRectangleParameter(20.0, 18.0, 10.0, 10.0)
+                                    new StarXpandCommand.Printer.PageModeRectangleParameter(20.0, 18.0, 10.0, 10.0)
                                         .setThickness(0.4)
                                 )
                                 .actionPrintRectangle(
-                                    new PageModeRectangleParameter(50.0, 18.0, 10.0, 10.0)
+                                    new StarXpandCommand.Printer.PageModeRectangleParameter(50.0, 18.0, 10.0, 10.0)
                                         .setThickness(0.4)
                                 )
                                 .actionPrintRectangle(
-                                    new PageModeRectangleParameter(20.0, 31.0, 40.0, 10.0)
+                                    new StarXpandCommand.Printer.PageModeRectangleParameter(20.0, 31.0, 40.0, 10.0)
                                         .setThickness(0.4)
                                 )
                                 .actionPrintRectangle(
-                                    new PageModeRectangleParameter(20.0, 45.0, 40.0, 10.0)
+                                    new StarXpandCommand.Printer.PageModeRectangleParameter(20.0, 45.0, 40.0, 10.0)
                                         .setThickness(0.4)
                                 )
                                 .actionPrintRectangle(
-                                    new PageModeRectangleParameter(20.0, 59.0, 10.0, 6.0)
+                                    new StarXpandCommand.Printer.PageModeRectangleParameter(20.0, 59.0, 10.0, 6.0)
                                         .setThickness(0.4)
                                 )
                                 .actionPrintRectangle(
-                                    new PageModeRectangleParameter(44.0, 59.0, 16.0, 6.0)
+                                    new StarXpandCommand.Printer.PageModeRectangleParameter(44.0, 59.0, 16.0, 6.0)
                                         .setThickness(0.4)
                                 )
                                 .addPageMode(
-                                    new PageModeAreaParameter(12.0, 80.0)
+                                    new StarXpandCommand.Printer.PageModeAreaParameter(12.0, 80.0)
                                         .setX(0.0)
                                         .setY(0.0),
-                                    new PageModeBuilder()
+                                    new StarXpandCommand.PageModeBuilder()
                                         .styleBold(true)
-                                        .styleMagnification(new MagnificationParameter(2, 2))
-                                        .stylePrintDirection(PageModePrintDirection.BottomToTop)
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
+                                        .stylePrintDirection(StarXpandCommand.Printer.PageModePrintDirection.BottomToTop)
                                         .styleVerticalPositionTo(6.0)
                                         .actionPrintText(
                                             "${store_name}\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     24,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Right)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                                 )
                                         )
                                 )
                                 .addPageMode(
-                                    new PageModeAreaParameter(60.0, 80.0)
+                                    new StarXpandCommand.Printer.PageModeAreaParameter(60.0, 80.0)
                                         .setX(12.0)
                                         .setY(0.0),
-                                    new PageModeBuilder()
+                                    new StarXpandCommand.PageModeBuilder()
                                         .styleHorizontalPositionTo(8.0)
                                         .styleVerticalPositionTo(0.0)
                                         .actionPrintText(
                                             "Decaf",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     6,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .styleHorizontalPositionTo(38.0)
                                         .actionPrintText(
                                             "Shots\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     6,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .add(
-                                            new PageModeBuilder()
-                                                .styleMagnification(new MagnificationParameter(2, 2))
+                                            new StarXpandCommand.PageModeBuilder()
+                                                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                                 .styleHorizontalPositionTo(8.0)
                                                 .styleVerticalPositionBy(4.0)
                                                 .actionPrintText(
                                                     "${decaf}",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(
                                                             3,
-                                                            new TextWidthParameter()
-                                                                .setAlignment(TextAlignment.Center)
+                                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                         )
                                                 )
                                                 .styleHorizontalPositionTo(38.0)
                                                 .actionPrintText(
                                                     "${shots}\n",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(
                                                             3,
-                                                            new TextWidthParameter()
-                                                                .setAlignment(TextAlignment.Center)
+                                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                         )
                                                 )
                                         )
@@ -128,45 +118,45 @@ export class LabelSample10_For203dpi_CoffeeOrder_Template {
                                         .styleVerticalPositionTo(15.0)
                                         .actionPrintText(
                                             "Size",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     6,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .styleHorizontalPositionTo(38.0)
                                         .actionPrintText(
                                             "Milk\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     6,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .add(
-                                            new PageModeBuilder()
-                                                .styleMagnification(new MagnificationParameter(2, 2))
+                                            new StarXpandCommand.PageModeBuilder()
+                                                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                                 .styleHorizontalPositionTo(8.0)
                                                 .styleVerticalPositionBy(4.0)
                                                 .actionPrintText(
                                                     "${size}",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(
                                                             3,
-                                                            new TextWidthParameter()
-                                                                .setAlignment(TextAlignment.Center)
+                                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                         )
                                                 )
                                                 .styleHorizontalPositionTo(38.0)
                                                 .actionPrintText(
                                                     "${milk}\n",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(
                                                             3,
-                                                            new TextWidthParameter()
-                                                                .setAlignment(TextAlignment.Center)
+                                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                         )
                                                 )
                                         )
@@ -174,25 +164,25 @@ export class LabelSample10_For203dpi_CoffeeOrder_Template {
                                         .styleVerticalPositionTo(28.0)
                                         .actionPrintText(
                                             "Syrup\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     27,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .add(
-                                            new PageModeBuilder()
-                                                .styleMagnification(new MagnificationParameter(2, 2))
+                                            new StarXpandCommand.PageModeBuilder()
+                                                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                                 .styleHorizontalPositionTo(8.0)
                                                 .styleVerticalPositionBy(4.0)
                                                 .actionPrintText(
                                                     "${syrup}\n",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(
                                                             13,
-                                                            new TextWidthParameter()
-                                                                .setAlignment(TextAlignment.Center)
+                                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                         )
                                                 )
                                         )
@@ -200,25 +190,25 @@ export class LabelSample10_For203dpi_CoffeeOrder_Template {
                                         .styleVerticalPositionTo(42.0)
                                         .actionPrintText(
                                             "Custom\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     27,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .add(
-                                            new PageModeBuilder()
-                                                .styleMagnification(new MagnificationParameter(2, 2))
+                                            new StarXpandCommand.PageModeBuilder()
+                                                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                                 .styleHorizontalPositionTo(8.0)
                                                 .styleVerticalPositionBy(4.0)
                                                 .actionPrintText(
                                                     "${custom}\n",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(
                                                             13,
-                                                            new TextWidthParameter()
-                                                                .setAlignment(TextAlignment.Center)
+                                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                         )
                                                 )
                                         )
@@ -226,50 +216,50 @@ export class LabelSample10_For203dpi_CoffeeOrder_Template {
                                         .styleVerticalPositionTo(56.0)
                                         .actionPrintText(
                                             "Drink",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     6,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .styleHorizontalPositionTo(32.0)
                                         .actionPrintText(
                                             "Iced\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     10,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
                                         .add(
-                                            new PageModeBuilder()
+                                            new StarXpandCommand.PageModeBuilder()
                                                 .styleHorizontalPositionTo(8.0)
                                                 .styleVerticalPositionBy(1.0)
                                                 .actionPrintText(
                                                     "${drink}",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(
                                                             6,
-                                                            new TextWidthParameter()
-                                                                .setAlignment(TextAlignment.Center)
+                                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                         )
                                                 )
                                                 .styleHorizontalPositionTo(32.0)
                                                 .actionPrintText(
                                                     "${iced}\n",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(
                                                             10,
-                                                            new TextWidthParameter()
-                                                                .setAlignment(TextAlignment.Center)
+                                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                         )
                                                 )
                                         )
                                         .add(
-                                            new PageModeBuilder()
-                                                .styleMagnification(new MagnificationParameter(2, 2))
+                                            new StarXpandCommand.PageModeBuilder()
+                                                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                                 .styleVerticalPositionBy(3.0)
                                                 .actionPrintText(
                                                     "Name:"
@@ -277,7 +267,7 @@ export class LabelSample10_For203dpi_CoffeeOrder_Template {
                                                 .styleHorizontalPositionBy(1.0)
                                                 .actionPrintText(
                                                     "${customer_name}\n",
-                                                    new TextParameter()
+                                                    new StarXpandCommand.Printer.TextParameter()
                                                         .setWidth(14)
                                                 )
                                         )
@@ -286,30 +276,30 @@ export class LabelSample10_For203dpi_CoffeeOrder_Template {
                                         )
                                         .actionPrintText(
                                             "${item_number} of ${total_items}",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     32,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Right)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                                 )
                                         )
                                         .actionPrintText(
                                             "${order_number}",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(30)
                                         )
                                         .actionPrintText(
                                             "${time}",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     10,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Right)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                                 )
                                         )
                                 )
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

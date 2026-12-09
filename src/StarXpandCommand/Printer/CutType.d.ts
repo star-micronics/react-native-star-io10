@@ -1,7 +1,3 @@
-export declare enum CutType {
-    Full = "Full",
-    Partial = "Partial",
-    FullDirect = "FullDirect",
-    PartialDirect = "PartialDirect",
-    TearOff = "TearOff"
-}
+import * as _new from "../../star-xpand-command/printer/CutType";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Printer.CutType` instead. */
+export import CutType = _new.CutType;

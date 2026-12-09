@@ -4,6 +4,7 @@ import androidx.annotation.Nullable
 import com.facebook.react.bridge.*
 import com.facebook.react.modules.core.DeviceEventManagerModule
 import com.starmicronics.stario10.*
+import com.starmicronics.stario10.options.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -244,6 +245,51 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
     }
 
     @ReactMethod
+    fun activatePrintProgressDelegate(starPrinterIdentifier: String, promise: Promise) {
+        val starPrinter = InstanceManager.get(starPrinterIdentifier)
+
+        if (starPrinter is StarPrinter) {
+            starPrinter.printProgressDelegate = object : PrintProgressDelegate() {
+                override fun onPrintProgress(step: PrintProgressStep, requestId: String?) {
+                    val params = Arguments.createMap()
+                    params.putString(EventParameter.KEY_IDENTIFIER, starPrinterIdentifier)
+                    params.putString(EventParameter.KEY_PRINT_PROGRESS_STEP, step.name)
+                    params.putString(EventParameter.KEY_REQUEST_ID, requestId)
+
+                    sendEvent(EventParameter.NAME_PRINT_PROGRESS_DELEGATE_PROGRESS, params)
+                }
+
+                override fun onWaitingForPrinterReady(requestId: String?, status: StarPrinterStatus) {
+                    val params = Arguments.createMap()
+                    params.putString(EventParameter.KEY_IDENTIFIER, starPrinterIdentifier)
+                    params.putString(EventParameter.KEY_REQUEST_ID, requestId)
+
+                    val statusIdentifier = InstanceManager.set(status)
+                    params.putString(EventParameter.KEY_STATUS_IDENTIFIER, statusIdentifier)
+
+                    sendEvent(EventParameter.NAME_PRINT_PROGRESS_DELEGATE_WAITING_FOR_PRINTER_READY, params)
+                }
+
+                override fun onPrintError(step: PrintProgressStep, requestId: String?, e: StarIO10Exception) {
+                    val params = Arguments.createMap()
+                    params.putString(EventParameter.KEY_IDENTIFIER, starPrinterIdentifier)
+                    params.putString(EventParameter.KEY_PRINT_PROGRESS_STEP, step.name)
+                    params.putString(EventParameter.KEY_REQUEST_ID, requestId)
+
+                    val exceptionIdentifier = InstanceManager.set(e)
+                    params.putString(EventParameter.KEY_ERROR_IDENTIFIER, exceptionIdentifier)
+
+                    sendEvent(EventParameter.NAME_PRINT_PROGRESS_DELEGATE_ERROR, params)
+                }
+            }
+
+            promise.resolve(0)
+        } else {
+            promise.reject(StarIO10Exception("Identifier error"))
+        }
+    }
+
+    @ReactMethod
     fun open(
         identifier: String,
         interfaceType: String,
@@ -263,10 +309,12 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
                 printer.connectionSettings.interfaceType =
                     StarIO10ValueConverter.toInterfaceType(interfaceType)
                 printer.connectionSettings.autoSwitchInterface = autoSwitchInterface
-                printer.openTimeout = openTimeout
+
+                val options = OpenOptions()
+                options.timeout = openTimeout
 
                 try {
-                    printer.openAsync().await()
+                    printer.openAsync(options).await()
                     promise.resolve(0)
                 } catch (e: Exception) {
                     val exceptionIdentifier = InstanceManager.set(e)
@@ -362,7 +410,7 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
     }
 
     @ReactMethod
-    fun printRawData(identifier: String, data: ReadableArray, timeout: Int, promise: Promise) {
+    fun printRawData(identifier: String, data: ReadableArray, timeout: Int, enableCheckStatus: Boolean, requestId: String?, promise: Promise) {
         val job = SupervisorJob()
         val scope = CoroutineScope(Dispatchers.Default + job)
 
@@ -370,10 +418,13 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.printTimeout = timeout
+                val options = PrintOptions()
+                options.timeout = timeout
+                options.enableCheckStatus = enableCheckStatus
+                options.requestId = requestId
 
                 try {
-                    printer.printRawDataAsync(StarIO10ValueConverter.toList(data)).await()
+                    printer.printRawDataAsync(StarIO10ValueConverter.toList(data), options).await()
                     promise.resolve(0)
                 } catch (e: Exception) {
                     val exceptionIdentifier = InstanceManager.set(e)
@@ -386,7 +437,7 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
     }
 
     @ReactMethod
-    fun print(identifier: String, code: String, template: String?, timeout: Int, promise: Promise) {
+    fun print(identifier: String, code: String, template: String?, timeout: Int, enableCheckStatus: Boolean, requestId: String?, promise: Promise) {
         val job = SupervisorJob()
         val scope = CoroutineScope(Dispatchers.Default + job)
 
@@ -394,11 +445,14 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.template = template
-                printer.printTimeout = timeout
+                val options = PrintOptions()
+                options.timeout = timeout
+                options.template = template
+                options.enableCheckStatus = enableCheckStatus
+                options.requestId = requestId
 
                 try {
-                    printer.printAsync(code).await()
+                    printer.printAsync(code, options).await()
                     promise.resolve(0)
                 } catch (e: Exception) {
                     val exceptionIdentifier = InstanceManager.set(e)
@@ -428,13 +482,14 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.template = template
-                printer.printTimeout = printTimeout
+                val options = SpoolPrintOptions()
+                options.timeout = printTimeout
+                options.template = template
 
                 val jobSettings = StarSpoolJobSettings(isRetryEnabled, retryTimeout, note)
 
                 try {
-                    val jobId = printer.printAsync(code, jobSettings).await()
+                    val jobId = printer.printAsync(code, jobSettings, options).await()
                     promise.resolve(jobId)
                 } catch (e: Exception) {
                     val exceptionIdentifier = InstanceManager.set(e)
@@ -455,10 +510,11 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.getStatusTimeout = timeout
+                val options = GetStatusOptions()
+                options.timeout = timeout
 
                 try {
-                    val status = printer.getStatusAsync().await()
+                    val status = printer.getStatusAsync(options).await()
                     val statusIdentifier = InstanceManager.set(status)
 
                     promise.resolve(statusIdentifier)
@@ -481,10 +537,11 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.getStatusTimeout = timeout
+                val options = GetSpoolJobStatusOptions()
+                options.timeout = timeout
 
                 try {
-                    val status = printer.getSpoolJobStatusAsync(jobId).await()
+                    val status = printer.getSpoolJobStatusAsync(jobId, options).await()
                     val statusIdentifier = InstanceManager.set(status)
 
                     promise.resolve(statusIdentifier)
@@ -507,10 +564,11 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.getStatusTimeout = timeout
+                val options = GetSpoolJobStatusListOptions()
+                options.timeout = timeout
 
                 try {
-                    val statusList = printer.getSpoolJobStatusListAsync(size).await()
+                    val statusList = printer.getSpoolJobStatusListAsync(size, options).await()
                     val statusListIdentifier = InstanceManager.set(statusList)
 
                     promise.resolve(statusListIdentifier)
@@ -538,11 +596,12 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.starConfigurationTimeout = timeout
+                val options = SetStarConfigurationOptions()
+                options.timeout = timeout
 
                 try {
                     val starConfigurationSetResult =
-                        printer.setStarConfigurationAsync(starConfiguration).await()
+                        printer.setStarConfigurationAsync(starConfiguration, options).await()
                     promise.resolve(StarIO10ValueConverter.toString(starConfigurationSetResult))
                 } catch (e: Exception) {
                     val exceptionIdentifier = InstanceManager.set(e)
@@ -568,10 +627,12 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.starConfigurationTimeout = timeout
+                val options = GetStarConfigurationOptions()
+                options.timeout = timeout
+                options.password = password
 
                 try {
-                    val starConfiguration = printer.getStarConfigurationAsync(password).await()
+                    val starConfiguration = printer.getStarConfigurationAsync(options).await()
                     promise.resolve(starConfiguration)
                 } catch (e: Exception) {
                     val exceptionIdentifier = InstanceManager.set(e)
@@ -592,10 +653,11 @@ class StarPrinterWrapper internal constructor(context: ReactApplicationContext) 
             val printer = InstanceManager.get(identifier)
 
             if (printer is StarPrinter) {
-                printer.starConfigurationTimeout = timeout
+                val options = GetStarConfigurationOptions()
+                options.timeout = timeout
 
                 try {
-                    val starConfiguration = printer.getDefaultStarConfigurationAsync().await()
+                    val starConfiguration = printer.getDefaultStarConfigurationAsync(options).await()
                     promise.resolve(starConfiguration)
                 } catch (e: Exception) {
                     val exceptionIdentifier = InstanceManager.set(e)

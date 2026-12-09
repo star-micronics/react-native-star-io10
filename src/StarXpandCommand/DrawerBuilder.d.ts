@@ -1,7 +1,3 @@
-import { BaseStarXpandCommandBuilder } from './BaseStarXpandCommandBuilder';
-import { StarXpandCommand } from '../../index';
-export declare class DrawerBuilder extends BaseStarXpandCommandBuilder {
-    _parameters: Map<string, any>;
-    constructor();
-    actionOpen(parameter: StarXpandCommand.Drawer.OpenParameter): DrawerBuilder;
-}
+import * as _new from "../star-xpand-command/DrawerBuilder";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.DrawerBuilder` instead. */
+export import DrawerBuilder = _new.DrawerBuilder;

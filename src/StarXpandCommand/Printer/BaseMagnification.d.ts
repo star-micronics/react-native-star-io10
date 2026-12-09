@@ -1,4 +1,3 @@
-export declare enum BaseMagnification {
-    Standard = "Standard",
-    X1_5 = "X1_5"
-}
+import * as _new from "../../star-xpand-command/printer/BaseMagnification";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Printer.BaseMagnification` instead. */
+export import BaseMagnification = _new.BaseMagnification;

@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.3.1 effective-5.10 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)
-// swift-module-flags: -target arm64-apple-ios12.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name StarIO10ReactNative
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.1
+// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name StarIO10ReactNative
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
 import CoreBluetooth
 import CoreGraphics
 import ExternalAccessory
@@ -16,91 +16,91 @@ import UIKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterBaseMagnificationParameter) public class BaseMagnificationParameter : ObjectiveC.NSObject {
-    @objc public var text: StarIO10ReactNative.StarXpandCommand.Printer.BaseMagnification {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterBaseMagnificationParameter) public class BaseMagnificationParameter : ObjectiveC::NSObject {
+    @objc public var text: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BaseMagnification {
       @objc get
     }
-    @objc public func setText(_ text: StarIO10ReactNative.StarXpandCommand.Printer.BaseMagnification) -> Self
+    @objc public func setText(_ text: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BaseMagnification) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@objc extension StarIO10ReactNative.StarPrinterSettingFirmware {
-  @objc dynamic public func getCurrentVersion(completion: @escaping (Swift.String?, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func checkVersions(completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func update(completion: @escaping ((any Swift.Error)?) -> Swift.Void)
+@objc extension StarIO10ReactNative::StarPrinterSettingFirmware {
+  @objc dynamic public func getCurrentVersion(completion: @escaping (Swift::String?, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func checkVersions(completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func update(completion: @escaping ((any Swift::Error)?) -> Swift::Void)
 }
-extension StarIO10ReactNative.StarWLanSetting {
-  public func initSetting(completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  public func loadCurrentInfo(completion: @escaping (StarIO10ReactNative.CurrentWLanInfo?, (any Swift.Error)?) -> Swift.Void)
-  public func setupConnection(apInfo: StarIO10ReactNative.APInfo, completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  public func fetchNearbyAccessPointInfo(completion: @escaping ([StarIO10ReactNative.FoundAPInfo]?, (any Swift.Error)?) -> Swift.Void)
+extension StarIO10ReactNative::StarWLanSetting {
+  public func initSetting(completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  public func loadCurrentInfo(completion: @escaping (StarIO10ReactNative::CurrentWLanInfo?, (any Swift::Error)?) -> Swift::Void)
+  public func setupConnection(apInfo: StarIO10ReactNative::APInfo, completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  public func fetchNearbyAccessPointInfo(completion: @escaping ([StarIO10ReactNative::FoundAPInfo]?, (any Swift::Error)?) -> Swift::Void)
 }
-@objc @_hasMissingDesignatedInitializers public class CurrentWLanInfo : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@objc @_hasMissingDesignatedInitializers public class CurrentWLanInfo : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  public var ssid: Swift.String {
+  public var ssid: Swift::String {
     get
   }
-  public var mode: StarIO10ReactNative.WLanMode {
+  public var mode: StarIO10ReactNative::WLanMode {
     get
   }
-  public var channel: Swift.Int {
+  public var channel: Swift::Int {
     get
   }
-  public var bssid: Swift.String {
+  public var bssid: Swift::String {
     get
   }
-  public var securityType: StarIO10ReactNative.WLanSecurityType {
+  public var securityType: StarIO10ReactNative::WLanSecurityType {
     get
   }
-  public var rssi: Swift.Int {
+  public var rssi: Swift::Int {
     get
   }
-  public var isPassedSsid: Swift.Bool {
+  public var isPassedSsid: Swift::Bool {
     get
   }
-  public var isPassedSecurityType: Swift.Bool {
+  public var isPassedSecurityType: Swift::Bool {
     get
   }
-  public var isPassedSecurityKey: Swift.Bool {
+  public var isPassedSecurityKey: Swift::Bool {
     get
   }
   @objc deinit
 }
-@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10StarSpoolJobStatus) final public class StarSpoolJobStatus : ObjectiveC.NSObject, Swift.Sendable {
-  @objc override final public var description: Swift.String {
+@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10StarSpoolJobStatus) final public class StarSpoolJobStatus : ObjectiveC::NSObject, Swift::Sendable {
+  @objc override final public var description: Swift::String {
     @objc get
   }
-  @objc final public let jobId: Swift.Int
-  @objc final public let jobState: StarIO10ReactNative.SpoolJobState
-  @objc final public let elapsedTime: Swift.Int
-  @objc final public let jobReceivedInterface: StarIO10ReactNative.SpoolJobReceivedInterface
-  @objc final public let appInfo: Swift.String
-  @objc final public let hostModel: Swift.String
-  @objc final public let hostOS: Swift.String
-  @objc final public let hostIpAddress: Swift.String
-  @objc final public let jobSettings: StarIO10ReactNative.StarSpoolJobSettings
+  @objc final public let jobId: Swift::Int
+  @objc final public let jobState: StarIO10ReactNative::SpoolJobState
+  @objc final public let elapsedTime: Swift::Int
+  @objc final public let jobReceivedInterface: StarIO10ReactNative::SpoolJobReceivedInterface
+  @objc final public let appInfo: Swift::String
+  @objc final public let hostModel: Swift::String
+  @objc final public let hostOS: Swift::String
+  @objc final public let hostIpAddress: Swift::String
+  @objc final public let jobSettings: StarIO10ReactNative::StarSpoolJobSettings
   @objc deinit
 }
-@objc extension StarIO10ReactNative.StarPrinter {
-  @objc dynamic public func open(completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func close(completion: @escaping () -> Swift.Void)
-  @objc dynamic public func write(data: Foundation.Data, timeout: Swift.Int = 10_000, completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func read(size: Swift.Int, completion: @escaping (Foundation.Data?, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func print(raw: Foundation.Data, completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func print(command: Swift.String, completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func print(command: Swift.String, starSpoolJobSettings: StarIO10ReactNative.StarSpoolJobSettings, completion: @escaping (Swift.Int, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func getStatus(completion: @escaping (StarIO10ReactNative.StarPrinterStatus?, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func getSpoolJobStatus(jobId: Swift.Int, completion: @escaping (StarIO10ReactNative.StarSpoolJobStatus?, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func getSpoolJobStatusList(size: Swift.Int, completion: @escaping ([StarIO10ReactNative.StarSpoolJobStatus]?, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func setStarConfiguration(starConfiguration: Swift.String, completion: @escaping (StarIO10ReactNative.StarConfigurationSetResult, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func getStarConfiguration(password: Swift.String? = nil, completion: @escaping (Swift.String?, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func getDefaultStarConfiguration(completion: @escaping (Swift.String?, (any Swift.Error)?) -> Swift.Void)
+@objc extension StarIO10ReactNative::StarPrinter {
+  @objc dynamic public func open(options: StarIO10ReactNative::OpenOptions = OpenOptions(), completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func close(completion: @escaping () -> Swift::Void)
+  @objc dynamic public func write(data: Foundation::Data, timeout: Swift::Int = 10_000, completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func read(size: Swift::Int, completion: @escaping (Foundation::Data?, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func print(raw: Foundation::Data, options: StarIO10ReactNative::PrintOptions = PrintOptions(), completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func print(command: Swift::String, options: StarIO10ReactNative::PrintOptions = PrintOptions(), completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func print(command: Swift::String, starSpoolJobSettings: StarIO10ReactNative::StarSpoolJobSettings, options: StarIO10ReactNative::SpoolPrintOptions = SpoolPrintOptions(), completion: @escaping (Swift::Int, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func getStatus(options: StarIO10ReactNative::GetStatusOptions = GetStatusOptions(), completion: @escaping (StarIO10ReactNative::StarPrinterStatus?, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func getSpoolJobStatus(jobId: Swift::Int, options: StarIO10ReactNative::GetSpoolJobStatusOptions = GetSpoolJobStatusOptions(), completion: @escaping (StarIO10ReactNative::StarSpoolJobStatus?, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func getSpoolJobStatusList(size: Swift::Int, options: StarIO10ReactNative::GetSpoolJobStatusListOptions = GetSpoolJobStatusListOptions(), completion: @escaping ([StarIO10ReactNative::StarSpoolJobStatus]?, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func setStarConfiguration(starConfiguration: Swift::String, options: StarIO10ReactNative::SetStarConfigurationOptions = SetStarConfigurationOptions(), completion: @escaping (StarIO10ReactNative::StarConfigurationSetResult, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func getStarConfiguration(options: StarIO10ReactNative::GetStarConfigurationOptions = GetStarConfigurationOptions(), completion: @escaping (Swift::String?, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func getDefaultStarConfiguration(options: StarIO10ReactNative::GetStarConfigurationOptions = GetStarConfigurationOptions(), completion: @escaping (Swift::String?, (any Swift::Error)?) -> Swift::Void)
 }
-@objc(STARIO10StarPrinterEmulation) public enum StarPrinterEmulation : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable {
+@objc(STARIO10StarPrinterEmulation) public enum StarPrinterEmulation : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
   case unknown
   case starLine
   case starDot
@@ -108,140 +108,167 @@ extension StarIO10ReactNative.StarWLanSetting {
   case starPRNT
   case escPos
   case escPosMobile
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Display {
-  @objc(STARIO10StarXpandCommandDisplayCursorState) public enum CursorState : Swift.Int, Swift.Sendable {
+@objc(STARIO10PrintProgressDelegate) public protocol PrintProgressDelegate : Swift::Sendable {
+  @objc optional func printer(_ printer: StarIO10ReactNative::StarPrinter, printProgressDidChange step: StarIO10ReactNative::PrintProgressStep, requestId: Swift::String?)
+  @objc optional func printer(_ printer: StarIO10ReactNative::StarPrinter, printErrorDidOccur error: any Swift::Error, step: StarIO10ReactNative::PrintProgressStep, requestId: Swift::String?)
+  @objc optional func printer(_ printer: StarIO10ReactNative::StarPrinter, waitingForPrinterReadyDidUpdate status: StarIO10ReactNative::StarPrinterStatus, requestId: Swift::String?)
+}
+@objc(STARIO10PrintProgressStep) public enum PrintProgressStep : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
+  @objc(STARIO10PrintProgressStepCheckingReadyToPrint) case checkingReadyToPrint
+  @objc(STARIO10PrintProgressStepTransmitting) case transmitting
+  @objc(STARIO10PrintProgressStepWaitingForCompletion) case waitingForCompletion
+  @objc(STARIO10PrintProgressStepCompleted) case completed
+  public var description: Swift::String {
+    get
+  }
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display {
+  @objc(STARIO10StarXpandCommandDisplayCursorState) public enum CursorState : Swift::Int, Swift::Sendable {
     case on
     case blink
     case off
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandDisplayBuilder) public class DisplayBuilder : ObjectiveC.NSObject {
-    @objc public func styleInternationalCharacter(_ type: StarIO10ReactNative.StarXpandCommand.Display.InternationalCharacterType) -> Self
-    @objc public func styleCharacterEncoding(_ type: StarIO10ReactNative.StarXpandCommand.Display.CharacterEncodingType) -> Self
-    @objc public func styleCursorPositionTo(_ parameter: StarIO10ReactNative.StarXpandCommand.Display.PositionParameter) -> Self
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandDisplayBuilder) public class DisplayBuilder : ObjectiveC::NSObject {
+    @objc public func styleInternationalCharacter(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::InternationalCharacterType) -> Self
+    @objc public func styleCharacterEncoding(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::CharacterEncodingType) -> Self
+    @objc public func styleCursorPositionTo(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::PositionParameter) -> Self
     @objc public func actionClearLine() -> Self
     @objc public func actionClearAll() -> Self
-    @objc public func actionSetBackLightState(_ on: Swift.Bool) -> Self
-    @objc public func actionSetCursorState(_ state: StarIO10ReactNative.StarXpandCommand.Display.CursorState) -> Self
-    @objc public func actionSetContrast(_ value: StarIO10ReactNative.StarXpandCommand.Display.Contrast) -> Self
-    @objc public func actionShowText(_ content: Swift.String) -> Self
-    @objc public func actionShowImage(_ parameter: StarIO10ReactNative.StarXpandCommand.Display.ImageParameter) -> Self
+    @objc public func actionSetBackLightState(_ on: Swift::Bool) -> Self
+    @objc public func actionSetCursorState(_ state: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::CursorState) -> Self
+    @objc public func actionSetContrast(_ value: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::Contrast) -> Self
+    @objc public func actionShowText(_ content: Swift::String) -> Self
+    @objc public func actionShowImage(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::ImageParameter) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@_hasMissingDesignatedInitializers @objc(STARIO10StarPrinterSetting) public class StarPrinterSetting : ObjectiveC.NSObject {
-  @objc final public let firmware: StarIO10ReactNative.StarPrinterSettingFirmware?
-  @objc final public let maintenance: StarIO10ReactNative.StarPrinterSettingMaintenance?
+@_hasMissingDesignatedInitializers @objc(STARIO10StarPrinterSetting) public class StarPrinterSetting : ObjectiveC::NSObject {
+  @objc final public let firmware: StarIO10ReactNative::StarPrinterSettingFirmware?
+  @objc final public let maintenance: StarIO10ReactNative::StarPrinterSettingMaintenance?
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @objcMembers @objc(STARIO10StarXpandCommandMagnificationParameter) public class MagnificationParameter : ObjectiveC.NSObject {
-    @objc final public let width: Swift.Int
-    @objc final public let height: Swift.Int
-    @objc public init(width: Swift.Int, height: Swift.Int)
+extension StarIO10ReactNative::StarXpandCommand {
+  @objcMembers @objc(STARIO10StarXpandCommandMagnificationParameter) public class MagnificationParameter : ObjectiveC::NSObject {
+    @objc final public let width: Swift::Int
+    @objc final public let height: Swift::Int
+    @objc public init(width: Swift::Int, height: Swift::Int)
     @objc deinit
   }
 }
-@objc(STARIO10StarPrinterStatusDetail) public protocol StarPrinterStatusDetail : Swift.Sendable {
-  @objc var nullableCutterError: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullablePaperSeparatorError: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullablePaperJamError: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableRollPositionError: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullablePaperPresent: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableDrawerOpenError: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullablePrintUnitOpen: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableDrawer1OpenedMethod: StarIO10ReactNative.NullableDrawerOpenedMethod? { get }
-  @objc var nullableDrawer1OpenCloseSignal: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableDrawer2OpenedMethod: StarIO10ReactNative.NullableDrawerOpenedMethod? { get }
-  @objc var nullableDrawer2OpenCloseSignal: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableDrawer3OpenedMethod: StarIO10ReactNative.NullableDrawerOpenedMethod? { get }
-  @objc var nullableDrawer3OpenCloseSignal: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableDrawer4OpenedMethod: StarIO10ReactNative.NullableDrawerOpenedMethod? { get }
-  @objc var nullableDrawer4OpenCloseSignal: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableExternalDevice1Connected: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableExternalDevice2Connected: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableExternalDevice3Connected: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableExternalDevice4Connected: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullablePartsReplacementNotification: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableCleaningNotification: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableDetectedPaperWidth: StarIO10ReactNative.NullableInt? { get }
-  @objc var nullablePrintHeadThermistorError: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullablePrintHeadOverTemperature: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableReceiveBufferOverflow: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableUnrecoverableError: StarIO10ReactNative.NullableBool? { get }
-  @objc var nullableVoltageError: StarIO10ReactNative.NullableBool? { get }
-  @objc func getAllProperties() -> [Swift.String : Any]
+@objc(STARIO10StarPrinterStatusDetail) public protocol StarPrinterStatusDetail : Swift::Sendable {
+  @objc var nullableCutterError: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullablePaperSeparatorError: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullablePaperJamError: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableRollPositionError: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullablePaperPresent: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableDrawerOpenError: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullablePrintUnitOpen: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableDrawer1OpenedMethod: StarIO10ReactNative::NullableDrawerOpenedMethod? { get }
+  @objc var nullableDrawer1OpenCloseSignal: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableDrawer2OpenedMethod: StarIO10ReactNative::NullableDrawerOpenedMethod? { get }
+  @objc var nullableDrawer2OpenCloseSignal: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableDrawer3OpenedMethod: StarIO10ReactNative::NullableDrawerOpenedMethod? { get }
+  @objc var nullableDrawer3OpenCloseSignal: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableDrawer4OpenedMethod: StarIO10ReactNative::NullableDrawerOpenedMethod? { get }
+  @objc var nullableDrawer4OpenCloseSignal: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableExternalDevice1Connected: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableExternalDevice2Connected: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableExternalDevice3Connected: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableExternalDevice4Connected: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullablePartsReplacementNotification: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableCleaningNotification: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableDetectedPaperWidth: StarIO10ReactNative::NullableInt? { get }
+  @objc var nullablePrintHeadThermistorError: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullablePrintHeadOverTemperature: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableReceiveBufferOverflow: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableUnrecoverableError: StarIO10ReactNative::NullableBool? { get }
+  @objc var nullableVoltageError: StarIO10ReactNative::NullableBool? { get }
+  @objc func getAllProperties() -> [Swift::String : Any]
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterTextAlignment) public enum TextAlignment : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterTextAlignment) public enum TextAlignment : Swift::Int, Swift::Sendable {
     case left
     case center
     case right
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandTemplateExtensionParameter) public class TemplateExtensionParameter : ObjectiveC.NSObject {
-    @objc public var enableArrayFieldData: Swift.Bool {
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandTemplateExtensionParameter) public class TemplateExtensionParameter : ObjectiveC::NSObject {
+    @objc public var enableArrayFieldData: Swift::Bool {
       @objc get
     }
-    @objc public func setEnableArrayFieldData(_ enableArrayFieldData: Swift.Bool) -> Self
+    @objc public func setEnableArrayFieldData(_ enableArrayFieldData: Swift::Bool) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@objcMembers @objc(STARIO10StarSpoolJobSettings) final public class StarSpoolJobSettings : ObjectiveC.NSObject, Swift.Sendable {
-  @objc override final public var description: Swift.String {
+@objcMembers @objc(STARIO10StarSpoolJobSettings) final public class StarSpoolJobSettings : ObjectiveC::NSObject, Swift::Sendable {
+  @objc override final public var description: Swift::String {
     @objc get
   }
-  @objc final public let isRetryEnabled: Swift.Bool
-  @objc final public let timeout: Swift.Int
-  @objc final public let note: Swift.String
-  @objc public init(isRetryEnabled: Swift.Bool, timeout: Swift.Int, note: Swift.String = "")
+  @objc final public let isRetryEnabled: Swift::Bool
+  @objc final public let timeout: Swift::Int
+  @objc final public let note: Swift::String
+  @objc public init(isRetryEnabled: Swift::Bool, timeout: Swift::Int, note: Swift::String = "")
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Bezel {
-  @objc(STARIO10StarXpandCommandBezelLEDType) public enum LEDType : Swift.Int, Swift.Sendable {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10GetStatusOptions) public class GetStatusOptions : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
+    @objc get
+  }
+  @objc public var timeout: Swift::Int
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Bezel {
+  @objc(STARIO10StarXpandCommandBezelLEDType) public enum LEDType : Swift::Int, Swift::Sendable {
     case holding
     case error
     case idle
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-@_inheritsConvenienceInitializers @objc public class Internal : ObjectiveC.NSObject {
-  @_inheritsConvenienceInitializers @objc(STARIO10InternalInterface) @objcMembers public class InternalInterface : ObjectiveC.NSObject {
+@_inheritsConvenienceInitializers @objc public class Internal : ObjectiveC::NSObject {
+  @_inheritsConvenienceInitializers @objc(STARIO10InternalInterface) @objcMembers public class InternalInterface : ObjectiveC::NSObject {
     @objc override dynamic public init()
-    @objc public static func appendLogHeader(_ header: Swift.String)
+    @objc public static func appendLogHeader(_ header: Swift::String)
     @objc deinit
   }
   @objc override dynamic public init()
   @objc deinit
 }
-@objc(STARIO10SpoolJobReceivedInterface) public enum SpoolJobReceivedInterface : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable {
+@objc(STARIO10SpoolJobReceivedInterface) public enum SpoolJobReceivedInterface : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
   case unknown
   case usbPrinterClass
   case usbAOA
@@ -251,146 +278,160 @@ extension StarIO10ReactNative.StarXpandCommand.Bezel {
   case cloudPRNT
   case webPRNT
   case smcs
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc(STARIO10DisplayDelegate) public protocol DisplayDelegate : Swift.Sendable {
-  @objc optional func display(printer: StarIO10ReactNative.StarPrinter, communicationErrorDidOccur error: any Swift.Error)
-  @objc optional func displayDidConnect(printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func displayDidDisconnect(printer: StarIO10ReactNative.StarPrinter)
+@objc(STARIO10DisplayDelegate) public protocol DisplayDelegate : Swift::Sendable {
+  @objc optional func display(printer: StarIO10ReactNative::StarPrinter, communicationErrorDidOccur error: any Swift::Error)
+  @objc optional func displayDidConnect(printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func displayDidDisconnect(printer: StarIO10ReactNative::StarPrinter)
 }
-extension StarIO10ReactNative.StarXpandCommand.MelodySpeaker {
-  @objcMembers @objc(STARIO10StarXpandCommandMelodySpeakerDriveRegisteredSoundParameter) public class DriveRegisteredSoundParameter : ObjectiveC.NSObject {
-    @objc final public let area: StarIO10ReactNative.StarXpandCommand.MelodySpeaker.SoundStorageArea
-    @objc final public let number: Swift.Int
-    @objc public var volume: Swift.Int {
-      @objc get
-    }
-    @objc public func setVolume(_ volume: Swift.Int) -> Self
-    @objc public init(area: StarIO10ReactNative.StarXpandCommand.MelodySpeaker.SoundStorageArea, number: Swift.Int)
-    @objc deinit
-  }
-}
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterTextWidthParameter) public class TextWidthParameter : ObjectiveC.NSObject {
-    @objc public var widthType: StarIO10ReactNative.StarXpandCommand.Printer.TextWidthType {
-      @objc get
-    }
-    @objc public func setWidthType(_ widthType: StarIO10ReactNative.StarXpandCommand.Printer.TextWidthType) -> Self
-    @objc public var alignment: StarIO10ReactNative.StarXpandCommand.Printer.TextAlignment {
-      @objc get
-    }
-    @objc public func setAlignment(_ alignment: StarIO10ReactNative.StarXpandCommand.Printer.TextAlignment) -> Self
-    @objc public var ellipsizeType: StarIO10ReactNative.StarXpandCommand.Printer.TextEllipsizeType {
-      @objc get
-    }
-    @objc public func setEllipsizeType(_ ellipsizeType: StarIO10ReactNative.StarXpandCommand.Printer.TextEllipsizeType) -> Self
-    @objc public var printType: StarIO10ReactNative.StarXpandCommand.Printer.TextPrintType {
-      @objc get
-    }
-    @objc public func setPrintType(_ printType: StarIO10ReactNative.StarXpandCommand.Printer.TextPrintType) -> Self
-    @objc override dynamic public init()
-    @objc deinit
-  }
-}
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPreSettingBuilder) public class PreSettingBuilder : ObjectiveC.NSObject {
-    @objc public func addPresenterSetting(_ builder: StarIO10ReactNative.StarXpandCommand.PresenterSettingBuilder) -> Self
-    @objc public func addBezelSetting(_ builder: StarIO10ReactNative.StarXpandCommand.BezelSettingBuilder) -> Self
-    @objc override dynamic public init()
-    @objc deinit
-  }
-}
-extension StarIO10ReactNative.StarXpandCommand.Bezel {
-  @objcMembers @objc(STARIO10StarXpandCommandBezelLEDAutomaticBlinkParameter) public class LEDAutomaticBlinkParameter : ObjectiveC.NSObject {
-    @objc public init(type: StarIO10ReactNative.StarXpandCommand.Bezel.LEDType)
-    @objc public var type: StarIO10ReactNative.StarXpandCommand.Bezel.LEDType {
-      get
-    }
-    @objc public var onTime: Swift.Int {
-      @objc get
-    }
-    @objc public func setOnTime(_ onTime: Swift.Int) -> Self
-    @objc public var offTime: Swift.Int {
-      @objc get
-    }
-    @objc public func setOffTime(_ offTime: Swift.Int) -> Self
-    @objc deinit
-  }
-}
-@objc(STARIO10PrinterDelegate) public protocol PrinterDelegate : Swift.Sendable {
-  @objc optional func printer(_ printer: StarIO10ReactNative.StarPrinter, communicationErrorDidOccur error: any Swift.Error)
-  @objc optional func printerIsReady(_ printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func printerDidHaveError(_ printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func printerIsPaperReady(_ printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func printerIsPaperNearEmpty(_ printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func printerIsPaperEmpty(_ printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func printerIsCoverOpen(_ printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func printerIsCoverClose(_ printer: StarIO10ReactNative.StarPrinter)
-}
-@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10ErrorDetail) public class StarIO10ErrorDetail : ObjectiveC.NSObject {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10GetStarConfigurationOptions) public class GetStarConfigurationOptions : ObjectiveC::NSObject {
+  @objc public var timeout: Swift::Int
+  @objc public var password: Swift::String?
   @objc override dynamic public init()
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterParameter) public class PrinterParameter : ObjectiveC.NSObject {
-    @objc public var templateExtension: StarIO10ReactNative.StarXpandCommand.TemplateExtensionParameter? {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker {
+  @objcMembers @objc(STARIO10StarXpandCommandMelodySpeakerDriveRegisteredSoundParameter) public class DriveRegisteredSoundParameter : ObjectiveC::NSObject {
+    @objc final public let area: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker.StarIO10ReactNative::SoundStorageArea
+    @objc final public let number: Swift::Int
+    @objc public var volume: Swift::Int {
       @objc get
     }
-    @objc public func setTemplateExtension(_ templateExtension: StarIO10ReactNative.StarXpandCommand.TemplateExtensionParameter) -> Self
+    @objc public func setVolume(_ volume: Swift::Int) -> Self
+    @objc public init(area: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker.StarIO10ReactNative::SoundStorageArea, number: Swift::Int)
+    @objc deinit
+  }
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterTextWidthParameter) public class TextWidthParameter : ObjectiveC::NSObject {
+    @objc public var widthType: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextWidthType {
+      @objc get
+    }
+    @objc public func setWidthType(_ widthType: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextWidthType) -> Self
+    @objc public var alignment: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextAlignment {
+      @objc get
+    }
+    @objc public func setAlignment(_ alignment: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextAlignment) -> Self
+    @objc public var ellipsizeType: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextEllipsizeType {
+      @objc get
+    }
+    @objc public func setEllipsizeType(_ ellipsizeType: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextEllipsizeType) -> Self
+    @objc public var printType: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextPrintType {
+      @objc get
+    }
+    @objc public func setPrintType(_ printType: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextPrintType) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterBlackMarkParameter) public class BlackMarkParameter : ObjectiveC.NSObject {
-    @objc public var enable: Swift.Bool {
-      @objc get
-    }
-    @objc public func setEnable(_ enable: Swift.Bool) -> Self
-    @objc public var position: StarIO10ReactNative.StarXpandCommand.Printer.BlackMarkPosition {
-      @objc get
-    }
-    @objc public func setPosition(_ position: StarIO10ReactNative.StarXpandCommand.Printer.BlackMarkPosition) -> Self
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPreSettingBuilder) public class PreSettingBuilder : ObjectiveC::NSObject {
+    @objc public func addPresenterSetting(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::PresenterSettingBuilder) -> Self
+    @objc public func addBezelSetting(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::BezelSettingBuilder) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterPDF417Parameter) public class PDF417Parameter : ObjectiveC.NSObject {
-    @objc final public let content: Swift.String
-    @objc public var column: Swift.Int {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Bezel {
+  @objcMembers @objc(STARIO10StarXpandCommandBezelLEDAutomaticBlinkParameter) public class LEDAutomaticBlinkParameter : ObjectiveC::NSObject {
+    @objc public init(type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Bezel.StarIO10ReactNative::LEDType)
+    @objc public var type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Bezel.StarIO10ReactNative::LEDType {
+      get
+    }
+    @objc public var onTime: Swift::Int {
       @objc get
     }
-    @objc public func setColumn(_ column: Swift.Int) -> Self
-    @objc public var line: Swift.Int {
+    @objc public func setOnTime(_ onTime: Swift::Int) -> Self
+    @objc public var offTime: Swift::Int {
       @objc get
     }
-    @objc public func setLine(_ line: Swift.Int) -> Self
-    @objc public var module: Swift.Int {
-      @objc get
-    }
-    @objc public func setModule(_ module: Swift.Int) -> Self
-    @objc public var aspect: Swift.Int {
-      @objc get
-    }
-    @objc public func setAspect(_ aspect: Swift.Int) -> Self
-    @objc public var level: StarIO10ReactNative.StarXpandCommand.Printer.PDF417Level {
-      @objc get
-    }
-    @objc public func setLevel(_ level: StarIO10ReactNative.StarXpandCommand.Printer.PDF417Level) -> Self
-    @objc public init(content: Swift.String)
+    @objc public func setOffTime(_ offTime: Swift::Int) -> Self
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Display {
-  @objc(STARIO10StarXpandCommandDisplayContrast) public enum Contrast : Swift.Int, Swift.Sendable {
+@objc(STARIO10PrinterDelegate) public protocol PrinterDelegate : Swift::Sendable {
+  @objc optional func printer(_ printer: StarIO10ReactNative::StarPrinter, communicationErrorDidOccur error: any Swift::Error)
+  @objc optional func printerIsReady(_ printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func printerDidHaveError(_ printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func printerIsPaperReady(_ printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func printerIsPaperNearEmpty(_ printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func printerIsPaperEmpty(_ printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func printerIsCoverOpen(_ printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func printerIsCoverClose(_ printer: StarIO10ReactNative::StarPrinter)
+}
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10ErrorDetail) public class StarIO10ErrorDetail : ObjectiveC::NSObject {
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10GetSpoolJobStatusListOptions) public class GetSpoolJobStatusListOptions : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
+    @objc get
+  }
+  @objc public var timeout: Swift::Int
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterParameter) public class PrinterParameter : ObjectiveC::NSObject {
+    @objc public var templateExtension: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::TemplateExtensionParameter? {
+      @objc get
+    }
+    @objc public func setTemplateExtension(_ templateExtension: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::TemplateExtensionParameter) -> Self
+    @objc override dynamic public init()
+    @objc deinit
+  }
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterBlackMarkParameter) public class BlackMarkParameter : ObjectiveC::NSObject {
+    @objc public var enable: Swift::Bool {
+      @objc get
+    }
+    @objc public func setEnable(_ enable: Swift::Bool) -> Self
+    @objc public var position: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BlackMarkPosition {
+      @objc get
+    }
+    @objc public func setPosition(_ position: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BlackMarkPosition) -> Self
+    @objc override dynamic public init()
+    @objc deinit
+  }
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterPDF417Parameter) public class PDF417Parameter : ObjectiveC::NSObject {
+    @objc final public let content: Swift::String
+    @objc public var column: Swift::Int {
+      @objc get
+    }
+    @objc public func setColumn(_ column: Swift::Int) -> Self
+    @objc public var line: Swift::Int {
+      @objc get
+    }
+    @objc public func setLine(_ line: Swift::Int) -> Self
+    @objc public var module: Swift::Int {
+      @objc get
+    }
+    @objc public func setModule(_ module: Swift::Int) -> Self
+    @objc public var aspect: Swift::Int {
+      @objc get
+    }
+    @objc public func setAspect(_ aspect: Swift::Int) -> Self
+    @objc public var level: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PDF417Level {
+      @objc get
+    }
+    @objc public func setLevel(_ level: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PDF417Level) -> Self
+    @objc public init(content: Swift::String)
+    @objc deinit
+  }
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display {
+  @objc(STARIO10StarXpandCommandDisplayContrast) public enum Contrast : Swift::Int, Swift::Sendable {
     case plus3
     case plus2
     case plus1
@@ -398,205 +439,215 @@ extension StarIO10ReactNative.StarXpandCommand.Display {
     case minus1
     case minus2
     case minus3
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(STARIO10Logger) @objcMembers final public class StarIO10Logger : ObjectiveC.NSObject {
-  @objc(sharedObject) public static let shared: StarIO10ReactNative.StarIO10Logger
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(STARIO10Logger) @objcMembers final public class StarIO10Logger : ObjectiveC::NSObject {
+  @objc(sharedObject) public static let shared: StarIO10ReactNative::StarIO10Logger
   @objc final public func start()
   @objc final public func stop()
   @objc deinit
 }
-@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10StarPrinterStatus) final public class StarPrinterStatus : ObjectiveC.NSObject, Swift.Sendable {
-  @objc override final public var description: Swift.String {
+@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10StarPrinterStatus) final public class StarPrinterStatus : ObjectiveC::NSObject, Swift::Sendable {
+  @objc override final public var description: Swift::String {
     @objc get
   }
-  @objc final public let hasError: Swift.Bool
-  @objc final public let coverOpen: Swift.Bool
-  @objc final public let drawerOpenCloseSignal: Swift.Bool
-  @objc final public let paperEmpty: Swift.Bool
-  @objc final public let paperNearEmpty: Swift.Bool
-  @objc final public var detail: any StarIO10ReactNative.StarPrinterStatusDetail {
+  @objc final public let hasError: Swift::Bool
+  @objc final public let coverOpen: Swift::Bool
+  @objc final public let drawerOpenCloseSignal: Swift::Bool
+  @objc final public let paperEmpty: Swift::Bool
+  @objc final public let paperNearEmpty: Swift::Bool
+  @objc final public var detail: any StarIO10ReactNative::StarPrinterStatusDetail {
     @objc get
   }
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Drawer {
-  @objc(STARIO10StarXpandCommandDrawerChannel) public enum Channel : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Drawer {
+  @objc(STARIO10StarXpandCommandDrawerChannel) public enum Channel : Swift::Int, Swift::Sendable {
     case no1
     case no2
     case no3
     case no4
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
 @objc(STARIO10StarDeviceDiscoveryManager) public protocol StarDeviceDiscoveryManager {
-  @objc weak var delegate: (any StarIO10ReactNative.StarDeviceDiscoveryManagerDelegate)? { get set }
-  @objc var discoveryTime: Swift.Int { get set }
-  @objc var isEnabledFindSameDevice: Swift.Bool { get set }
+  @objc weak var delegate: (any StarIO10ReactNative::StarDeviceDiscoveryManagerDelegate)? { get set }
+  @objc var discoveryTime: Swift::Int { get set }
+  @objc var isEnabledFindSameDevice: Swift::Bool { get set }
   @objc(startDiscoveryWithError:) func startDiscovery() throws
   @objc func stopDiscovery()
 }
 public protocol StarSettingDeviceDiscoveryManager : AnyObject {
-  var delegate: (any StarIO10ReactNative.StarSettingDeviceDiscoveryManagerDelegate)? { get set }
-  var discoveryTime: Swift.Int { get set }
-  var isEnabledFindSameDevice: Swift.Bool { get set }
+  var delegate: (any StarIO10ReactNative::StarSettingDeviceDiscoveryManagerDelegate)? { get set }
+  var discoveryTime: Swift::Int { get set }
+  var isEnabledFindSameDevice: Swift::Bool { get set }
   func startDiscovery() throws
   func stopDiscovery()
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class StarSettingDeviceDiscoveryManagerFactory : ObjectiveC.NSObject {
-  public static func create(interfaceTypes: [StarIO10ReactNative.InterfaceType]) throws -> any StarIO10ReactNative.StarSettingDeviceDiscoveryManager
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class StarSettingDeviceDiscoveryManagerFactory : ObjectiveC::NSObject {
+  public static func create(interfaceTypes: [StarIO10ReactNative::InterfaceType]) throws -> any StarIO10ReactNative::StarSettingDeviceDiscoveryManager
   @objc deinit
 }
-@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationUSB) public class StarPrinterInformationUSB : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationUSB) public class StarPrinterInformationUSB : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  @objc public var portName: Swift.String? {
+  @objc public var portName: Swift::String? {
     get
   }
-  @objc public var productSerialNumber: Swift.String? {
+  @objc public var productSerialNumber: Swift::String? {
     get
   }
-  @objc public var usbSerialNumber: Swift.String? {
+  @objc public var usbSerialNumber: Swift::String? {
     get
   }
   @objc override dynamic public init()
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterQRCodeParameter) public class QRCodeParameter : ObjectiveC.NSObject {
-    @objc final public let content: Swift.String
-    @objc public var model: StarIO10ReactNative.StarXpandCommand.Printer.QRCodeModel {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterQRCodeParameter) public class QRCodeParameter : ObjectiveC::NSObject {
+    @objc final public let content: Swift::String
+    @objc public var model: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeModel {
       @objc get
     }
-    @objc public func setModel(_ model: StarIO10ReactNative.StarXpandCommand.Printer.QRCodeModel) -> Self
-    @objc public var level: StarIO10ReactNative.StarXpandCommand.Printer.QRCodeLevel {
+    @objc public func setModel(_ model: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeModel) -> Self
+    @objc public var level: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeLevel {
       @objc get
     }
-    @objc public func setLevel(_ level: StarIO10ReactNative.StarXpandCommand.Printer.QRCodeLevel) -> Self
-    @objc public var cellSize: Swift.Int {
+    @objc public func setLevel(_ level: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeLevel) -> Self
+    @objc public var cellSize: Swift::Int {
       @objc get
     }
-    @objc public func setCellSize(_ cellSize: Swift.Int) -> Self
-    @objc public init(content: Swift.String)
+    @objc public func setCellSize(_ cellSize: Swift::Int) -> Self
+    @objc public init(content: Swift::String)
     @objc deinit
   }
 }
-@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationLan) public class StarPrinterInformationLan : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationLan) public class StarPrinterInformationLan : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  @objc public var macAddress: Swift.String? {
+  @objc public var macAddress: Swift::String? {
     get
   }
-  @objc public var ipAddress: Swift.String? {
+  @objc public var ipAddress: Swift::String? {
     get
   }
-  @objc public var uniqueId: Swift.String? {
+  @objc public var uniqueId: Swift::String? {
     get
   }
   @objc override dynamic public init()
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Buzzer {
-  @objc(STARIO10StarXpandCommandBuzzerChannel) public enum Channel : Swift.Int, Swift.Sendable {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10SpoolPrintOptions) public class SpoolPrintOptions : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
+    @objc get
+  }
+  @objc public var timeout: Swift::Int
+  @objc public var template: Swift::String?
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Buzzer {
+  @objc(STARIO10StarXpandCommandBuzzerChannel) public enum Channel : Swift::Int, Swift::Sendable {
     case no1
     case no2
     case no3
     case no4
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterPageModePrintDirection) public enum PageModePrintDirection : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterPageModePrintDirection) public enum PageModePrintDirection : Swift::Int, Swift::Sendable {
     case bottomToTop
     case leftToRight
     case rightToLeft
     case topToBottom
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-@objc(STARIO10DrawerOpenedMethod) public enum DrawerOpenedMethod : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable {
+@objc(STARIO10DrawerOpenedMethod) public enum DrawerOpenedMethod : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
   @objc(STARIO10DrawerOpenedMethodByHand) case byHand
   @objc(STARIO10DrawerOpenedMethodByCommand) case byCommand
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandMelodySpeakerBuilder) public class MelodySpeakerBuilder : ObjectiveC.NSObject {
-    @objc public func actionDriveRegisteredSound(_ parameter: StarIO10ReactNative.StarXpandCommand.MelodySpeaker.DriveRegisteredSoundParameter) -> Self
-    @objc public func actionDriveOneTimeSound(_ parameter: StarIO10ReactNative.StarXpandCommand.MelodySpeaker.DriveOneTimeSoundParameter) -> Self
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandMelodySpeakerBuilder) public class MelodySpeakerBuilder : ObjectiveC::NSObject {
+    @objc public func actionDriveRegisteredSound(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker.StarIO10ReactNative::DriveRegisteredSoundParameter) -> Self
+    @objc public func actionDriveOneTimeSound(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker.StarIO10ReactNative::DriveOneTimeSoundParameter) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@objc(STARIO10InputDeviceDelegate) public protocol InputDeviceDelegate : Swift.Sendable {
-  @objc optional func inputDevice(printer: StarIO10ReactNative.StarPrinter, communicationErrorDidOccur error: any Swift.Error)
-  @objc optional func inputDeviceDidConnect(printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func inputDeviceDidDisconnect(printer: StarIO10ReactNative.StarPrinter)
-  @objc optional func inputDevice(printer: StarIO10ReactNative.StarPrinter, didReceive data: Foundation.Data)
+@objc(STARIO10InputDeviceDelegate) public protocol InputDeviceDelegate : Swift::Sendable {
+  @objc optional func inputDevice(printer: StarIO10ReactNative::StarPrinter, communicationErrorDidOccur error: any Swift::Error)
+  @objc optional func inputDeviceDidConnect(printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func inputDeviceDidDisconnect(printer: StarIO10ReactNative::StarPrinter)
+  @objc optional func inputDevice(printer: StarIO10ReactNative::StarPrinter, didReceive data: Foundation::Data)
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterBaseMagnification) public enum BaseMagnification : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterBaseMagnification) public enum BaseMagnification : Swift::Int, Swift::Sendable {
     case standard
     case x1_5
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    case x1_41_height
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Display {
-  @objc(STARIO10StarXpandCommandDisplayCharacterEncodingType) public enum CharacterEncodingType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display {
+  @objc(STARIO10StarXpandCommandDisplayCharacterEncodingType) public enum CharacterEncodingType : Swift::Int, Swift::Sendable {
     case japanese
     case simplifiedChinese
     case traditionalChinese
     case korean
     case codePage
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Display {
-  @objcMembers @objc(STARIO10StarXpandCommandDisplayPositionParameter) public class PositionParameter : ObjectiveC.NSObject {
-    @objc final public let x: Swift.Int
-    @objc final public let y: Swift.Int
-    @objc public init(x: Swift.Int, y: Swift.Int)
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display {
+  @objcMembers @objc(STARIO10StarXpandCommandDisplayPositionParameter) public class PositionParameter : ObjectiveC::NSObject {
+    @objc final public let x: Swift::Int
+    @objc final public let y: Swift::Int
+    @objc public init(x: Swift::Int, y: Swift::Int)
     @objc deinit
   }
 }
-@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10NullableDrawerOpenedMethod) public class NullableDrawerOpenedMethod : ObjectiveC.NSObject {
-  @objc public var value: StarIO10ReactNative.DrawerOpenedMethod
+@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10NullableDrawerOpenedMethod) public class NullableDrawerOpenedMethod : ObjectiveC::NSObject {
+  @objc public var value: StarIO10ReactNative::DrawerOpenedMethod
   @objc deinit
 }
-@objc(STARIO10SpoolJobState) public enum SpoolJobState : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable {
+@objc(STARIO10SpoolJobState) public enum SpoolJobState : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
   case unknown
   case accepted
   case printFailedByTimeoutBeforePrinting
@@ -607,454 +658,490 @@ extension StarIO10ReactNative.StarXpandCommand.Display {
   case printFailedByPrinterError
   case printFailedByTimeout
   case printFailedByPowerOff
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterFontType) public enum FontType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterFontType) public enum FontType : Swift::Int, Swift::Sendable {
     case a
     case b
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterPageModeAreaParameter) public class PageModeAreaParameter : ObjectiveC.NSObject {
-    @objc final public let width: Swift.Double
-    @objc final public let height: Swift.Double
-    @objc public var x: Swift.Double {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterPageModeAreaParameter) public class PageModeAreaParameter : ObjectiveC::NSObject {
+    @objc final public let width: Swift::Double
+    @objc final public let height: Swift::Double
+    @objc public var x: Swift::Double {
       @objc get
     }
-    @objc public func setX(_ x: Swift.Double) -> Self
-    @objc public var y: Swift.Double {
+    @objc public func setX(_ x: Swift::Double) -> Self
+    @objc public var y: Swift::Double {
       @objc get
     }
-    @objc public func setY(_ y: Swift.Double) -> Self
-    @objc public init(width: Swift.Double, height: Swift.Double)
+    @objc public func setY(_ y: Swift::Double) -> Self
+    @objc public init(width: Swift::Double, height: Swift::Double)
     @objc deinit
   }
 }
 @available(iOS 13.0, *)
-extension StarIO10ReactNative.StarSettingDevice {
+extension StarIO10ReactNative::StarSettingDevice {
   public func open() async throws
   public func close() async
-  public func write(data: Foundation.Data, timeout: Swift.Int) async throws
-  public func read(size: Swift.Int) async throws -> Foundation.Data?
+  public func write(data: Foundation::Data, timeout: Swift::Int) async throws
+  public func read(size: Swift::Int) async throws -> Foundation::Data?
 }
-@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10StarPrinterInformation) public class StarPrinterInformation : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10StarPrinterInformation) public class StarPrinterInformation : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  @objc public var model: StarIO10ReactNative.StarPrinterModel {
+  @objc public var model: StarIO10ReactNative::StarPrinterModel {
     get
   }
-  @objc public var emulation: StarIO10ReactNative.StarPrinterEmulation {
+  @objc public var emulation: StarIO10ReactNative::StarPrinterEmulation {
     get
   }
-  @objc public var detail: StarIO10ReactNative.StarPrinterInformationDetail {
+  @objc public var detail: StarIO10ReactNative::StarPrinterInformationDetail {
     @objc get
   }
-  @objc public var reserved: [Swift.String : Any] {
+  @objc public var reserved: [Swift::String : Any] {
     @objc get
   }
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterLineStyle) public enum LineStyle : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterLineStyle) public enum LineStyle : Swift::Int, Swift::Sendable {
     case single
     case double
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-@_hasMissingDesignatedInitializers @objc(STARIO10StarPrinterSettingFirmware) public class StarPrinterSettingFirmware : ObjectiveC.NSObject {
-  @objc public var currentVersion: Swift.String {
+@_hasMissingDesignatedInitializers @objc(STARIO10StarPrinterSettingFirmware) public class StarPrinterSettingFirmware : ObjectiveC::NSObject {
+  @objc public var currentVersion: Swift::String {
     get
   }
-  @objc public var latestVersion: Swift.String? {
+  @objc public var latestVersion: Swift::String? {
     get
   }
-  @objc final public let isUpdatable: Swift.Bool
-  @objc weak public var updateDelegate: (any StarIO10ReactNative.FirmwareUpdateDelegate)?
+  @objc final public let isUpdatable: Swift::Bool
+  @objc weak public var updateDelegate: (any StarIO10ReactNative::FirmwareUpdateDelegate)?
   @objc deinit
 }
-@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(STARIO10StarDeviceDiscoveryManagerFactory) final public class StarDeviceDiscoveryManagerFactory : ObjectiveC.NSObject, Swift.Sendable {
-  public static func create(interfaceTypes: [StarIO10ReactNative.InterfaceType]) throws -> any StarIO10ReactNative.StarDeviceDiscoveryManager
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(STARIO10StarDeviceDiscoveryManagerFactory) final public class StarDeviceDiscoveryManagerFactory : ObjectiveC::NSObject, Swift::Sendable {
+  public static func create(interfaceTypes: [StarIO10ReactNative::InterfaceType]) throws -> any StarIO10ReactNative::StarDeviceDiscoveryManager
   @available(swift, obsoleted: 0.1)
-  @objc(createWithInterfaceTypes:error:) public static func create(interfaceTypes: [Swift.Int]) throws -> any StarIO10ReactNative.StarDeviceDiscoveryManager
+  @objc(createWithInterfaceTypes:error:) public static func create(interfaceTypes: [Swift::Int]) throws -> any StarIO10ReactNative::StarDeviceDiscoveryManager
   @objc deinit
 }
 public protocol StarSettingDeviceDiscoveryManagerDelegate : AnyObject {
-  func manager(_ manager: any StarIO10ReactNative.StarSettingDeviceDiscoveryManager, didFind settingDevice: StarIO10ReactNative.StarSettingDevice)
-  func managerDidFinishDiscovery(_ manager: any StarIO10ReactNative.StarSettingDeviceDiscoveryManager)
+  func manager(_ manager: any StarIO10ReactNative::StarSettingDeviceDiscoveryManager, didFind settingDevice: StarIO10ReactNative::StarSettingDevice)
+  func managerDidFinishDiscovery(_ manager: any StarIO10ReactNative::StarSettingDeviceDiscoveryManager)
 }
-extension StarIO10ReactNative.StarXpandCommand.Presenter {
-  @objcMembers @objc(STARIO10StarXpandCommandPresenterLEDAutomaticBlinkParameter) public class LEDAutomaticBlinkParameter : ObjectiveC.NSObject {
-    @objc public init(type: StarIO10ReactNative.StarXpandCommand.Presenter.LEDType)
-    @objc final public let type: StarIO10ReactNative.StarXpandCommand.Presenter.LEDType
-    @objc public var onTime: Swift.Int {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter {
+  @objcMembers @objc(STARIO10StarXpandCommandPresenterLEDAutomaticBlinkParameter) public class LEDAutomaticBlinkParameter : ObjectiveC::NSObject {
+    @objc public init(type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter.StarIO10ReactNative::LEDType)
+    @objc final public let type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter.StarIO10ReactNative::LEDType
+    @objc public var onTime: Swift::Int {
       @objc get
     }
-    @objc public func setOnTime(_ onTime: Swift.Int) -> Self
-    @objc public var offTime: Swift.Int {
+    @objc public func setOnTime(_ onTime: Swift::Int) -> Self
+    @objc public var offTime: Swift::Int {
       @objc get
     }
-    @objc public func setOffTime(_ offTime: Swift.Int) -> Self
+    @objc public func setOffTime(_ offTime: Swift::Int) -> Self
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPageModeParameter) public class PageModeParameter : ObjectiveC.NSObject {
-    @objc public var templateExtension: StarIO10ReactNative.StarXpandCommand.TemplateExtensionParameter? {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPageModeParameter) public class PageModeParameter : ObjectiveC::NSObject {
+    @objc public var templateExtension: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::TemplateExtensionParameter? {
       @objc get
     }
-    @objc public func setTemplateExtension(_ templateExtension: StarIO10ReactNative.StarXpandCommand.TemplateExtensionParameter) -> Self
+    @objc public func setTemplateExtension(_ templateExtension: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::TemplateExtensionParameter) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterAlignment) public enum Alignment : Swift.Int, Swift.Sendable {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10GetSpoolJobStatusOptions) public class GetSpoolJobStatusOptions : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
+    @objc get
+  }
+  @objc public var timeout: Swift::Int
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterAlignment) public enum Alignment : Swift::Int, Swift::Sendable {
     case left
     case center
     case right
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-@_hasMissingDesignatedInitializers @objc(STARIO10StarPrinter) public class StarPrinter : ObjectiveC.NSObject {
-  @objc public var information: StarIO10ReactNative.StarPrinterInformation? {
+@_hasMissingDesignatedInitializers @objc(STARIO10StarPrinter) public class StarPrinter : ObjectiveC::NSObject {
+  @objc public var information: StarIO10ReactNative::StarPrinterInformation? {
     get
   }
-  @objc public var connectionSettings: StarIO10ReactNative.StarConnectionSettings {
+  @objc public var connectionSettings: StarIO10ReactNative::StarConnectionSettings {
     get
   }
-  @objc public var printerDelegate: (any StarIO10ReactNative.PrinterDelegate)? {
+  @objc public var printerDelegate: (any StarIO10ReactNative::PrinterDelegate)? {
     @objc get
     @objc set(value)
   }
-  @objc public var drawerDelegate: (any StarIO10ReactNative.DrawerDelegate)? {
+  @objc public var drawerDelegate: (any StarIO10ReactNative::DrawerDelegate)? {
     @objc get
     @objc set(value)
   }
-  @objc public var inputDeviceDelegate: (any StarIO10ReactNative.InputDeviceDelegate)? {
+  @objc public var inputDeviceDelegate: (any StarIO10ReactNative::InputDeviceDelegate)? {
     @objc get
     @objc set(value)
   }
-  @objc public var displayDelegate: (any StarIO10ReactNative.DisplayDelegate)? {
+  @objc public var displayDelegate: (any StarIO10ReactNative::DisplayDelegate)? {
     @objc get
     @objc set(value)
   }
-  @objc override dynamic public var description: Swift.String {
+  @objc weak public var printProgressDelegate: (any StarIO10ReactNative::PrintProgressDelegate)?
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  @objc public var openTimeout: Swift.Int
-  @objc public var getStatusTimeout: Swift.Int
-  @objc public var printTimeout: Swift.Int
-  @objc public var starConfigurationTimeout: Swift.Int
-  @objc public var template: Swift.String?
-  @objc public var errorDetail: StarIO10ReactNative.StarIO10ErrorDetail {
+  @available(*, deprecated, message: "Please replace to OpenOptions.timeout")
+  @objc public var openTimeout: Swift::Int
+  @available(*, deprecated, message: "Please replace to GetStatusOptions.timeout, GetSpoolJobStatusOptions.timeout, GetSpoolJobStatusListOptions.timeout")
+  @objc public var getStatusTimeout: Swift::Int
+  @available(*, deprecated, message: "Please replace to PrintOptions.timeout, SpoolPrintOptions.timeout")
+  @objc public var printTimeout: Swift::Int
+  @available(*, deprecated, message: "Please replace to GetStarConfigurationOptions.timeout, SetStarConfigurationOptions.timeout")
+  @objc public var starConfigurationTimeout: Swift::Int
+  @available(*, deprecated, message: "Please replace to PrintOptions.template, SpoolPrintOptions.template")
+  @objc public var template: Swift::String?
+  @objc public var errorDetail: StarIO10ReactNative::StarIO10ErrorDetail {
     get
   }
-  @objc public var setting: StarIO10ReactNative.StarPrinterSetting? {
+  @objc public var setting: StarIO10ReactNative::StarPrinterSetting? {
     @objc get
   }
-  @objc(initWithConnectionSettings:) convenience public init(_ connectionSettings: StarIO10ReactNative.StarConnectionSettings)
+  @objc(initWithConnectionSettings:) convenience public init(_ connectionSettings: StarIO10ReactNative::StarConnectionSettings)
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterPageModeRectangleParameter) public class PageModeRectangleParameter : ObjectiveC.NSObject {
-    @objc final public let x: Swift.Double
-    @objc final public let y: Swift.Double
-    @objc final public let width: Swift.Double
-    @objc final public let height: Swift.Double
-    @objc public var thickness: Swift.Double {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterPageModeRectangleParameter) public class PageModeRectangleParameter : ObjectiveC::NSObject {
+    @objc final public let x: Swift::Double
+    @objc final public let y: Swift::Double
+    @objc final public let width: Swift::Double
+    @objc final public let height: Swift::Double
+    @objc public var thickness: Swift::Double {
       @objc get
     }
-    @objc public func setThickness(_ thickness: Swift.Double) -> Self
-    @objc public var roundCorner: Swift.Bool {
+    @objc public func setThickness(_ thickness: Swift::Double) -> Self
+    @objc public var roundCorner: Swift::Bool {
       @objc get
     }
-    @objc public func setRoundCorner(_ roundCorner: Swift.Bool) -> Self
-    @objc public var cornerRadius: Swift.Double {
+    @objc public func setRoundCorner(_ roundCorner: Swift::Bool) -> Self
+    @objc public var cornerRadius: Swift::Double {
       @objc get
     }
-    @objc public func setCornerRadius(_ cornerRadius: Swift.Double) -> Self
-    @objc public var lineStyle: StarIO10ReactNative.StarXpandCommand.Printer.LineStyle {
+    @objc public func setCornerRadius(_ cornerRadius: Swift::Double) -> Self
+    @objc public var lineStyle: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle {
       @objc get
     }
-    @objc public func setLineStyle(_ lineStyle: StarIO10ReactNative.StarXpandCommand.Printer.LineStyle) -> Self
-    @objc public init(x: Swift.Double, y: Swift.Double, width: Swift.Double, height: Swift.Double)
+    @objc public func setLineStyle(_ lineStyle: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle) -> Self
+    @objc public init(x: Swift::Double, y: Swift::Double, width: Swift::Double, height: Swift::Double)
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterTextParameter) public class TextParameter : ObjectiveC.NSObject {
-    public var width: Swift.Int? {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterTextParameter) public class TextParameter : ObjectiveC::NSObject {
+    public var width: Swift::Int? {
       get
     }
-    @objc public var widthParameter: StarIO10ReactNative.StarXpandCommand.Printer.TextWidthParameter? {
+    @objc public var widthParameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextWidthParameter? {
       @objc get
     }
-    @objc public func setWidth(_ width: Swift.Int, _ widthParameter: StarIO10ReactNative.StarXpandCommand.Printer.TextWidthParameter? = nil) -> Self
+    @objc public func setWidth(_ width: Swift::Int, _ widthParameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextWidthParameter? = nil) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
 @available(iOS 13.0, *)
-extension StarIO10ReactNative.StarPrinterSettingFirmware {
-  public func getCurrentVersion() async throws -> Swift.String
+extension StarIO10ReactNative::StarPrinterSettingFirmware {
+  public func getCurrentVersion() async throws -> Swift::String
   public func checkVersions() async throws
   public func update() async throws
 }
-public enum StarIO10Error : Swift.Error, Swift.Sendable {
-  case unknown(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case argument(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case badResponse(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case communication(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case illegalDeviceState(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case inUse(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case invalidOperation(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case notFound(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case unprintable(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none, status: StarIO10ReactNative.StarPrinterStatus? = nil)
-  case authentication(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case unsupportedModel(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case unsupportedOSVersion(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
-  case serverCommunication(message: Swift.String, errorCode: StarIO10ReactNative.StarIO10ErrorCode = StarIO10ErrorCode.none)
+public enum StarIO10Error : Swift::Error, Swift::Sendable {
+  case unknown(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case argument(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case badResponse(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case communication(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case illegalDeviceState(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case inUse(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case invalidOperation(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case notFound(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case unprintable(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none, status: StarIO10ReactNative::StarPrinterStatus? = nil)
+  case authentication(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case unsupportedModel(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case unsupportedOSVersion(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case serverCommunication(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
+  case memoryAllocationFailed(message: Swift::String, errorCode: StarIO10ReactNative::StarIO10ErrorCode = StarIO10ErrorCode.none)
 }
-extension StarIO10ReactNative.StarIO10Error : Swift.CustomStringConvertible {
-  public var description: Swift.String {
-    get
-  }
-}
-extension StarIO10ReactNative.StarIO10Error : Foundation.LocalizedError {
-  public var errorDescription: Swift.String? {
-    get
-  }
-  public var failureReason: Swift.String? {
-    get
-  }
-  public var recoverySuggestion: Swift.String? {
+extension StarIO10ReactNative::StarIO10Error : Swift::CustomStringConvertible {
+  public var description: Swift::String {
     get
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterImageParameter) public class ImageParameter : ObjectiveC.NSObject {
-    @objc final public let image: UIKit.UIImage
-    @objc final public let width: Swift.Int
-    @objc public var effectDiffusion: Swift.Bool {
+extension StarIO10ReactNative::StarIO10Error : Foundation::LocalizedError {
+  public var errorDescription: Swift::String? {
+    get
+  }
+  public var failureReason: Swift::String? {
+    get
+  }
+  public var recoverySuggestion: Swift::String? {
+    get
+  }
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterImageParameter) public class ImageParameter : ObjectiveC::NSObject {
+    @objc final public let image: UIKit::UIImage
+    @objc final public let width: Swift::Int
+    @objc public var effectDiffusion: Swift::Bool {
       @objc get
     }
-    @objc public func setEffectDiffusion(_ enable: Swift.Bool) -> Self
-    @objc public var threshold: Swift.Int {
+    @objc public func setEffectDiffusion(_ enable: Swift::Bool) -> Self
+    @objc public var threshold: Swift::Int {
       @objc get
     }
-    @objc public func setThreshold(_ threshold: Swift.Int) -> Self
-    @objc public init(image: UIKit.UIImage, width: Swift.Int)
+    @objc public func setThreshold(_ threshold: Swift::Int) -> Self
+    @objc public init(image: UIKit::UIImage, width: Swift::Int)
     @objc deinit
   }
 }
-@objc(STARIO10DrawerDelegate) public protocol DrawerDelegate : Swift.Sendable {
-  @objc optional func drawer(printer: StarIO10ReactNative.StarPrinter, communicationErrorDidOccur error: any Swift.Error)
-  @objc optional func drawer(printer: StarIO10ReactNative.StarPrinter, didSwitch openCloseSignal: Swift.Bool)
-  @objc optional func drawer(printer: StarIO10ReactNative.StarPrinter, didSwitchStatusDetails statusDetails: any StarIO10ReactNative.StarPrinterStatusDetail)
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10SetStarConfigurationOptions) public class SetStarConfigurationOptions : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
+    @objc get
+  }
+  @objc public var timeout: Swift::Int
+  @objc override dynamic public init()
+  @objc deinit
 }
-extension StarIO10ReactNative.StarPrinterStatus {
-  @objc final public var reserved: [Swift.String : Any] {
+@objc(STARIO10DrawerDelegate) public protocol DrawerDelegate : Swift::Sendable {
+  @objc optional func drawer(printer: StarIO10ReactNative::StarPrinter, communicationErrorDidOccur error: any Swift::Error)
+  @objc optional func drawer(printer: StarIO10ReactNative::StarPrinter, didSwitch openCloseSignal: Swift::Bool)
+  @objc optional func drawer(printer: StarIO10ReactNative::StarPrinter, didSwitchStatusDetails statusDetails: any StarIO10ReactNative::StarPrinterStatusDetail)
+}
+extension StarIO10ReactNative::StarPrinterStatus {
+  @objc final public var reserved: [Swift::String : Any] {
     @objc get
   }
 }
-@objc(STARIO10StarConfigurationSetResult) public enum StarConfigurationSetResult : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable {
+@objc(STARIO10StarConfigurationSetResult) public enum StarConfigurationSetResult : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
   case applied
   case accepted
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandBezelSettingBuilder) public class BezelSettingBuilder : ObjectiveC.NSObject {
-    @objc public func settingAutomaticPageLength(_ enable: Swift.Bool) -> Self
-    @objc public func settingLEDAutomaticBlink(_ parameter: StarIO10ReactNative.StarXpandCommand.Bezel.LEDAutomaticBlinkParameter) -> Self
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandBezelSettingBuilder) public class BezelSettingBuilder : ObjectiveC::NSObject {
+    @objc public func settingAutomaticPageLength(_ enable: Swift::Bool) -> Self
+    @objc public func settingLEDAutomaticBlink(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Bezel.StarIO10ReactNative::LEDAutomaticBlinkParameter) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@objc @_hasMissingDesignatedInitializers public class StarSettingDevice : ObjectiveC.NSObject {
-  public var information: StarIO10ReactNative.StarPrinterInformation? {
+@objc @_hasMissingDesignatedInitializers public class StarSettingDevice : ObjectiveC::NSObject {
+  public var information: StarIO10ReactNative::StarPrinterInformation? {
     get
   }
-  public var connectionSettings: StarIO10ReactNative.StarConnectionSettings {
+  public var connectionSettings: StarIO10ReactNative::StarConnectionSettings {
     get
   }
-  public var openTimeout: Swift.Int
-  public var communicationTimeout: Swift.Int
-  public var bleRssi: Swift.Int {
+  public var openTimeout: Swift::Int
+  public var communicationTimeout: Swift::Int
+  public var bleRssi: Swift::Int {
     get
   }
-  convenience public init(_ connectionSettings: StarIO10ReactNative.StarConnectionSettings)
+  convenience public init(_ connectionSettings: StarIO10ReactNative::StarConnectionSettings)
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterQRCodeLevel) public enum QRCodeLevel : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterQRCodeLevel) public enum QRCodeLevel : Swift::Int, Swift::Sendable {
     case l
     case m
     case q
     case h
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Presenter {
-  @objc(STARIO10StarXpandCommandPresenterLEDType) public enum LEDType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter {
+  @objc(STARIO10StarXpandCommandPresenterLEDType) public enum LEDType : Swift::Int, Swift::Sendable {
     case holding
     case error
     case idle
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-@objc @_hasMissingDesignatedInitializers public class WLanSettingServiceStatus : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@objc @_hasMissingDesignatedInitializers public class WLanSettingServiceStatus : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  final public let isInfrastructureMode: Swift.Bool
-  final public let isConnectedWiredLan: Swift.Bool
-  final public let isWlanDisabled: Swift.Bool
-  final public let isAPConnectionSucceeded: Swift.Bool
+  final public let isInfrastructureMode: Swift::Bool
+  final public let isConnectedWiredLan: Swift::Bool
+  final public let isWlanDisabled: Swift::Bool
+  final public let isAPConnectionSucceeded: Swift::Bool
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterTextPrintType) public enum TextPrintType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterTextPrintType) public enum TextPrintType : Swift::Int, Swift::Sendable {
     case goneWhenEmpty
     case always
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterLabelParameter) public class LabelParameter : ObjectiveC.NSObject {
-    @objc public func enable() -> Swift.Bool
-    @objc public func setEnable(_ enable: Swift.Bool) -> Self
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterLabelParameter) public class LabelParameter : ObjectiveC::NSObject {
+    @objc public func enable() -> Swift::Bool
+    @objc public func setEnable(_ enable: Swift::Bool) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterTextWidthType) public enum TextWidthType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterTextWidthType) public enum TextWidthType : Swift::Int, Swift::Sendable {
     case half
     case full
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Display {
-  @objcMembers @objc(STARIO10StarXpandCommandDisplayImageParameter) public class ImageParameter : ObjectiveC.NSObject {
-    @objc final public let image: UIKit.UIImage
-    @objc public var effectDiffusion: Swift.Bool {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display {
+  @objcMembers @objc(STARIO10StarXpandCommandDisplayImageParameter) public class ImageParameter : ObjectiveC::NSObject {
+    @objc final public let image: UIKit::UIImage
+    @objc public var effectDiffusion: Swift::Bool {
       @objc get
     }
-    @objc public func setEffectDiffusion(_ enable: Swift.Bool) -> Self
-    @objc public var threshold: Swift.Int {
+    @objc public func setEffectDiffusion(_ enable: Swift::Bool) -> Self
+    @objc public var threshold: Swift::Int {
       @objc get
     }
-    @objc public func setThreshold(_ threshold: Swift.Int) -> Self
-    @objc public init(image: UIKit.UIImage)
+    @objc public func setThreshold(_ threshold: Swift::Int) -> Self
+    @objc public init(image: UIKit::UIImage)
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterLogoParameter) public class LogoParameter : ObjectiveC.NSObject {
-    @objc final public let keyCode: Swift.String
-    @objc public init(keyCode: Swift.String)
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterLogoParameter) public class LogoParameter : ObjectiveC::NSObject {
+    @objc final public let keyCode: Swift::String
+    @objc public init(keyCode: Swift::String)
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterCharacterEncodingType) public enum CharacterEncodingType : Swift.Int, Swift.Sendable {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10PrintOptions) public class PrintOptions : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
+    @objc get
+  }
+  @objc public var timeout: Swift::Int
+  @objc public var template: Swift::String?
+  @objc public var enableCheckStatus: Swift::Bool
+  @objc public var requestId: Swift::String?
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterCharacterEncodingType) public enum CharacterEncodingType : Swift::Int, Swift::Sendable {
     case japanese
     case simplifiedChinese
     case traditionalChinese
     case korean
     case codePage
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.MelodySpeaker {
-  @objcMembers @objc(STARIO10StarXpandCommandMelodySpeakerDriveOneTimeSoundParameter) public class DriveOneTimeSoundParameter : ObjectiveC.NSObject {
-    @objc final public let source: Foundation.Data
-    @objc public var volume: Swift.Int {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker {
+  @objcMembers @objc(STARIO10StarXpandCommandMelodySpeakerDriveOneTimeSoundParameter) public class DriveOneTimeSoundParameter : ObjectiveC::NSObject {
+    @objc final public let source: Foundation::Data
+    @objc public var volume: Swift::Int {
       @objc get
     }
-    @objc public func setVolume(_ volume: Swift.Int) -> Self
-    @objc public init(source: Foundation.Data)
+    @objc public func setVolume(_ volume: Swift::Int) -> Self
+    @objc public init(source: Foundation::Data)
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterBlackMarkPosition) public enum BlackMarkPosition : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterBlackMarkPosition) public enum BlackMarkPosition : Swift::Int, Swift::Sendable {
     case front
     case back
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
 @available(iOS 13.0, *)
-extension StarIO10ReactNative.StarPrinter {
-  public func open() async throws
+extension StarIO10ReactNative::StarPrinter {
+  public func open(options: StarIO10ReactNative::OpenOptions? = nil) async throws
   public func close() async
-  public func write(data: Foundation.Data, timeout: Swift.Int = 10_000) async throws
-  public func read(size: Swift.Int) async throws -> Foundation.Data
-  public func print(raw: Foundation.Data) async throws
-  public func print(command: Swift.String) async throws
-  public func print(command: Swift.String, starSpoolJobSettings: StarIO10ReactNative.StarSpoolJobSettings) async throws -> Swift.Int
-  public func getStatus() async throws -> StarIO10ReactNative.StarPrinterStatus
-  public func getSpoolJobStatus(jobId: Swift.Int) async throws -> StarIO10ReactNative.StarSpoolJobStatus
-  public func getSpoolJobStatusList(size: Swift.Int) async throws -> [StarIO10ReactNative.StarSpoolJobStatus]
-  public func setStarConfiguration(starConfiguration: Swift.String) async throws -> StarIO10ReactNative.StarConfigurationSetResult
-  public func getStarConfiguration(password: Swift.String? = nil) async throws -> Swift.String
-  public func getDefaultStarConfiguration() async throws -> Swift.String
+  public func write(data: Foundation::Data, timeout: Swift::Int = 10_000) async throws
+  public func read(size: Swift::Int) async throws -> Foundation::Data
+  public func print(raw: Foundation::Data, options: StarIO10ReactNative::PrintOptions? = nil) async throws
+  public func print(command: Swift::String, options: StarIO10ReactNative::PrintOptions? = nil) async throws
+  public func print(command: Swift::String, starSpoolJobSettings: StarIO10ReactNative::StarSpoolJobSettings, options: StarIO10ReactNative::SpoolPrintOptions? = nil) async throws -> Swift::Int
+  public func getStatus(options: StarIO10ReactNative::GetStatusOptions? = nil) async throws -> StarIO10ReactNative::StarPrinterStatus
+  public func getSpoolJobStatus(jobId: Swift::Int, options: StarIO10ReactNative::GetSpoolJobStatusOptions? = nil) async throws -> StarIO10ReactNative::StarSpoolJobStatus
+  public func getSpoolJobStatusList(size: Swift::Int, options: StarIO10ReactNative::GetSpoolJobStatusListOptions? = nil) async throws -> [StarIO10ReactNative::StarSpoolJobStatus]
+  public func setStarConfiguration(starConfiguration: Swift::String, options: StarIO10ReactNative::SetStarConfigurationOptions? = nil) async throws -> StarIO10ReactNative::StarConfigurationSetResult
+  @available(*, deprecated, message: "Please use getStarConfiguration(options: GetStarConfigurationOptions)")
+  public func getStarConfiguration(password: Swift::String? = nil) async throws -> Swift::String
+  public func getStarConfiguration(options: StarIO10ReactNative::GetStarConfigurationOptions) async throws -> Swift::String
+  public func getDefaultStarConfiguration(options: StarIO10ReactNative::GetStarConfigurationOptions? = nil) async throws -> Swift::String
 }
-extension StarIO10ReactNative.StarXpandCommand.Display {
-  @objc(STARIO10StarXpandCommandDisplayInternationalCharacterType) public enum InternationalCharacterType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display {
+  @objc(STARIO10StarXpandCommandDisplayInternationalCharacterType) public enum InternationalCharacterType : Swift::Int, Swift::Sendable {
     case usa
     case france
     case germany
@@ -1069,91 +1156,91 @@ extension StarIO10ReactNative.StarXpandCommand.Display {
     case spain2
     case latinAmerica
     case korea
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Drawer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandDrawerOpenParameter) public class OpenParameter : ObjectiveC.NSObject {
-    @objc public var channel: StarIO10ReactNative.StarXpandCommand.Drawer.Channel {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Drawer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandDrawerOpenParameter) public class OpenParameter : ObjectiveC::NSObject {
+    @objc public var channel: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Drawer.StarIO10ReactNative::Channel {
       @objc get
     }
-    @objc public func setChannel(_ channel: StarIO10ReactNative.StarXpandCommand.Drawer.Channel) -> Self
-    @objc public var onTime: Swift.Int {
+    @objc public func setChannel(_ channel: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Drawer.StarIO10ReactNative::Channel) -> Self
+    @objc public var onTime: Swift::Int {
       @objc get
     }
-    @objc public func setOnTime(_ onTime: Swift.Int) -> Self
+    @objc public func setOnTime(_ onTime: Swift::Int) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@objc @_hasMissingDesignatedInitializers public class FoundAPInfo : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@objc @_hasMissingDesignatedInitializers public class FoundAPInfo : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  public var ssid: Swift.String {
+  public var ssid: Swift::String {
     get
   }
-  public var bssid: Swift.String {
+  public var bssid: Swift::String {
     get
   }
-  public var channel: Swift.Int {
+  public var channel: Swift::Int {
     get
   }
-  public var rssi: Swift.Int {
+  public var rssi: Swift::Int {
     get
   }
-  public var security: Swift.String {
+  public var security: Swift::String {
     get
   }
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterBarcodeParameter) public class BarcodeParameter : ObjectiveC.NSObject {
-    @objc final public let content: Swift.String
-    @objc final public let symbology: StarIO10ReactNative.StarXpandCommand.Printer.BarcodeSymbology
-    @objc public var printHRI: Swift.Bool {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterBarcodeParameter) public class BarcodeParameter : ObjectiveC::NSObject {
+    @objc final public let content: Swift::String
+    @objc final public let symbology: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeSymbology
+    @objc public var printHRI: Swift::Bool {
       @objc get
     }
-    @objc public func setPrintHRI(_ printHRI: Swift.Bool) -> Self
-    @objc public var barDots: Swift.Int {
+    @objc public func setPrintHRI(_ printHRI: Swift::Bool) -> Self
+    @objc public var barDots: Swift::Int {
       @objc get
     }
-    @objc public func setBarDots(_ barDots: Swift.Int) -> Self
-    @objc public var barRatioLevel: StarIO10ReactNative.StarXpandCommand.Printer.BarcodeBarRatioLevel {
+    @objc public func setBarDots(_ barDots: Swift::Int) -> Self
+    @objc public var barRatioLevel: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeBarRatioLevel {
       @objc get
     }
-    @objc public func setBarRatioLevel(_ barRatioLevel: StarIO10ReactNative.StarXpandCommand.Printer.BarcodeBarRatioLevel) -> Self
-    @objc public var height: Swift.Double {
+    @objc public func setBarRatioLevel(_ barRatioLevel: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeBarRatioLevel) -> Self
+    @objc public var height: Swift::Double {
       @objc get
     }
-    @objc public func setHeight(_ height: Swift.Double) -> Self
-    @objc public init(content: Swift.String, symbology: StarIO10ReactNative.StarXpandCommand.Printer.BarcodeSymbology)
+    @objc public func setHeight(_ height: Swift::Double) -> Self
+    @objc public init(content: Swift::String, symbology: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeSymbology)
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterQRCodeModel) public enum QRCodeModel : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterQRCodeModel) public enum QRCodeModel : Swift::Int, Swift::Sendable {
     case model1
     case model2
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandDrawerBuilder) public class DrawerBuilder : ObjectiveC.NSObject {
-    @objc public func actionOpen(_ parameter: StarIO10ReactNative.StarXpandCommand.Drawer.OpenParameter) -> Self
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandDrawerBuilder) public class DrawerBuilder : ObjectiveC::NSObject {
+    @objc public func actionOpen(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Drawer.StarIO10ReactNative::OpenParameter) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@objc(STARIO10StarPrinterModel) public enum StarPrinterModel : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable {
+@objc(STARIO10StarPrinterModel) public enum StarPrinterModel : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
   case unknown
   @objc(STARIO10StarPrinterModelTSP650II) case tsp650II
   @objc(STARIO10StarPrinterModelTSP700II) case tsp700II
@@ -1183,252 +1270,252 @@ extension StarIO10ReactNative.StarXpandCommand {
   @objc(STARIO10StarPrinterModelSP700) case sp700
   @objc(STARIO10StarPrinterModelTUP500) case tup500
   @objc(STARIO10StarPrinterModelmC_Connect_Drawer) case mC_Connect_Drawer
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc public class APInfo : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@objc public class APInfo : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  public var wlanMode: StarIO10ReactNative.WLanMode
-  public var ssid: Swift.String
-  public var securityType: StarIO10ReactNative.WLanSecurityType
-  public var password: Swift.String
-  public init(wLanMode: StarIO10ReactNative.WLanMode, ssid: Swift.String, securityType: StarIO10ReactNative.WLanSecurityType, password: Swift.String)
+  public var wlanMode: StarIO10ReactNative::WLanMode
+  public var ssid: Swift::String
+  public var securityType: StarIO10ReactNative::WLanSecurityType
+  public var password: Swift::String
+  public init(wLanMode: StarIO10ReactNative::WLanMode, ssid: Swift::String, securityType: StarIO10ReactNative::WLanSecurityType, password: Swift::String)
   @objc deinit
 }
-@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationBluetoothLE) public class StarPrinterInformationBluetoothLE : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationBluetoothLE) public class StarPrinterInformationBluetoothLE : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  @objc public var address: Swift.String? {
+  @objc public var address: Swift::String? {
     get
   }
-  @objc public var deviceName: Swift.String? {
+  @objc public var deviceName: Swift::String? {
     get
   }
-  @objc public var rssi: Foundation.NSNumber? {
+  @objc public var rssi: Foundation::NSNumber? {
     get
   }
   @objc override dynamic public init()
   @objc deinit
 }
-public enum WLanMode : Swift.UInt8, Swift.CustomStringConvertible, Swift.Sendable {
+public enum WLanMode : Swift::UInt8, Swift::CustomStringConvertible, Swift::Sendable {
   case unknown
   case infrastructure
   case accessPoint
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.UInt8)
-  public typealias RawValue = Swift.UInt8
-  public var rawValue: Swift.UInt8 {
+  public init?(rawValue: Swift::UInt8)
+  public typealias RawValue = Swift::UInt8
+  public var rawValue: Swift::UInt8 {
     get
   }
 }
-@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationBluetooth) public class StarPrinterInformationBluetooth : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationBluetooth) public class StarPrinterInformationBluetooth : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  @objc public var portName: Swift.String? {
+  @objc public var portName: Swift::String? {
     get
   }
-  @objc public var serialNumber: Swift.String? {
+  @objc public var serialNumber: Swift::String? {
     get
   }
-  @objc public var address: Swift.String? {
+  @objc public var address: Swift::String? {
     get
   }
   @objc override dynamic public init()
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterAmbiguousCharacterWidthType) public enum AmbiguousCharacterWidthType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterAmbiguousCharacterWidthType) public enum AmbiguousCharacterWidthType : Swift::Int, Swift::Sendable {
     case half
     case full
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterPageModeImageParameter) public class PageModeImageParameter : ObjectiveC.NSObject {
-    @objc final public let image: UIKit.UIImage
-    @objc final public let x: Swift.Double
-    @objc final public let y: Swift.Double
-    @objc final public let width: Swift.Int
-    @objc public var effectDiffusion: Swift.Bool {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterPageModeImageParameter) public class PageModeImageParameter : ObjectiveC::NSObject {
+    @objc final public let image: UIKit::UIImage
+    @objc final public let x: Swift::Double
+    @objc final public let y: Swift::Double
+    @objc final public let width: Swift::Int
+    @objc public var effectDiffusion: Swift::Bool {
       @objc get
     }
-    @objc public func setEffectDiffusion(_ enable: Swift.Bool) -> Self
-    @objc public var threshold: Swift.Int {
+    @objc public func setEffectDiffusion(_ enable: Swift::Bool) -> Self
+    @objc public var threshold: Swift::Int {
       @objc get
     }
-    @objc public func setThreshold(_ threshold: Swift.Int) -> Self
-    @objc public init(image: UIKit.UIImage, x: Swift.Double, y: Swift.Double, width: Swift.Int)
+    @objc public func setThreshold(_ threshold: Swift::Int) -> Self
+    @objc public init(image: UIKit::UIImage, x: Swift::Double, y: Swift::Double, width: Swift::Int)
     @objc deinit
   }
 }
-@_inheritsConvenienceInitializers @objc(STARIO10DiagInfoUpload) @objcMembers final public class StarIO10DiagInfoUpload : ObjectiveC.NSObject {
-  @objc(sharedObject) public static let shared: StarIO10ReactNative.StarIO10DiagInfoUpload
-  @objc final public var isEnabled: Swift.Bool {
+@_inheritsConvenienceInitializers @objc(STARIO10DiagInfoUpload) @objcMembers final public class StarIO10DiagInfoUpload : ObjectiveC::NSObject {
+  @objc(sharedObject) public static let shared: StarIO10ReactNative::StarIO10DiagInfoUpload
+  @objc final public var isEnabled: Swift::Bool {
     @objc get
     @objc set
   }
   @objc override dynamic public init()
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPageModeBuilder) public class PageModeBuilder : ObjectiveC.NSObject {
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPageModeBuilder) public class PageModeBuilder : ObjectiveC::NSObject {
     @objc override dynamic public init()
-    @objc public init(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.PageModeParameter)
-    @objc public func stylePrintDirection(_ direction: StarIO10ReactNative.StarXpandCommand.Printer.PageModePrintDirection) -> Self
-    @objc public func styleFont(_ type: StarIO10ReactNative.StarXpandCommand.Printer.FontType) -> Self
-    @objc public func styleBold(_ enable: Swift.Bool) -> Self
-    @objc public func styleInvert(_ enable: Swift.Bool) -> Self
-    @objc public func styleUnderLine(_ enable: Swift.Bool) -> Self
-    @objc public func styleMagnification(_ parameter: StarIO10ReactNative.StarXpandCommand.MagnificationParameter) -> Self
-    @objc public func styleBaseMagnification(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.BaseMagnificationParameter) -> Self
-    @objc public func styleCharacterSpace(_ width: Swift.Double) -> Self
-    @objc public func styleLineSpace(_ height: Swift.Double) -> Self
-    @objc public func styleVerticalPositionTo(_ position: Swift.Double) -> Self
-    @objc public func styleVerticalPositionBy(_ position: Swift.Double) -> Self
-    @objc public func styleHorizontalPositionTo(_ position: Swift.Double) -> Self
-    @objc public func styleHorizontalPositionBy(_ position: Swift.Double) -> Self
-    @objc public func styleHorizontalTabPositions(_ positions: [Swift.Int]) -> Self
-    @objc public func styleInternationalCharacter(_ type: StarIO10ReactNative.StarXpandCommand.Printer.InternationalCharacterType) -> Self
-    @objc public func styleSecondPriorityCharacterEncoding(_ type: StarIO10ReactNative.StarXpandCommand.Printer.CharacterEncodingType) -> Self
-    public func styleCJKCharacterPriority(_ types: [StarIO10ReactNative.StarXpandCommand.Printer.CJKCharacterType]) -> Self
+    @objc public init(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModeParameter)
+    @objc public func stylePrintDirection(_ direction: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModePrintDirection) -> Self
+    @objc public func styleFont(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::FontType) -> Self
+    @objc public func styleBold(_ enable: Swift::Bool) -> Self
+    @objc public func styleInvert(_ enable: Swift::Bool) -> Self
+    @objc public func styleUnderLine(_ enable: Swift::Bool) -> Self
+    @objc public func styleMagnification(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MagnificationParameter) -> Self
+    @objc public func styleBaseMagnification(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BaseMagnificationParameter) -> Self
+    @objc public func styleCharacterSpace(_ width: Swift::Double) -> Self
+    @objc public func styleLineSpace(_ height: Swift::Double) -> Self
+    @objc public func styleVerticalPositionTo(_ position: Swift::Double) -> Self
+    @objc public func styleVerticalPositionBy(_ position: Swift::Double) -> Self
+    @objc public func styleHorizontalPositionTo(_ position: Swift::Double) -> Self
+    @objc public func styleHorizontalPositionBy(_ position: Swift::Double) -> Self
+    @objc public func styleHorizontalTabPositions(_ positions: [Swift::Int]) -> Self
+    @objc public func styleInternationalCharacter(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::InternationalCharacterType) -> Self
+    @objc public func styleSecondPriorityCharacterEncoding(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CharacterEncodingType) -> Self
+    public func styleCJKCharacterPriority(_ types: [StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CJKCharacterType]) -> Self
     @available(swift, obsoleted: 0.1)
-    @objc(styleCJKCharacterPriority:) public func styleCJKCharacterPriority(_ types: [Swift.Int]) -> Self
-    @objc public func styleAmbiguousCharacterWidthType(_ type: StarIO10ReactNative.StarXpandCommand.Printer.AmbiguousCharacterWidthType) -> Self
-    @objc public func actionPrintText(_ content: Swift.String, _ parameter: StarIO10ReactNative.StarXpandCommand.Printer.TextParameter? = nil) -> Self
-    @objc public func actionPrintBarcode(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.BarcodeParameter) -> Self
-    @objc public func actionPrintPDF417(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.PDF417Parameter) -> Self
-    @objc public func actionPrintQRCode(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.QRCodeParameter) -> Self
-    @objc public func actionPrintImage(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.PageModeImageParameter) -> Self
-    @objc public func actionPrintRuledLine(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.PageModeRuledLineParameter) -> Self
-    @objc public func actionPrintRectangle(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.PageModeRectangleParameter) -> Self
-    @objc public func add(_ builder: StarIO10ReactNative.StarXpandCommand.PageModeBuilder) -> Self
-    @objc public func addPageMode(parameter: StarIO10ReactNative.StarXpandCommand.Printer.PageModeAreaParameter, builder: StarIO10ReactNative.StarXpandCommand.PageModeBuilder) -> Self
+    @objc(styleCJKCharacterPriority:) public func styleCJKCharacterPriority(_ types: [Swift::Int]) -> Self
+    @objc public func styleAmbiguousCharacterWidthType(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::AmbiguousCharacterWidthType) -> Self
+    @objc public func actionPrintText(_ content: Swift::String, _ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextParameter? = nil) -> Self
+    @objc public func actionPrintBarcode(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeParameter) -> Self
+    @objc public func actionPrintPDF417(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PDF417Parameter) -> Self
+    @objc public func actionPrintQRCode(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeParameter) -> Self
+    @objc public func actionPrintImage(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModeImageParameter) -> Self
+    @objc public func actionPrintRuledLine(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModeRuledLineParameter) -> Self
+    @objc public func actionPrintRectangle(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModeRectangleParameter) -> Self
+    @objc public func add(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::PageModeBuilder) -> Self
+    @objc public func addPageMode(parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModeAreaParameter, builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::PageModeBuilder) -> Self
     @objc deinit
   }
 }
-@objc(STARIO10FirmwareUpdateDelegate) public protocol FirmwareUpdateDelegate : Swift.Sendable {
-  @objc func firmwareUpdateProgress(_ firmware: StarIO10ReactNative.StarPrinterSettingFirmware, step: StarIO10ReactNative.FirmwareUpdateStep)
-  @objc func firmwareUpdateTransmitComplete(_ firmware: StarIO10ReactNative.StarPrinterSettingFirmware)
-  @objc func firmwareUpdate(_ firmware: StarIO10ReactNative.StarPrinterSettingFirmware, errorDidOccur error: any Swift.Error)
+@objc(STARIO10FirmwareUpdateDelegate) public protocol FirmwareUpdateDelegate : Swift::Sendable {
+  @objc func firmwareUpdateProgress(_ firmware: StarIO10ReactNative::StarPrinterSettingFirmware, step: StarIO10ReactNative::FirmwareUpdateStep)
+  @objc func firmwareUpdateTransmitComplete(_ firmware: StarIO10ReactNative::StarPrinterSettingFirmware)
+  @objc func firmwareUpdate(_ firmware: StarIO10ReactNative::StarPrinterSettingFirmware, errorDidOccur error: any Swift::Error)
 }
-extension StarIO10ReactNative.StarIO10Error : Foundation.CustomNSError {
-  public static var errorDomain: Swift.String {
+extension StarIO10ReactNative::StarIO10Error : Foundation::CustomNSError {
+  public static var errorDomain: Swift::String {
     get
   }
-  public var errorCode: Swift.Int {
+  public var errorCode: Swift::Int {
     get
   }
-  public var errorUserInfo: [Swift.String : Any] {
+  public var errorUserInfo: [Swift::String : Any] {
     get
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Presenter {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPresenterModeParameter) public class ModeParameter : ObjectiveC.NSObject {
-    @objc public var loop: Swift.Bool {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPresenterModeParameter) public class ModeParameter : ObjectiveC::NSObject {
+    @objc public var loop: Swift::Bool {
       @objc get
     }
-    @objc public func setLoop(_ loop: Swift.Bool) -> Self
-    @objc public var hold: Swift.Bool {
+    @objc public func setLoop(_ loop: Swift::Bool) -> Self
+    @objc public var hold: Swift::Bool {
       @objc get
     }
-    @objc public func setHold(_ hold: Swift.Bool) -> Self
-    @objc public var retract: Swift.Bool {
+    @objc public func setHold(_ hold: Swift::Bool) -> Self
+    @objc public var retract: Swift::Bool {
       @objc get
     }
-    @objc public func setRetract(_ retract: Swift.Bool) -> Self
-    @objc public var holdTime: Swift.Int {
+    @objc public func setRetract(_ retract: Swift::Bool) -> Self
+    @objc public var holdTime: Swift::Int {
       @objc get
     }
-    @objc public func setHoldTime(_ holdTime: Swift.Int) -> Self
+    @objc public func setHoldTime(_ holdTime: Swift::Int) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterBuilder) public class PrinterBuilder : ObjectiveC.NSObject {
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPrinterBuilder) public class PrinterBuilder : ObjectiveC::NSObject {
     @objc override dynamic public init()
-    @objc public init(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.PrinterParameter)
-    @objc public func styleAlignment(_ position: StarIO10ReactNative.StarXpandCommand.Printer.Alignment) -> Self
-    @objc public func styleFont(_ type: StarIO10ReactNative.StarXpandCommand.Printer.FontType) -> Self
-    @objc public func styleBold(_ enable: Swift.Bool) -> Self
-    @objc public func styleInvert(_ enable: Swift.Bool) -> Self
-    @objc public func styleUnderLine(_ enable: Swift.Bool) -> Self
-    @objc public func styleMagnification(_ parameter: StarIO10ReactNative.StarXpandCommand.MagnificationParameter) -> Self
-    @objc public func styleBaseMagnification(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.BaseMagnificationParameter) -> Self
-    @objc public func styleCharacterSpace(_ width: Swift.Double) -> Self
-    @objc public func styleLineSpace(_ height: Swift.Double) -> Self
-    @objc public func styleHorizontalPositionTo(_ position: Swift.Double) -> Self
-    @objc public func styleHorizontalPositionBy(_ position: Swift.Double) -> Self
-    @objc public func styleHorizontalTabPositions(_ position: [Swift.Int]) -> Self
-    @objc public func styleInternationalCharacter(_ type: StarIO10ReactNative.StarXpandCommand.Printer.InternationalCharacterType) -> Self
-    @objc public func styleSecondPriorityCharacterEncoding(_ type: StarIO10ReactNative.StarXpandCommand.Printer.CharacterEncodingType) -> Self
-    public func styleCJKCharacterPriority(_ types: [StarIO10ReactNative.StarXpandCommand.Printer.CJKCharacterType]) -> Self
+    @objc public init(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PrinterParameter)
+    @objc public func styleAlignment(_ position: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::Alignment) -> Self
+    @objc public func styleFont(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::FontType) -> Self
+    @objc public func styleBold(_ enable: Swift::Bool) -> Self
+    @objc public func styleInvert(_ enable: Swift::Bool) -> Self
+    @objc public func styleUnderLine(_ enable: Swift::Bool) -> Self
+    @objc public func styleMagnification(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MagnificationParameter) -> Self
+    @objc public func styleBaseMagnification(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BaseMagnificationParameter) -> Self
+    @objc public func styleCharacterSpace(_ width: Swift::Double) -> Self
+    @objc public func styleLineSpace(_ height: Swift::Double) -> Self
+    @objc public func styleHorizontalPositionTo(_ position: Swift::Double) -> Self
+    @objc public func styleHorizontalPositionBy(_ position: Swift::Double) -> Self
+    @objc public func styleHorizontalTabPositions(_ position: [Swift::Int]) -> Self
+    @objc public func styleInternationalCharacter(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::InternationalCharacterType) -> Self
+    @objc public func styleSecondPriorityCharacterEncoding(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CharacterEncodingType) -> Self
+    public func styleCJKCharacterPriority(_ types: [StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CJKCharacterType]) -> Self
     @available(swift, obsoleted: 0.1)
-    @objc(styleCJKCharacterPriority:) public func styleCJKCharacterPriority(_ types: [Swift.Int]) -> Self
-    @objc public func styleAmbiguousCharacterWidthType(_ type: StarIO10ReactNative.StarXpandCommand.Printer.AmbiguousCharacterWidthType) -> Self
-    @objc public func actionCut(_ type: StarIO10ReactNative.StarXpandCommand.Printer.CutType) -> Self
-    @objc public func actionFeed(_ height: Swift.Double) -> Self
-    @objc public func actionFeedLine(_ lines: Swift.Int) -> Self
+    @objc(styleCJKCharacterPriority:) public func styleCJKCharacterPriority(_ types: [Swift::Int]) -> Self
+    @objc public func styleAmbiguousCharacterWidthType(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::AmbiguousCharacterWidthType) -> Self
+    @objc public func actionCut(_ type: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CutType) -> Self
+    @objc public func actionFeed(_ height: Swift::Double) -> Self
+    @objc public func actionFeedLine(_ lines: Swift::Int) -> Self
     @objc public func actionSeparatorFeed() -> Self
-    @objc public func actionPrintText(_ content: Swift.String, _ parameter: StarIO10ReactNative.StarXpandCommand.Printer.TextParameter? = nil) -> Self
-    @objc public func actionPrintLogo(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.LogoParameter) -> Self
-    @objc public func actionPrintBarcode(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.BarcodeParameter) -> Self
-    @objc public func actionPrintPDF417(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.PDF417Parameter) -> Self
-    @objc public func actionPrintQRCode(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.QRCodeParameter) -> Self
-    @objc public func actionPrintImage(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.ImageParameter) -> Self
-    @objc public func actionPrintRuledLine(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.RuledLineParameter) -> Self
-    @objc public func add(_ builder: StarIO10ReactNative.StarXpandCommand.PrinterBuilder) -> Self
-    @objc public func addPageMode(parameter: StarIO10ReactNative.StarXpandCommand.Printer.PageModeAreaParameter, builder: StarIO10ReactNative.StarXpandCommand.PageModeBuilder) -> Self
+    @objc public func actionPrintText(_ content: Swift::String, _ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextParameter? = nil) -> Self
+    @objc public func actionPrintLogo(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LogoParameter) -> Self
+    @objc public func actionPrintBarcode(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeParameter) -> Self
+    @objc public func actionPrintPDF417(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PDF417Parameter) -> Self
+    @objc public func actionPrintQRCode(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeParameter) -> Self
+    @objc public func actionPrintImage(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::ImageParameter) -> Self
+    @objc public func actionPrintRuledLine(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::RuledLineParameter) -> Self
+    @objc public func add(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::PrinterBuilder) -> Self
+    @objc public func addPageMode(parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModeAreaParameter, builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::PageModeBuilder) -> Self
     @objc deinit
   }
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class StarWLanSetting : StarIO10ReactNative.StarSettingDevice {
-  public var serviceStatus: StarIO10ReactNative.WLanSettingServiceStatus? {
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class StarWLanSetting : StarIO10ReactNative::StarSettingDevice {
+  public var serviceStatus: StarIO10ReactNative::WLanSettingServiceStatus? {
     get
   }
-  convenience public init(starSettingDevice: StarIO10ReactNative.StarSettingDevice)
+  convenience public init(starSettingDevice: StarIO10ReactNative::StarSettingDevice)
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Buzzer {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandBuzzerDriveParameter) public class DriveParameter : ObjectiveC.NSObject {
-    @objc public var channel: StarIO10ReactNative.StarXpandCommand.Buzzer.Channel {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Buzzer {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandBuzzerDriveParameter) public class DriveParameter : ObjectiveC::NSObject {
+    @objc public var channel: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Buzzer.StarIO10ReactNative::Channel {
       @objc get
     }
-    @objc public func setChannel(_ channel: StarIO10ReactNative.StarXpandCommand.Buzzer.Channel) -> Self
-    @objc public var `repeat`: Swift.Int {
+    @objc public func setChannel(_ channel: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Buzzer.StarIO10ReactNative::Channel) -> Self
+    @objc public var `repeat`: Swift::Int {
       @objc get
     }
-    @objc public func setRepeat(_ repeat: Swift.Int) -> Self
-    @objc public var onTime: Swift.Int {
+    @objc public func setRepeat(_ repeat: Swift::Int) -> Self
+    @objc public var onTime: Swift::Int {
       @objc get
     }
-    @objc public func setOnTime(_ onTime: Swift.Int) -> Self
-    @objc public var offTime: Swift.Int {
+    @objc public func setOnTime(_ onTime: Swift::Int) -> Self
+    @objc public var offTime: Swift::Int {
       @objc get
     }
-    @objc public func setOffTime(_ offTime: Swift.Int) -> Self
+    @objc public func setOffTime(_ offTime: Swift::Int) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterInternationalCharacterType) public enum InternationalCharacterType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterInternationalCharacterType) public enum InternationalCharacterType : Swift::Int, Swift::Sendable {
     case usa
     case france
     case germany
@@ -1451,44 +1538,53 @@ extension StarIO10ReactNative.StarXpandCommand.Printer {
     case arabic
     case india
     case legal
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
 @objc(STARIO10StarDeviceDiscoveryManagerDelegate) public protocol StarDeviceDiscoveryManagerDelegate {
-  @objc(manager:didFindPrinter:) func manager(_ manager: any StarIO10ReactNative.StarDeviceDiscoveryManager, didFind printer: StarIO10ReactNative.StarPrinter)
-  @objc func managerDidFinishDiscovery(_ manager: any StarIO10ReactNative.StarDeviceDiscoveryManager)
+  @objc(manager:didFindPrinter:) func manager(_ manager: any StarIO10ReactNative::StarDeviceDiscoveryManager, didFind printer: StarIO10ReactNative::StarPrinter)
+  @objc func managerDidFinishDiscovery(_ manager: any StarIO10ReactNative::StarDeviceDiscoveryManager)
 }
-@objc(STARIO10FirmwareUpdateStep) public enum FirmwareUpdateStep : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable {
-  @objc(STARIO10FirmwareUpdateStepDownloading) case downloading
-  @objc(STARIO10FirmwareUpdateStepTransmitting) case transmitting
-  public var description: Swift.String {
+@objc(STARIO10FirmwareUpdateStep) public enum FirmwareUpdateStep : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
+  @objc(STARIO10FirmwareUpdateStepDownloading) case downloading = 0
+  @objc(STARIO10FirmwareUpdateStepTransmitting) case transmitting = 5
+  @objc(STARIO10FirmwareUpdateStepTransmitting10Percent) case transmitting10Percent = 10
+  @objc(STARIO10FirmwareUpdateStepTransmitting20Percent) case transmitting20Percent = 20
+  @objc(STARIO10FirmwareUpdateStepTransmitting30Percent) case transmitting30Percent = 30
+  @objc(STARIO10FirmwareUpdateStepTransmitting40Percent) case transmitting40Percent = 40
+  @objc(STARIO10FirmwareUpdateStepTransmitting50Percent) case transmitting50Percent = 50
+  @objc(STARIO10FirmwareUpdateStepTransmitting60Percent) case transmitting60Percent = 60
+  @objc(STARIO10FirmwareUpdateStepTransmitting70Percent) case transmitting70Percent = 70
+  @objc(STARIO10FirmwareUpdateStepTransmitting80Percent) case transmitting80Percent = 80
+  @objc(STARIO10FirmwareUpdateStepTransmitting90Percent) case transmitting90Percent = 90
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterTextEllipsizeType) public enum TextEllipsizeType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterTextEllipsizeType) public enum TextEllipsizeType : Swift::Int, Swift::Sendable {
     case none
     case start
     case middle
     case end
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterBarcodeSymbology) public enum BarcodeSymbology : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterBarcodeSymbology) public enum BarcodeSymbology : Swift::Int, Swift::Sendable {
     case upcE
     case upcA
     case jan8
@@ -1500,14 +1596,14 @@ extension StarIO10ReactNative.StarXpandCommand.Printer {
     case code128
     case code93
     case nw7
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-@objc(STARIO10ErrorCode) public enum StarIO10ErrorCode : Swift.Int, Swift.CaseIterable, Swift.Sendable {
+@objc(STARIO10ErrorCode) public enum StarIO10ErrorCode : Swift::Int, Swift::CaseIterable, Swift::Sendable {
   @objc(STARIO10ErrorCodeNone) case none = 0
   @objc(STARIO10ErrorCodeDeviceHasError) case deviceHasError = 1000
   @objc(STARIO10ErrorCodePrinterHoldingPaper) case printerHoldingPaper = 1001
@@ -1533,140 +1629,140 @@ extension StarIO10ReactNative.StarXpandCommand.Printer {
   @objc(STARIO10ErrorCodeServerUrlError) case serverUrlError = 8001
   @objc(STARIO10ErrorCodeServerRequestParameterError) case serverRequestParameterError = 8002
   @objc(STARIO10ErrorCodeServerAuthenticationError) case serverAuthenticationError = 8003
-  public init?(rawValue: Swift.Int)
-  public typealias AllCases = [StarIO10ReactNative.StarIO10ErrorCode]
-  public typealias RawValue = Swift.Int
-  nonisolated public static var allCases: [StarIO10ReactNative.StarIO10ErrorCode] {
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [StarIO10ReactNative::StarIO10ErrorCode]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [StarIO10ReactNative::StarIO10ErrorCode] {
     get
   }
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-extension StarIO10ReactNative.StarIO10ErrorCode : Swift.CustomStringConvertible {
-  public var description: Swift.String {
+  public var rawValue: Swift::Int {
     get
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterRuledLineParameter) public class RuledLineParameter : ObjectiveC.NSObject {
-    @objc final public let width: Swift.Double
-    @objc public var x: Swift.Double {
+extension StarIO10ReactNative::StarIO10ErrorCode : Swift::CustomStringConvertible {
+  public var description: Swift::String {
+    get
+  }
+}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterRuledLineParameter) public class RuledLineParameter : ObjectiveC::NSObject {
+    @objc final public let width: Swift::Double
+    @objc public var x: Swift::Double {
       @objc get
     }
-    @objc public func setX(_ x: Swift.Double) -> Self
-    @objc public var thickness: Swift.Double {
+    @objc public func setX(_ x: Swift::Double) -> Self
+    @objc public var thickness: Swift::Double {
       @objc get
     }
-    @objc public func setThickness(_ thickness: Swift.Double) -> Self
-    @objc public var lineStyle: StarIO10ReactNative.StarXpandCommand.Printer.LineStyle {
+    @objc public func setThickness(_ thickness: Swift::Double) -> Self
+    @objc public var lineStyle: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle {
       @objc get
     }
-    @objc public func setLineStyle(_ lineStyle: StarIO10ReactNative.StarXpandCommand.Printer.LineStyle) -> Self
-    @objc public init(width: Swift.Double)
+    @objc public func setLineStyle(_ lineStyle: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle) -> Self
+    @objc public init(width: Swift::Double)
     @objc deinit
   }
 }
-@objcMembers @objc(STARIO10StarConnectionSettings) public class StarConnectionSettings : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@objcMembers @objc(STARIO10StarConnectionSettings) public class StarConnectionSettings : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  @objc public static let FIRST_FOUND_DEVICE: Swift.String
-  @objc public var interfaceType: StarIO10ReactNative.InterfaceType
-  @objc public var identifier: Swift.String
-  @objc public var autoSwitchInterface: Swift.Bool
-  @objc public init(interfaceType: StarIO10ReactNative.InterfaceType, identifier: Swift.String = FIRST_FOUND_DEVICE, autoSwitchInterface: Swift.Bool = true)
+  @objc public static let FIRST_FOUND_DEVICE: Swift::String
+  @objc public var interfaceType: StarIO10ReactNative::InterfaceType
+  @objc public var identifier: Swift::String
+  @objc public var autoSwitchInterface: Swift::Bool
+  @objc public init(interfaceType: StarIO10ReactNative::InterfaceType, identifier: Swift::String = FIRST_FOUND_DEVICE, autoSwitchInterface: Swift::Bool = true)
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.MelodySpeaker {
-  @objc(STARIO10StarXpandCommandMelodySpeakerSoundStorageArea) public enum SoundStorageArea : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker {
+  @objc(STARIO10StarXpandCommandMelodySpeakerSoundStorageArea) public enum SoundStorageArea : Swift::Int, Swift::Sendable {
     case area1
     case area2
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10NullableInt) public class NullableInt : ObjectiveC.NSObject {
-  @objc public var value: Swift.Int
+@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10NullableInt) public class NullableInt : ObjectiveC::NSObject {
+  @objc public var value: Swift::Int
   @objc deinit
 }
-extension StarIO10ReactNative.StarSettingDevice {
-  public func open(completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  public func close(completion: @escaping () -> Swift.Void)
-  public func write(data: Foundation.Data, timeout: Swift.Int, completion: @escaping ((any Swift.Error)?) -> Swift.Void)
-  public func read(size: Swift.Int, completion: @escaping (Foundation.Data?, (any Swift.Error)?) -> Swift.Void)
+extension StarIO10ReactNative::StarSettingDevice {
+  public func open(completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  public func close(completion: @escaping () -> Swift::Void)
+  public func write(data: Foundation::Data, timeout: Swift::Int, completion: @escaping ((any Swift::Error)?) -> Swift::Void)
+  public func read(size: Swift::Int, completion: @escaping (Foundation::Data?, (any Swift::Error)?) -> Swift::Void)
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterBarcodeBarRatioLevel) public enum BarcodeBarRatioLevel : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterBarcodeBarRatioLevel) public enum BarcodeBarRatioLevel : Swift::Int, Swift::Sendable {
     case levelPlus1
     case level0
     case levelMinus1
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterPageModeRuledLineParameter) public class PageModeRuledLineParameter : ObjectiveC.NSObject {
-    @objc final public let xStart: Swift.Double
-    @objc final public let yStart: Swift.Double
-    @objc final public let xEnd: Swift.Double
-    @objc final public let yEnd: Swift.Double
-    @objc public var thickness: Swift.Double {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterPageModeRuledLineParameter) public class PageModeRuledLineParameter : ObjectiveC::NSObject {
+    @objc final public let xStart: Swift::Double
+    @objc final public let yStart: Swift::Double
+    @objc final public let xEnd: Swift::Double
+    @objc final public let yEnd: Swift::Double
+    @objc public var thickness: Swift::Double {
       @objc get
     }
-    @objc public func setThickness(_ thickness: Swift.Double) -> Self
-    @objc public var lineStyle: StarIO10ReactNative.StarXpandCommand.Printer.LineStyle {
+    @objc public func setThickness(_ thickness: Swift::Double) -> Self
+    @objc public var lineStyle: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle {
       @objc get
     }
-    @objc public func setLineStyle(_ lineStyle: StarIO10ReactNative.StarXpandCommand.Printer.LineStyle) -> Self
-    @objc public init(xStart: Swift.Double, yStart: Swift.Double, xEnd: Swift.Double, yEnd: Swift.Double)
+    @objc public func setLineStyle(_ lineStyle: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle) -> Self
+    @objc public init(xStart: Swift::Double, yStart: Swift::Double, xEnd: Swift::Double, yEnd: Swift::Double)
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandDocumentBuilder) public class DocumentBuilder : ObjectiveC.NSObject {
-    @objc public func settingTopMargin(_ height: Swift.Double) -> Self
-    @objc public func settingBlackMark(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.BlackMarkParameter) -> Self
-    @objc public func settingLabel(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.LabelParameter) -> Self
-    @objc public func settingHoldPrint(_ parameter: StarIO10ReactNative.StarXpandCommand.Printer.HoldPrintParameter) -> Self
-    @objc public func settingPrintableArea(_ width: Swift.Double) -> Self
-    @objc public func addPrinter(_ builder: StarIO10ReactNative.StarXpandCommand.PrinterBuilder) -> Self
-    @objc public func addDrawer(_ builder: StarIO10ReactNative.StarXpandCommand.DrawerBuilder) -> Self
-    @objc public func addBuzzer(_ builder: StarIO10ReactNative.StarXpandCommand.BuzzerBuilder) -> Self
-    @objc public func addMelodySpeaker(_ builder: StarIO10ReactNative.StarXpandCommand.MelodySpeakerBuilder) -> Self
-    @objc public func addDisplay(_ builder: StarIO10ReactNative.StarXpandCommand.DisplayBuilder) -> Self
-    @objc public func addRaw(_ content: Foundation.Data) -> Self
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandDocumentBuilder) public class DocumentBuilder : ObjectiveC::NSObject {
+    @objc public func settingTopMargin(_ height: Swift::Double) -> Self
+    @objc public func settingBlackMark(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BlackMarkParameter) -> Self
+    @objc public func settingLabel(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LabelParameter) -> Self
+    @objc public func settingHoldPrint(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::HoldPrintParameter) -> Self
+    @objc public func settingPrintableArea(_ width: Swift::Double) -> Self
+    @objc public func addPrinter(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::PrinterBuilder) -> Self
+    @objc public func addDrawer(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::DrawerBuilder) -> Self
+    @objc public func addBuzzer(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::BuzzerBuilder) -> Self
+    @objc public func addMelodySpeaker(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeakerBuilder) -> Self
+    @objc public func addDisplay(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::DisplayBuilder) -> Self
+    @objc public func addRaw(_ content: Foundation::Data) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationDetail) public class StarPrinterInformationDetail : ObjectiveC.NSObject {
-  @objc override dynamic public var description: Swift.String {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarPrinterInformationDetail) public class StarPrinterInformationDetail : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
     @objc get
   }
-  @objc public var lan: StarIO10ReactNative.StarPrinterInformationLan {
+  @objc public var lan: StarIO10ReactNative::StarPrinterInformationLan {
     get
   }
-  @objc public var bluetooth: StarIO10ReactNative.StarPrinterInformationBluetooth {
+  @objc public var bluetooth: StarIO10ReactNative::StarPrinterInformationBluetooth {
     get
   }
-  @objc public var bluetoothLE: StarIO10ReactNative.StarPrinterInformationBluetoothLE {
+  @objc public var bluetoothLE: StarIO10ReactNative::StarPrinterInformationBluetoothLE {
     get
   }
-  @objc public var usb: StarIO10ReactNative.StarPrinterInformationUSB {
+  @objc public var usb: StarIO10ReactNative::StarPrinterInformationUSB {
     get
   }
   @objc override dynamic public init()
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterPDF417Level) public enum PDF417Level : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterPDF417Level) public enum PDF417Level : Swift::Int, Swift::Sendable {
     case ecc0
     case ecc1
     case ecc2
@@ -1676,300 +1772,311 @@ extension StarIO10ReactNative.StarXpandCommand.Printer {
     case ecc6
     case ecc7
     case ecc8
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objcMembers @objc(STARIO10StarXpandCommandPrinterHoldPrintParameter) public class HoldPrintParameter : ObjectiveC.NSObject {
-    @objc final public let enable: Swift.Bool
-    @objc public init(enable: Swift.Bool)
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objcMembers @objc(STARIO10StarXpandCommandPrinterHoldPrintParameter) public class HoldPrintParameter : ObjectiveC::NSObject {
+    @objc final public let enable: Swift::Bool
+    @objc public init(enable: Swift::Bool)
     @objc deinit
   }
 }
-@objc(STARIO10InterfaceType) public enum InterfaceType : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable {
+@objc(STARIO10InterfaceType) public enum InterfaceType : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable {
   @objc(STARIO10InterfaceTypeUnknown) case unknown
   @objc(STARIO10InterfaceTypeUSB) case usb
   @objc(STARIO10InterfaceTypeBluetooth) case bluetooth
   @objc(STARIO10InterfaceTypeBluetoothLE) case bluetoothLE
   @objc(STARIO10InterfaceTypeLAN) case lan
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10NullableBool) public class NullableBool : ObjectiveC.NSObject {
-  @objc public var value: Swift.Bool
+@_hasMissingDesignatedInitializers @objcMembers @objc(STARIO10NullableBool) public class NullableBool : ObjectiveC::NSObject {
+  @objc public var value: Swift::Bool
   @objc deinit
 }
 @available(iOS 13.0, *)
-extension StarIO10ReactNative.StarWLanSetting {
+extension StarIO10ReactNative::StarWLanSetting {
   @available(iOS 13.0, *)
   public func initSetting() async throws
-  public func loadCurrentInfo() async throws -> StarIO10ReactNative.CurrentWLanInfo
-  public func setupConnection(apInfo: StarIO10ReactNative.APInfo) async throws
-  public func fetchNearbyAccessPointInfo() async throws -> [StarIO10ReactNative.FoundAPInfo]
+  public func loadCurrentInfo() async throws -> StarIO10ReactNative::CurrentWLanInfo
+  public func setupConnection(apInfo: StarIO10ReactNative::APInfo) async throws
+  public func fetchNearbyAccessPointInfo() async throws -> [StarIO10ReactNative::FoundAPInfo]
 }
-public enum WLanSecurityType : Swift.RawRepresentable, Swift.CustomStringConvertible, Swift.Sendable {
+public enum WLanSecurityType : Swift::RawRepresentable, Swift::CustomStringConvertible, Swift::Sendable {
   case unknown
   case open
   case wpaPersonal
   case wpa2Personal
   case wpa3SAE
   case auto
-  public init?(rawValue: [Swift.UInt8])
-  public var rawValue: [Swift.UInt8] {
+  public init?(rawValue: [Swift::UInt8])
+  public var rawValue: [Swift::UInt8] {
     get
   }
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public typealias RawValue = [Swift.UInt8]
+  public typealias RawValue = [Swift::UInt8]
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandBuzzerBuilder) public class BuzzerBuilder : ObjectiveC.NSObject {
-    @objc public func actionDrive(_ parameter: StarIO10ReactNative.StarXpandCommand.Buzzer.DriveParameter) -> Self
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandBuzzerBuilder) public class BuzzerBuilder : ObjectiveC::NSObject {
+    @objc public func actionDrive(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Buzzer.StarIO10ReactNative::DriveParameter) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarIO10ErrorDetail {
-  @objc dynamic public var autoSwitchInterfaceOpenErrors: Foundation.NSDictionary? {
+extension StarIO10ReactNative::StarIO10ErrorDetail {
+  @objc dynamic public var autoSwitchInterfaceOpenErrors: Foundation::NSDictionary? {
     @objc get
   }
 }
-@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommand) public class StarXpandCommand : ObjectiveC.NSObject {
-  @objc @_inheritsConvenienceInitializers public class Printer : ObjectiveC.NSObject {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommand) public class StarXpandCommand : ObjectiveC::NSObject {
+  @objc @_inheritsConvenienceInitializers public class Printer : ObjectiveC::NSObject {
     @objc override dynamic public init()
     @objc deinit
   }
-  @objc @_inheritsConvenienceInitializers public class Buzzer : ObjectiveC.NSObject {
+  @objc @_inheritsConvenienceInitializers public class Buzzer : ObjectiveC::NSObject {
     @objc override dynamic public init()
     @objc deinit
   }
-  @objc @_inheritsConvenienceInitializers public class Drawer : ObjectiveC.NSObject {
+  @objc @_inheritsConvenienceInitializers public class Drawer : ObjectiveC::NSObject {
     @objc override dynamic public init()
     @objc deinit
   }
-  @objc @_inheritsConvenienceInitializers public class MelodySpeaker : ObjectiveC.NSObject {
+  @objc @_inheritsConvenienceInitializers public class MelodySpeaker : ObjectiveC::NSObject {
     @objc override dynamic public init()
     @objc deinit
   }
-  @objc @_inheritsConvenienceInitializers public class Presenter : ObjectiveC.NSObject {
+  @objc @_inheritsConvenienceInitializers public class Presenter : ObjectiveC::NSObject {
     @objc override dynamic public init()
     @objc deinit
   }
-  @objc @_inheritsConvenienceInitializers public class Display : ObjectiveC.NSObject {
+  @objc @_inheritsConvenienceInitializers public class Display : ObjectiveC::NSObject {
     @objc override dynamic public init()
     @objc deinit
   }
-  @objc @_inheritsConvenienceInitializers public class Bezel : ObjectiveC.NSObject {
+  @objc @_inheritsConvenienceInitializers public class Bezel : ObjectiveC::NSObject {
     @objc override dynamic public init()
     @objc deinit
   }
   @objc override dynamic public init()
   @objc deinit
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterCutType) public enum CutType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterCutType) public enum CutType : Swift::Int, Swift::Sendable {
     case full
     case partial
     case fullDirect
     case partialDirect
     case tearOff
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandBuilder) public class StarXpandCommandBuilder : ObjectiveC.NSObject {
-    @objc public var preSetting: StarIO10ReactNative.StarXpandCommand.PreSettingBuilder?
-    @objc public func addDocument(_ builder: StarIO10ReactNative.StarXpandCommand.DocumentBuilder) -> Self
-    @objc public func getCommands() -> Swift.String
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandBuilder) public class StarXpandCommandBuilder : ObjectiveC::NSObject {
+    @objc public var preSetting: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::PreSettingBuilder?
+    @objc public func addDocument(_ builder: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::DocumentBuilder) -> Self
+    @objc public func getCommands() -> Swift::String
     @objc override dynamic public init()
     @objc deinit
   }
 }
-extension StarIO10ReactNative.StarXpandCommand.Printer {
-  @objc(STARIO10StarXpandCommandPrinterCJKCharacterType) public enum CJKCharacterType : Swift.Int, Swift.Sendable {
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer {
+  @objc(STARIO10StarXpandCommandPrinterCJKCharacterType) public enum CJKCharacterType : Swift::Int, Swift::Sendable {
     case japanese
     case simplifiedChinese
     case traditionalChinese
     case korean
-    public init?(rawValue: Swift.Int)
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
 }
-extension StarIO10ReactNative.StarXpandCommand {
-  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPresenterSettingBuilder) public class PresenterSettingBuilder : ObjectiveC.NSObject {
-    @objc public func settingMode(_ parameter: StarIO10ReactNative.StarXpandCommand.Presenter.ModeParameter) -> Self
-    @objc public func settingLEDAutomaticBlink(parameter: StarIO10ReactNative.StarXpandCommand.Presenter.LEDAutomaticBlinkParameter) -> Self
+extension StarIO10ReactNative::StarXpandCommand {
+  @_inheritsConvenienceInitializers @objcMembers @objc(STARIO10StarXpandCommandPresenterSettingBuilder) public class PresenterSettingBuilder : ObjectiveC::NSObject {
+    @objc public func settingMode(_ parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter.StarIO10ReactNative::ModeParameter) -> Self
+    @objc public func settingLEDAutomaticBlink(parameter: StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter.StarIO10ReactNative::LEDAutomaticBlinkParameter) -> Self
     @objc override dynamic public init()
     @objc deinit
   }
 }
-@objc(STARIO10MaintenanceInformationType) public enum MaintenanceInformationType : Swift.Int, Swift.CustomStringConvertible, Swift.Sendable, Swift.CaseIterable {
+@_inheritsConvenienceInitializers @objcMembers @objc(STARIO10OpenOptions) public class OpenOptions : ObjectiveC::NSObject {
+  @objc override dynamic public var description: Swift::String {
+    @objc get
+  }
+  @objc public var timeout: Swift::Int
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc(STARIO10MaintenanceInformationType) public enum MaintenanceInformationType : Swift::Int, Swift::CustomStringConvertible, Swift::Sendable, Swift::CaseIterable {
   @objc(STARIO10MaintenanceInformationTypeThermalHeadEnergizeCount) case thermalHeadEnergizeCount
   @objc(STARIO10MaintenanceInformationTypeLineFeedMotorDistanceDots) case lineFeedMotorDistanceDots
   @objc(STARIO10MaintenanceInformationTypeCutterDriveCount) case cutterDriveCount
   @objc(STARIO10MaintenanceInformationTypePowerOnTimeMin) case powerOnTimeMin
-  public var description: Swift.String {
+  public var description: Swift::String {
     get
   }
-  public init?(rawValue: Swift.Int)
-  public typealias AllCases = [StarIO10ReactNative.MaintenanceInformationType]
-  public typealias RawValue = Swift.Int
-  nonisolated public static var allCases: [StarIO10ReactNative.MaintenanceInformationType] {
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [StarIO10ReactNative::MaintenanceInformationType]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [StarIO10ReactNative::MaintenanceInformationType] {
     get
   }
-  public var rawValue: Swift.Int {
+  public var rawValue: Swift::Int {
     get
   }
 }
-@_hasMissingDesignatedInitializers @objc(STARIO10StarPrinterSettingMaintenance) public class StarPrinterSettingMaintenance : ObjectiveC.NSObject {
+@_hasMissingDesignatedInitializers @objc(STARIO10StarPrinterSettingMaintenance) public class StarPrinterSettingMaintenance : ObjectiveC::NSObject {
   @objc deinit
 }
 @available(iOS 13.0, *)
-extension StarIO10ReactNative.StarPrinterSettingMaintenance {
-  public func getInformation() async throws -> [StarIO10ReactNative.MaintenanceInformationType : Swift.Int]
-  public func resetInformation(_ types: [StarIO10ReactNative.MaintenanceInformationType]) async throws
+extension StarIO10ReactNative::StarPrinterSettingMaintenance {
+  public func getInformation() async throws -> [StarIO10ReactNative::MaintenanceInformationType : Swift::Int]
+  public func resetInformation(_ types: [StarIO10ReactNative::MaintenanceInformationType]) async throws
 }
-@objc extension StarIO10ReactNative.StarPrinterSettingMaintenance {
-  @objc dynamic public func getInformation(completion: @escaping ([Swift.Int : Swift.Int]?, (any Swift.Error)?) -> Swift.Void)
-  @objc dynamic public func resetInformation(_ typeValues: [Swift.Int], completion: @escaping ((any Swift.Error)?) -> Swift.Void)
+@objc extension StarIO10ReactNative::StarPrinterSettingMaintenance {
+  @objc dynamic public func getInformation(completion: @escaping ([Swift::Int : Swift::Int]?, (any Swift::Error)?) -> Swift::Void)
+  @objc dynamic public func resetInformation(_ typeValues: [Swift::Int], completion: @escaping ((any Swift::Error)?) -> Swift::Void)
 }
-extension StarIO10ReactNative.StarPrinterEmulation : Swift.Equatable {}
-extension StarIO10ReactNative.StarPrinterEmulation : Swift.Hashable {}
-extension StarIO10ReactNative.StarPrinterEmulation : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.CursorState : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.CursorState : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.CursorState : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextAlignment : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextAlignment : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextAlignment : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Bezel.LEDType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Bezel.LEDType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Bezel.LEDType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.SpoolJobReceivedInterface : Swift.Equatable {}
-extension StarIO10ReactNative.SpoolJobReceivedInterface : Swift.Hashable {}
-extension StarIO10ReactNative.SpoolJobReceivedInterface : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.Contrast : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.Contrast : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.Contrast : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Drawer.Channel : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Drawer.Channel : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Drawer.Channel : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Buzzer.Channel : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Buzzer.Channel : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Buzzer.Channel : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.PageModePrintDirection : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.PageModePrintDirection : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.PageModePrintDirection : Swift.RawRepresentable {}
-extension StarIO10ReactNative.DrawerOpenedMethod : Swift.Equatable {}
-extension StarIO10ReactNative.DrawerOpenedMethod : Swift.Hashable {}
-extension StarIO10ReactNative.DrawerOpenedMethod : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BaseMagnification : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BaseMagnification : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BaseMagnification : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.CharacterEncodingType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.CharacterEncodingType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.CharacterEncodingType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.SpoolJobState : Swift.Equatable {}
-extension StarIO10ReactNative.SpoolJobState : Swift.Hashable {}
-extension StarIO10ReactNative.SpoolJobState : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.FontType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.FontType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.FontType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.LineStyle : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.LineStyle : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.LineStyle : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.Alignment : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.Alignment : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.Alignment : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarConfigurationSetResult : Swift.Equatable {}
-extension StarIO10ReactNative.StarConfigurationSetResult : Swift.Hashable {}
-extension StarIO10ReactNative.StarConfigurationSetResult : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.QRCodeLevel : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.QRCodeLevel : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.QRCodeLevel : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Presenter.LEDType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Presenter.LEDType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Presenter.LEDType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextPrintType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextPrintType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextPrintType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarPrinterModel : Swift.Equatable {}
-extension StarIO10ReactNative.StarPrinterModel : Swift.Hashable {}
-extension StarIO10ReactNative.StarPrinterModel : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextWidthType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextWidthType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextWidthType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CharacterEncodingType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CharacterEncodingType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CharacterEncodingType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BlackMarkPosition : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BlackMarkPosition : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BlackMarkPosition : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.InternationalCharacterType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.InternationalCharacterType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Display.InternationalCharacterType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.QRCodeModel : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.QRCodeModel : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.QRCodeModel : Swift.RawRepresentable {}
-extension StarIO10ReactNative.WLanMode : Swift.Equatable {}
-extension StarIO10ReactNative.WLanMode : Swift.Hashable {}
-extension StarIO10ReactNative.WLanMode : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.AmbiguousCharacterWidthType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.AmbiguousCharacterWidthType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.AmbiguousCharacterWidthType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.InternationalCharacterType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.InternationalCharacterType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.InternationalCharacterType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.FirmwareUpdateStep : Swift.Equatable {}
-extension StarIO10ReactNative.FirmwareUpdateStep : Swift.Hashable {}
-extension StarIO10ReactNative.FirmwareUpdateStep : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextEllipsizeType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextEllipsizeType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.TextEllipsizeType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BarcodeSymbology : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BarcodeSymbology : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BarcodeSymbology : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarIO10ErrorCode : Swift.Equatable {}
-extension StarIO10ReactNative.StarIO10ErrorCode : Swift.Hashable {}
-extension StarIO10ReactNative.StarIO10ErrorCode : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.MelodySpeaker.SoundStorageArea : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.MelodySpeaker.SoundStorageArea : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.MelodySpeaker.SoundStorageArea : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BarcodeBarRatioLevel : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BarcodeBarRatioLevel : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.BarcodeBarRatioLevel : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.PDF417Level : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.PDF417Level : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.PDF417Level : Swift.RawRepresentable {}
-extension StarIO10ReactNative.InterfaceType : Swift.Equatable {}
-extension StarIO10ReactNative.InterfaceType : Swift.Hashable {}
-extension StarIO10ReactNative.InterfaceType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.WLanSecurityType : Swift.Equatable {}
-extension StarIO10ReactNative.WLanSecurityType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CutType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CutType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CutType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CJKCharacterType : Swift.Equatable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CJKCharacterType : Swift.Hashable {}
-extension StarIO10ReactNative.StarXpandCommand.Printer.CJKCharacterType : Swift.RawRepresentable {}
-extension StarIO10ReactNative.MaintenanceInformationType : Swift.Equatable {}
-extension StarIO10ReactNative.MaintenanceInformationType : Swift.Hashable {}
-extension StarIO10ReactNative.MaintenanceInformationType : Swift.RawRepresentable {}
+extension StarIO10ReactNative::StarPrinterEmulation : Swift::Equatable {}
+extension StarIO10ReactNative::StarPrinterEmulation : Swift::Hashable {}
+extension StarIO10ReactNative::StarPrinterEmulation : Swift::RawRepresentable {}
+extension StarIO10ReactNative::PrintProgressStep : Swift::Equatable {}
+extension StarIO10ReactNative::PrintProgressStep : Swift::Hashable {}
+extension StarIO10ReactNative::PrintProgressStep : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::CursorState : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::CursorState : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::CursorState : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextAlignment : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextAlignment : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextAlignment : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Bezel.StarIO10ReactNative::LEDType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Bezel.StarIO10ReactNative::LEDType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Bezel.StarIO10ReactNative::LEDType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::SpoolJobReceivedInterface : Swift::Equatable {}
+extension StarIO10ReactNative::SpoolJobReceivedInterface : Swift::Hashable {}
+extension StarIO10ReactNative::SpoolJobReceivedInterface : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::Contrast : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::Contrast : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::Contrast : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Drawer.StarIO10ReactNative::Channel : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Drawer.StarIO10ReactNative::Channel : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Drawer.StarIO10ReactNative::Channel : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Buzzer.StarIO10ReactNative::Channel : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Buzzer.StarIO10ReactNative::Channel : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Buzzer.StarIO10ReactNative::Channel : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModePrintDirection : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModePrintDirection : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PageModePrintDirection : Swift::RawRepresentable {}
+extension StarIO10ReactNative::DrawerOpenedMethod : Swift::Equatable {}
+extension StarIO10ReactNative::DrawerOpenedMethod : Swift::Hashable {}
+extension StarIO10ReactNative::DrawerOpenedMethod : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BaseMagnification : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BaseMagnification : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BaseMagnification : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::CharacterEncodingType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::CharacterEncodingType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::CharacterEncodingType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::SpoolJobState : Swift::Equatable {}
+extension StarIO10ReactNative::SpoolJobState : Swift::Hashable {}
+extension StarIO10ReactNative::SpoolJobState : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::FontType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::FontType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::FontType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::LineStyle : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::Alignment : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::Alignment : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::Alignment : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarConfigurationSetResult : Swift::Equatable {}
+extension StarIO10ReactNative::StarConfigurationSetResult : Swift::Hashable {}
+extension StarIO10ReactNative::StarConfigurationSetResult : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeLevel : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeLevel : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeLevel : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter.StarIO10ReactNative::LEDType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter.StarIO10ReactNative::LEDType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Presenter.StarIO10ReactNative::LEDType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextPrintType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextPrintType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextPrintType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarPrinterModel : Swift::Equatable {}
+extension StarIO10ReactNative::StarPrinterModel : Swift::Hashable {}
+extension StarIO10ReactNative::StarPrinterModel : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextWidthType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextWidthType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextWidthType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CharacterEncodingType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CharacterEncodingType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CharacterEncodingType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BlackMarkPosition : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BlackMarkPosition : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BlackMarkPosition : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::InternationalCharacterType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::InternationalCharacterType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Display.StarIO10ReactNative::InternationalCharacterType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeModel : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeModel : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::QRCodeModel : Swift::RawRepresentable {}
+extension StarIO10ReactNative::WLanMode : Swift::Equatable {}
+extension StarIO10ReactNative::WLanMode : Swift::Hashable {}
+extension StarIO10ReactNative::WLanMode : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::AmbiguousCharacterWidthType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::AmbiguousCharacterWidthType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::AmbiguousCharacterWidthType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::InternationalCharacterType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::InternationalCharacterType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::InternationalCharacterType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::FirmwareUpdateStep : Swift::Equatable {}
+extension StarIO10ReactNative::FirmwareUpdateStep : Swift::Hashable {}
+extension StarIO10ReactNative::FirmwareUpdateStep : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextEllipsizeType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextEllipsizeType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::TextEllipsizeType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeSymbology : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeSymbology : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeSymbology : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarIO10ErrorCode : Swift::Equatable {}
+extension StarIO10ReactNative::StarIO10ErrorCode : Swift::Hashable {}
+extension StarIO10ReactNative::StarIO10ErrorCode : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker.StarIO10ReactNative::SoundStorageArea : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker.StarIO10ReactNative::SoundStorageArea : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::MelodySpeaker.StarIO10ReactNative::SoundStorageArea : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeBarRatioLevel : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeBarRatioLevel : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::BarcodeBarRatioLevel : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PDF417Level : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PDF417Level : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::PDF417Level : Swift::RawRepresentable {}
+extension StarIO10ReactNative::InterfaceType : Swift::Equatable {}
+extension StarIO10ReactNative::InterfaceType : Swift::Hashable {}
+extension StarIO10ReactNative::InterfaceType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::WLanSecurityType : Swift::Equatable {}
+extension StarIO10ReactNative::WLanSecurityType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CutType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CutType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CutType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CJKCharacterType : Swift::Equatable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CJKCharacterType : Swift::Hashable {}
+extension StarIO10ReactNative::StarXpandCommand.StarIO10ReactNative::Printer.StarIO10ReactNative::CJKCharacterType : Swift::RawRepresentable {}
+extension StarIO10ReactNative::MaintenanceInformationType : Swift::Equatable {}
+extension StarIO10ReactNative::MaintenanceInformationType : Swift::Hashable {}
+extension StarIO10ReactNative::MaintenanceInformationType : Swift::RawRepresentable {}

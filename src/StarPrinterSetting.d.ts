@@ -1,13 +1,3 @@
-import { NativeObject } from './NativeObject';
-import { StarPrinterSettingFirmware } from './StarPrinterSettingFirmware';
-import { StarPrinterSettingMaintenance } from './StarPrinterSettingMaintenance';
-export declare class StarPrinterSetting extends NativeObject {
-    _printerIdentifier: string | undefined;
-    _firmware: StarPrinterSettingFirmware | undefined;
-    _maintenance: StarPrinterSettingMaintenance | undefined;
-    get firmware(): StarPrinterSettingFirmware | undefined;
-    get maintenance(): StarPrinterSettingMaintenance | undefined;
-    dispose(): Promise<void>;
-    protected _initNativeObjectImpl(): Promise<string>;
-    protected _disposeNativeObjectImpl(nativeObject: string): Promise<void>;
-}
+import * as _new from "./star-printer-setting/StarPrinterSetting";
+/** @deprecated Import `StarPrinterSetting` from 'react-native-star-io10' instead. */
+export import StarPrinterSetting = _new.StarPrinterSetting;

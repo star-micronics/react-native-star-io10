@@ -25,6 +25,7 @@ NSString * const kSTARIO10ErrorTypeUnsupportedModel = @"UnsupportedModel";
 NSString * const kSTARIO10ErrorTypeUnknown = @"Unknown";
 NSString * const kSTARIO10ErrorTypeAuthentication = @"Authentication";
 NSString * const kSTARIO10ErrorTypeServerCommunication = @"ServerCommunication";
+NSString * const kSTARIO10ErrorTypeMemoryAllocationFailed = @"MemoryAllocationFailed";
 
 - (instancetype)init
 {
@@ -109,6 +110,10 @@ RCT_REMAP_METHOD(getType,
             
         case STARIO10ErrorServerCommunication:
             type = kSTARIO10ErrorTypeServerCommunication;
+            break;
+            
+        case STARIO10ErrorMemoryAllocationFailed:
+            type = kSTARIO10ErrorTypeMemoryAllocationFailed;
             break;
             
         case STARIO10ErrorUnknown:

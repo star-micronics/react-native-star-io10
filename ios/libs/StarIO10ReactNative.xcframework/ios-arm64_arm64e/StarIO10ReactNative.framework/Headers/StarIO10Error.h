@@ -15,7 +15,8 @@ typedef NS_ENUM(NSInteger, STARIO10Error) {
     STARIO10ErrorUnsupportedModel = 9,
     STARIO10ErrorUnsupportedOSVersion = 10,
     STARIO10ErrorAuthentication = 11,
-    STARIO10ErrorServerCommunication = 12
+    STARIO10ErrorServerCommunication = 12,
+    STARIO10ErrorMemoryAllocationFailed = 13
 };
 
 @interface StarIO10Error : NSObject

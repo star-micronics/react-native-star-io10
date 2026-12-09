@@ -1,14 +1,4 @@
 ﻿import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { PageModeBuilder } from 'react-native-star-io10/src/StarXpandCommand/PageModeBuilder';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { FontType } from 'react-native-star-io10/src/StarXpandCommand/Printer/FontType';
-import { PageModeAreaParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeAreaParameter';
-import { PageModeRectangleParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PageModeRectangleParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
 
 export class LabelSample12_For203dpi_FoodSafetyInfo_Template {
     static async createLabelTemplate(): Promise<string> {
@@ -18,29 +8,29 @@ export class LabelSample12_For203dpi_FoodSafetyInfo_Template {
             new StarXpandCommand.DocumentBuilder()
                 .settingPrintableArea(72.0)
                 .addPrinter(
-                    new PrinterBuilder()
+                    new StarXpandCommand.PrinterBuilder()
                         .addPageMode(
-                            new PageModeAreaParameter(72.0, 58.0),
-                            new PageModeBuilder()
-                                .actionPrintRectangle(new PageModeRectangleParameter(0.0, 0.0, 72.0, 58.0))
-                                .styleFont(FontType.B)
+                            new StarXpandCommand.Printer.PageModeAreaParameter(72.0, 58.0),
+                            new StarXpandCommand.PageModeBuilder()
+                                .actionPrintRectangle(new StarXpandCommand.Printer.PageModeRectangleParameter(0.0, 0.0, 72.0, 58.0))
+                                .styleFont(StarXpandCommand.Printer.FontType.B)
                                 .addPageMode(
-                                    new PageModeAreaParameter(68.0, 58.0)
+                                    new StarXpandCommand.Printer.PageModeAreaParameter(68.0, 58.0)
                                         .setX(2.0)
                                         .setY(0.0),
-                                    new PageModeBuilder()
-                                        .styleMagnification(new MagnificationParameter(3, 3))
+                                    new StarXpandCommand.PageModeBuilder()
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(3, 3))
                                         .styleVerticalPositionTo(6.0)
                                         .actionPrintText(
                                             "FOOD SAFETY INFO\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(
                                                     20,
-                                                    new TextWidthParameter()
-                                                        .setAlignment(TextAlignment.Center)
+                                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                                 )
                                         )
-                                        .styleMagnification(new MagnificationParameter(2, 2))
+                                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                         .styleVerticalPositionBy(8.0)
                                         .actionPrintText(
                                             "Item:"
@@ -49,7 +39,7 @@ export class LabelSample12_For203dpi_FoodSafetyInfo_Template {
                                         .styleUnderLine(true)
                                         .actionPrintText(
                                             "${item_name}\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(24)
                                         )
                                         .styleUnderLine(false)
@@ -61,7 +51,7 @@ export class LabelSample12_For203dpi_FoodSafetyInfo_Template {
                                         .styleUnderLine(true)
                                         .actionPrintText(
                                             "${prepared_date}\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(15)
                                         )
                                         .styleUnderLine(false)
@@ -73,7 +63,7 @@ export class LabelSample12_For203dpi_FoodSafetyInfo_Template {
                                         .styleUnderLine(true)
                                         .actionPrintText(
                                             "${use_by_date}\n",
-                                            new TextParameter()
+                                            new StarXpandCommand.Printer.TextParameter()
                                                 .setWidth(17)
                                         )
                                 )
@@ -93,7 +83,7 @@ export class LabelSample12_For203dpi_FoodSafetyInfo_Template {
                                     "Fecha de expiración\n"
                                 )
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

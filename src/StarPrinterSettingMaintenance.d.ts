@@ -1,10 +1,3 @@
-import { NativeObject } from './NativeObject';
-import { MaintenanceInformationType } from './MaintenanceInformationType';
-export declare class StarPrinterSettingMaintenance extends NativeObject {
-    _printerIdentifier: string | undefined;
-    getInformation(): Promise<Map<MaintenanceInformationType, number>>;
-    resetInformation(types: Array<MaintenanceInformationType>): Promise<void>;
-    dispose(): Promise<void>;
-    protected _initNativeObjectImpl(): Promise<string>;
-    protected _disposeNativeObjectImpl(nativeObject: string): Promise<void>;
-}
+import * as _new from "./star-printer-setting/star-printer-setting-maintenance/StarPrinterSettingMaintenance";
+/** @deprecated Import `StarPrinterSettingMaintenance` from 'react-native-star-io10' instead. */
+export import StarPrinterSettingMaintenance = _new.StarPrinterSettingMaintenance;

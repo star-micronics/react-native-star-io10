@@ -1,13 +1,3 @@
-export declare class ImageParameter {
-    private _source;
-    private _width;
-    private _effectDiffusion;
-    private _threshold;
-    get source(): string;
-    get width(): number;
-    get effectDiffusion(): boolean;
-    get threshold(): number;
-    constructor(source: string, width: number);
-    setEffectDiffusion(effectDiffusion: boolean): ImageParameter;
-    setThreshold(threshold: number): ImageParameter;
-}
+import * as _new from "../../star-xpand-command/printer/ImageParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Printer.ImageParameter` instead. */
+export import ImageParameter = _new.ImageParameter;

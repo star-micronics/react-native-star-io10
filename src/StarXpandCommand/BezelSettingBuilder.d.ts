@@ -1,8 +1,3 @@
-import { BaseStarXpandCommandBuilder } from './BaseStarXpandCommandBuilder';
-import { StarXpandCommand } from '../../index';
-export declare class BezelSettingBuilder extends BaseStarXpandCommandBuilder {
-    _parameters: Map<string, any>;
-    constructor();
-    settingAutomaticPageLength(enable: boolean): BezelSettingBuilder;
-    settingLedAutomaticBlink(parameter: StarXpandCommand.Bezel.LedAutomaticBlinkParameter): BezelSettingBuilder;
-}
+import * as _new from "../star-xpand-command/BezelSettingBuilder";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.BezelSettingBuilder` instead. */
+export import BezelSettingBuilder = _new.BezelSettingBuilder;

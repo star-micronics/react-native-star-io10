@@ -1,15 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { CjkCharacterType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CjkCharacterType';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { PrinterParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PrinterParameter';
-import { RuledLineParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/RuledLineParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { TextWidthType } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthType';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
-import { TemplateExtensionParameter } from 'react-native-star-io10/src/StarXpandCommand/TemplateExtensionParameter';
 
 export class ReceiptSample10_Order2_Template {
     static async createReceiptTemplate(): Promise<string> {
@@ -19,24 +8,24 @@ export class ReceiptSample10_Order2_Template {
             new StarXpandCommand.DocumentBuilder()
                 .settingPrintableArea(72.0)
                 .addPrinter(
-                    new PrinterBuilder()
-                        .styleCjkCharacterPriority([CjkCharacterType.Japanese])
+                    new StarXpandCommand.PrinterBuilder()
+                        .styleCjkCharacterPriority([StarXpandCommand.Printer.CjkCharacterType.Japanese])
                         .actionPrintText(
                             "${time}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(8)
                         )
                         .actionPrintText(
                             "${staff_name}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     20,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
-                                        .setWidthType(TextWidthType.Full)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
+                                        .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                 )
                         )
-                        .styleMagnification(new MagnificationParameter(2, 2))
+                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                         .styleInvert(true)
                         .actionPrintText(
                             " ${classification} "
@@ -44,51 +33,51 @@ export class ReceiptSample10_Order2_Template {
                         .styleInvert(false)
                         .actionPrintText(
                             " ${table_number}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(10)
                         )
                         .add(
-                            new PrinterBuilder()
+                            new StarXpandCommand.PrinterBuilder()
                                 .styleLineSpace(0.0)
-                                .styleMagnification(new MagnificationParameter(1, 1))
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                 .actionPrintText(
                                     "${visitors}名\n",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             20,
-                                            new TextWidthParameter()
-                                                .setAlignment(TextAlignment.Right)
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                         )
                                 )
                         )
                         .actionFeed(0.5)
                         .actionPrintRuledLine(
-                            new RuledLineParameter(72.0)
+                            new StarXpandCommand.Printer.RuledLineParameter(72.0)
                         )
                         .add(
-                            new PrinterBuilder(
-                                new PrinterParameter()
+                            new StarXpandCommand.PrinterBuilder(
+                                new StarXpandCommand.Printer.PrinterParameter()
                                     .setTemplateExtension(
-                                        new TemplateExtensionParameter()
+                                        new StarXpandCommand.TemplateExtensionParameter()
                                             .setEnableArrayFieldData(true)
                                     )
                             )
                                 .actionPrintText(
                                     "${item_list.name}",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(22)
                                 )
                                 .actionPrintText(
                                     "${item_list.quantity}\n",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             2,
-                                            new TextWidthParameter()
-                                                .setAlignment(TextAlignment.Right)
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                         )
                                 )
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

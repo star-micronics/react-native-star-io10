@@ -1,7 +1,3 @@
-import { BaseStarXpandCommandBuilder } from './BaseStarXpandCommandBuilder';
-import { StarXpandCommand } from '../../index';
-export declare class BuzzerBuilder extends BaseStarXpandCommandBuilder {
-    _parameters: Map<string, any>;
-    constructor();
-    actionDrive(parameter: StarXpandCommand.Buzzer.DriveParameter): BuzzerBuilder;
-}
+import * as _new from "../star-xpand-command/BuzzerBuilder";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.BuzzerBuilder` instead. */
+export import BuzzerBuilder = _new.BuzzerBuilder;

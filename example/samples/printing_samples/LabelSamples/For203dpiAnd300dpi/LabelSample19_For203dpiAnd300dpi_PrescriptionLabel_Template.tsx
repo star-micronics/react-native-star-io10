@@ -1,11 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { RuledLineParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/RuledLineParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
 
 export class LabelSample19_For203dpiAnd300dpi_PrescriptionLabel_Template {
     static async createLabelTemplate(): Promise<string> {
@@ -18,13 +11,13 @@ export class LabelSample19_For203dpiAnd300dpi_PrescriptionLabel_Template {
                 .settingPrintableArea(72.0)
                 //.settingPrintableArea(48.7)
                 .addPrinter(
-                    new PrinterBuilder()
+                    new StarXpandCommand.PrinterBuilder()
                         .actionPrintText(
                             "${contents}\n"
                         )
                         .add(
-                            new PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(1, 2))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 2))
                                 .actionPrintText(
                                     "Take "
                                 )
@@ -64,15 +57,15 @@ export class LabelSample19_For203dpiAnd300dpi_PrescriptionLabel_Template {
                         .styleHorizontalPositionTo(0.0)
                         .actionPrintText(
                             "${date}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     42,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintRuledLine(
-                            new RuledLineParameter(72.0)
+                            new StarXpandCommand.Printer.RuledLineParameter(72.0)
                                 .setThickness(0.4)
                         )
                         .styleLineSpace(3.0)
@@ -81,7 +74,7 @@ export class LabelSample19_For203dpiAnd300dpi_PrescriptionLabel_Template {
                             "Keep out of sight and reach of children\n" +
                             "${address}\n"
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

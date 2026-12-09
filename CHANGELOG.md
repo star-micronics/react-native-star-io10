@@ -2,6 +2,64 @@
 
 # Change Log
 
+## 1.15.0 (2026/11/30)
+
+#### Added
+
+* Added API to set the 1.41x height font, available on mC-Label2 (firmware Ver 3.0 or later).
+  * Enum `BaseMagnification.X1_41_Height`
+* Added the following Options classes, used as arguments for methods of the `StarPrinter` class.
+  * `OpenOptions`
+  * `PrintOptions`
+  * `SpoolPrintOptions`
+  * `GetStatusOptions`
+  * `GetSpoolJobStatusOptions`
+  * `GetSpoolJobStatusListOptions`
+  * `GetStarConfigurationOptions`
+  * `SetStarConfigurationOptions`
+* Added a property to allow sending data to the printer even when the printer is in an error state, such as paper empty or cover open.
+  * `PrintOptions.enableCheckStatus`
+* Added API to notify the progress of the print process, errors, and waiting until the printer is ready to print.
+  * `StarPrinter.printProgressDelegate`
+  * `PrintProgressDelegate`
+  * Enum `PrintProgressStep`
+  * `PrintOptions.requestId`: Allows specifying an identifier included in the notifications.
+* Added values (`Transmitting10Percent` to `Transmitting90Percent`) to Enum `FirmwareUpdateStep`, which represents the firmware update status, to allow checking the progress in more detail.
+* Added an error that is thrown when memory cannot be allocated on the device.
+  * `StarIO10MemoryAllocationFailedError`
+
+#### Changed
+
+* Changed the `src` directory of the package to contain the built JavaScript files (`.js`) and type definition files (`.d.ts`) instead of the TypeScript source files (`.ts`).
+* Updated React Native version to 0.88.0.
+* Android : Reduced memory usage when creating print data with the following APIs.
+  * `PrinterBuilder.actionPrintImage`
+  * `PageModeBuilder.actionPrintImage`
+  * `DisplayBuilder.actionShowImage`
+
+#### Deprecated
+
+* Deprecated the following APIs. These APIs are planned to be removed in a feature release in or after November 2028.
+  * `StarPrinter.openTimeout`
+  * `StarPrinter.getStatusTimeout`
+  * `StarPrinter.printTimeout`
+  * `StarPrinter.template`
+  * `StarPrinter.starConfigurationTimeout`
+  * `StarPrinter.getStarConfiguration(password: string | undefined)`
+* Reorganized the directory structure of `src`. Importing directly from the previous file paths (e.g. `react-native-star-io10/src/StarXpandCommand/...`) is deprecated, and these paths are planned to be removed in a future version. Please import from the package root (`react-native-star-io10`).
+
+#### Fixed
+
+* Fixed an issue where the application crashed when memory allocation for image processing failed while creating print data with the following APIs. In this case, `StarPrinter.print()` now throws `StarIO10MemoryAllocationFailedError`. This also applies when the print data is specified as a template.
+  * `PrinterBuilder.actionPrintImage`
+  * `PageModeBuilder.actionPrintImage`
+  * `DisplayBuilder.actionShowImage`
+* Fixed an issue where StarIO10 library APIs could become unresponsive when approximately 2.5 MB or more of data was sent to the printer at once during log collection by the `StarIO10Logger` class.
+
+#### Upcoming Changes
+
+* Android : In a future update, the Kotlin version used to build the StarIO10 library is planned to change to the [version bundled with AGP](https://developer.android.com/build/migrate-to-built-in-kotlin).
+
 ## 1.14.0 (2026/9/15)
 
 #### Added

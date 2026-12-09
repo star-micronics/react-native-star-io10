@@ -1,12 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { PrinterParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PrinterParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { TextWidthType } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthType';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
-import { TemplateExtensionParameter } from 'react-native-star-io10/src/StarXpandCommand/TemplateExtensionParameter';
 
 export class LabelSample17_For203dpiAnd300dpi_PharmacyMedication2_Template {
     static async createLabelTemplate(): Promise<string> {
@@ -19,31 +11,31 @@ export class LabelSample17_For203dpiAnd300dpi_PharmacyMedication2_Template {
             .settingPrintableArea(72.0)
             //.settingPrintableArea(48.7)
                 .addPrinter(
-                    new PrinterBuilder()
+                    new StarXpandCommand.PrinterBuilder()
                     .styleCjkCharacterPriority([
                         StarXpandCommand.Printer.CjkCharacterType.Japanese
                     ])
                     .actionPrintText(
                         "${patient_name} 様",
-                        new TextParameter()
+                        new StarXpandCommand.Printer.TextParameter()
                             .setWidth(24)
                     )
                     .actionPrintText(
                         "処方日 ${prescription_date}  \n",
-                        new TextParameter()
+                        new StarXpandCommand.Printer.TextParameter()
                             .setWidth(
                                 24,
-                                new TextWidthParameter()
-                                    .setAlignment(TextAlignment.Right)
+                                new StarXpandCommand.Printer.TextWidthParameter()
+                                    .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                             )
                     )
                     .actionPrintText(
                         "調剤日 ${dispensing_date}  \n",
-                        new TextParameter()
+                        new StarXpandCommand.Printer.TextParameter()
                             .setWidth(
                                 48,
-                                new TextWidthParameter()
-                                    .setAlignment(TextAlignment.Right)
+                                new StarXpandCommand.Printer.TextWidthParameter()
+                                    .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                             )
                     )
                     .actionFeedLine(1)
@@ -52,30 +44,30 @@ export class LabelSample17_For203dpiAnd300dpi_PharmacyMedication2_Template {
                     )
                     .actionFeedLine(1)
                     .add(
-                        new PrinterBuilder(
-                            new PrinterParameter()
+                        new StarXpandCommand.PrinterBuilder(
+                            new StarXpandCommand.Printer.PrinterParameter()
                                 .setTemplateExtension(
-                                    new TemplateExtensionParameter()
+                                    new StarXpandCommand.TemplateExtensionParameter()
                                         .setEnableArrayFieldData(true)
                                 )
                         )
                         .actionPrintText(
                             "  ${item_list1.name}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     17,
-                                    new TextWidthParameter()
-                                        .setWidthType(TextWidthType.Full)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                 )
                         )
                         .actionPrintText(
                             "${item_list1.take_the_medicine}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(5)
                         )
                         .actionPrintText(
                             "${item_list1.dosage}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(9)
                         )
                     )
@@ -83,30 +75,30 @@ export class LabelSample17_For203dpiAnd300dpi_PharmacyMedication2_Template {
                         "  ----------------------------------------------\n"
                     )
                     .add(
-                        new PrinterBuilder(
-                            new PrinterParameter()
+                        new StarXpandCommand.PrinterBuilder(
+                            new StarXpandCommand.Printer.PrinterParameter()
                                 .setTemplateExtension(
-                                    new TemplateExtensionParameter()
+                                    new StarXpandCommand.TemplateExtensionParameter()
                                         .setEnableArrayFieldData(true)
                                 )
                         )
                         .actionPrintText(
                             "  ${item_list2.name}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     17,
-                                    new TextWidthParameter()
-                                        .setWidthType(TextWidthType.Full)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                 )
                         )
                         .actionPrintText(
                             "${item_list2.take_the_medicine}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(5)
                         )
                         .actionPrintText(
                             "${item_list2.dosage}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(9)
                         )
                         .actionPrintText(
@@ -117,30 +109,30 @@ export class LabelSample17_For203dpiAnd300dpi_PharmacyMedication2_Template {
                         "  ----------------------------------------------\n"
                     )
                     .add(
-                        new PrinterBuilder(
-                            new PrinterParameter()
+                        new StarXpandCommand.PrinterBuilder(
+                            new StarXpandCommand.Printer.PrinterParameter()
                                 .setTemplateExtension(
-                                    new TemplateExtensionParameter()
+                                    new StarXpandCommand.TemplateExtensionParameter()
                                         .setEnableArrayFieldData(true)
                                 )
                         )
                         .actionPrintText(
                             "  ${item_list3.name}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     17,
-                                    new TextWidthParameter()
-                                        .setWidthType(TextWidthType.Full)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setWidthType(StarXpandCommand.Printer.TextWidthType.Full)
                                 )
                         )
                         .actionPrintText(
                             "${item_list3.take_the_medicine}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(5)
                         )
                         .actionPrintText(
                             "${item_list3.dosage}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(9)
                         )
                         .actionPrintText(
@@ -153,7 +145,7 @@ export class LabelSample17_For203dpiAnd300dpi_PharmacyMedication2_Template {
                     .actionPrintText(
                         "${store_name}  TEL ${telephone_number}\n"
                     )
-                    .actionCut(CutType.Partial)
+                    .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

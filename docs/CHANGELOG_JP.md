@@ -2,6 +2,64 @@
 
 # 変更履歴
 
+## 1.15.0 (2026/11/30)
+
+#### 追加
+
+* mC-Label2 (ファームウェア Ver 3.0以降) で利用可能な、縦1.41倍フォントを設定するAPIを追加
+  * Enum `BaseMagnification.X1_41_Height`
+* `StarPrinter`クラスのメソッドの引数として利用する、以下のOptionsクラスを追加
+  * `OpenOptions`
+  * `PrintOptions`
+  * `SpoolPrintOptions`
+  * `GetStatusOptions`
+  * `GetSpoolJobStatusOptions`
+  * `GetSpoolJobStatusListOptions`
+  * `GetStarConfigurationOptions`
+  * `SetStarConfigurationOptions`
+* プリンターが用紙切れやカバーオープンなどのエラー状態でも、プリンターにデータを送信可能にするためのプロパティを追加
+  * `PrintOptions.enableCheckStatus`
+* 印刷処理の進捗、エラー、プリンターが印刷可能になるまでの待機を通知するAPIを追加
+  * `StarPrinter.printProgressDelegate`
+  * `PrintProgressDelegate`
+  * Enum `PrintProgressStep`
+  * `PrintOptions.requestId` : 通知に含める識別子を指定可能
+* ファームウェア更新の状態を表すEnum `FirmwareUpdateStep`に値 (`Transmitting10Percent`〜`Transmitting90Percent`) を追加し、より詳しい進捗を確認可能
+* 端末のメモリを確保できなかったことを表すエラーを追加
+  * `StarIO10MemoryAllocationFailedError`
+
+#### 変更
+
+* パッケージの`src`ディレクトリに含まれるファイルを、TypeScriptのソースファイル (`.ts`) から、ビルド済みのJavaScriptファイル (`.js`) と型定義ファイル (`.d.ts`) に変更
+* React Nativeのバージョンを0.88.0に更新
+* Android : 以下のAPIで印刷データを生成する際のメモリ使用量を削減
+  * `PrinterBuilder.actionPrintImage`
+  * `PageModeBuilder.actionPrintImage`
+  * `DisplayBuilder.actionShowImage`
+
+#### 廃止予定
+
+* 以下のAPIを非推奨に設定 : これらは、2028年11月以降の機能追加のリリースで削除する予定です
+  * `StarPrinter.openTimeout`
+  * `StarPrinter.getStatusTimeout`
+  * `StarPrinter.printTimeout`
+  * `StarPrinter.template`
+  * `StarPrinter.starConfigurationTimeout`
+  * `StarPrinter.getStarConfiguration(password: string | undefined)`
+* `src`のディレクトリ構成を変更。以前のファイルパス (例: `react-native-star-io10/src/StarXpandCommand/...`) から直接importすることを非推奨とし、これらのパスは将来のバージョンで削除する予定です。パッケージルート (`react-native-star-io10`) からimportしてください。
+
+#### 修正
+
+* 以下のAPIで印刷データを生成する際、画像処理のためのメモリ確保に失敗した場合にクラッシュする問題を修正 : 本バージョンより、左記ケースでは、`StarPrinter.print()`で`StarIO10MemoryAllocationFailedError`が発生します。印刷データをテンプレートとして指定した場合も同様です
+  * `PrinterBuilder.actionPrintImage`
+  * `PageModeBuilder.actionPrintImage`
+  * `DisplayBuilder.actionShowImage`
+* `StarIO10Logger` クラスでログ収集中に、約2.5MB以上のデータを一度にプリンターへ送信すると、StarIO10ライブラリが提供するAPIが応答しなくなることがある問題を修正
+
+#### 変更の予告
+
+* Android : StarIO10ライブラリのkotlinバージョンは、次回以降のアップデート時に[AGP組み込みのkotlinバージョン](https://developer.android.com/build/migrate-to-built-in-kotlin)となる予定です。
+
 ## 1.14.0 (2026/9/15)
 
 #### 追加

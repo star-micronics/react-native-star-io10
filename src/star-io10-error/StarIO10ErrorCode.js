@@ -1,0 +1,25 @@
+export var StarIO10ErrorCode;
+(function (StarIO10ErrorCode) {
+    StarIO10ErrorCode[StarIO10ErrorCode["None"] = 0] = "None";
+    StarIO10ErrorCode[StarIO10ErrorCode["DeviceHasError"] = 1000] = "DeviceHasError";
+    StarIO10ErrorCode[StarIO10ErrorCode["PrinterHoldingPaper"] = 1001] = "PrinterHoldingPaper";
+    StarIO10ErrorCode[StarIO10ErrorCode["PrintingTimeout"] = 1002] = "PrintingTimeout";
+    StarIO10ErrorCode[StarIO10ErrorCode["BluetoothUnavailable"] = 2000] = "BluetoothUnavailable";
+    StarIO10ErrorCode[StarIO10ErrorCode["NetworkUnavailable"] = 2001] = "NetworkUnavailable";
+    StarIO10ErrorCode[StarIO10ErrorCode["UsbUnavailable"] = 2002] = "UsbUnavailable";
+    StarIO10ErrorCode[StarIO10ErrorCode["BluetoothLeDeviceIsNotPaired"] = 2003] = "BluetoothLeDeviceIsNotPaired";
+    StarIO10ErrorCode[StarIO10ErrorCode["SpoolerIsDisabled"] = 3000] = "SpoolerIsDisabled";
+    StarIO10ErrorCode[StarIO10ErrorCode["SpoolerBufferIsNotEnough"] = 3001] = "SpoolerBufferIsNotEnough";
+    StarIO10ErrorCode[StarIO10ErrorCode["SpoolerJobIdNotExists"] = 3002] = "SpoolerJobIdNotExists";
+    StarIO10ErrorCode[StarIO10ErrorCode["InvalidPassword"] = 4000] = "InvalidPassword";
+    StarIO10ErrorCode[StarIO10ErrorCode["NeedToChangePassword"] = 4001] = "NeedToChangePassword";
+    StarIO10ErrorCode[StarIO10ErrorCode["JsonFormatError"] = 5000] = "JsonFormatError";
+    StarIO10ErrorCode[StarIO10ErrorCode["StarConfigurationFormatError"] = 6000] = "StarConfigurationFormatError";
+    StarIO10ErrorCode[StarIO10ErrorCode["StarConfigurationParameterError"] = 6001] = "StarConfigurationParameterError";
+    StarIO10ErrorCode[StarIO10ErrorCode["StarConfigurationSpecifiedFileError"] = 6002] = "StarConfigurationSpecifiedFileError";
+    StarIO10ErrorCode[StarIO10ErrorCode["InvalidTemplate"] = 7000] = "InvalidTemplate";
+    StarIO10ErrorCode[StarIO10ErrorCode["CouldNotConnectToServer"] = 8000] = "CouldNotConnectToServer";
+    StarIO10ErrorCode[StarIO10ErrorCode["ServerUrlError"] = 8001] = "ServerUrlError";
+    StarIO10ErrorCode[StarIO10ErrorCode["ServerRequestParameterError"] = 8002] = "ServerRequestParameterError";
+    StarIO10ErrorCode[StarIO10ErrorCode["ServerAuthenticationError"] = 8003] = "ServerAuthenticationError";
+})(StarIO10ErrorCode || (StarIO10ErrorCode = {}));

@@ -1,13 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { PrinterParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PrinterParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
-import { TemplateExtensionParameter } from 'react-native-star-io10/src/StarXpandCommand/TemplateExtensionParameter';
 
 export class ReceiptSample03_FoodDelivery1_Template {
     static async createReceiptTemplate(): Promise<string> {
@@ -17,27 +8,27 @@ export class ReceiptSample03_FoodDelivery1_Template {
             new StarXpandCommand.DocumentBuilder()
                 .settingPrintableArea(72.0)
                 .addPrinter(
-                    new PrinterBuilder()
-                        .styleAlignment(Alignment.Center)
+                    new StarXpandCommand.PrinterBuilder()
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                         .styleBold(true)
-                        .styleMagnification(new MagnificationParameter(2, 2))
+                        .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                         .actionPrintText(
                             "${store_name}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     24,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Center)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                 )
                         )
-                        .styleAlignment(Alignment.Left)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                         .styleBold(false)
                         .actionPrintText(
                             "------------------------"
                         )
                         .add(
-                            new PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(1, 1))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                 .actionPrintText(
                                     "Customer Name\n"
                                 )
@@ -48,8 +39,8 @@ export class ReceiptSample03_FoodDelivery1_Template {
                         )
                         .styleBold(false)
                         .add(
-                            new PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(1, 1))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                 .actionPrintText(
                                     "Delivery\n"
                                 )
@@ -58,8 +49,8 @@ export class ReceiptSample03_FoodDelivery1_Template {
                             "${staff_name}\n"
                         )
                         .add(
-                            new PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(1, 1))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                 .actionPrintText(
                                     "Delivery Pickup Time\n"
                                 )
@@ -68,8 +59,8 @@ export class ReceiptSample03_FoodDelivery1_Template {
                             "${pickup_time}\n"
                         )
                         .add(
-                            new PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(1, 1))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                 .actionPrintText(
                                     "Order Number\n"
                                 )
@@ -78,8 +69,8 @@ export class ReceiptSample03_FoodDelivery1_Template {
                             "${order_number}\n"
                         )
                         .add(
-                            new PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(1, 1))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 1))
                                 .actionPrintText(
                                     "Total Items\n"
                                 )
@@ -91,16 +82,16 @@ export class ReceiptSample03_FoodDelivery1_Template {
                             "------------------------"
                         )
                         .add(
-                            new PrinterBuilder(
-                                new PrinterParameter()
+                            new StarXpandCommand.PrinterBuilder(
+                                new StarXpandCommand.Printer.PrinterParameter()
                                     .setTemplateExtension(
-                                        new TemplateExtensionParameter()
+                                        new StarXpandCommand.TemplateExtensionParameter()
                                             .setEnableArrayFieldData(true)
                                     )
                             )
                                 .actionPrintText(
                                     "${item_list.quantity}x${item_list.name}",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(18)
                                 )
                                 .actionPrintText(
@@ -108,11 +99,11 @@ export class ReceiptSample03_FoodDelivery1_Template {
                                 )
                                 .actionPrintText(
                                     "$${item_list.price%.2f}\n",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             5,
-                                            new TextWidthParameter()
-                                                .setAlignment(TextAlignment.Right))
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Right))
                                 )
                                 .actionPrintText(
                                     "${item_list.detail}"
@@ -129,11 +120,11 @@ export class ReceiptSample03_FoodDelivery1_Template {
                         )
                         .actionPrintText(
                             "$${subtotal%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     16,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .styleBold(true)
@@ -142,14 +133,14 @@ export class ReceiptSample03_FoodDelivery1_Template {
                         )
                         .actionPrintText(
                             "$${total%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     19,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

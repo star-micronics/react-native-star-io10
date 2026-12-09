@@ -1,9 +1,3 @@
-export declare enum Contrast {
-    Plus3 = "Plus3",
-    Plus2 = "Plus2",
-    Plus1 = "Plus1",
-    Default = "Default",
-    Minus1 = "Minus1",
-    Minus2 = "Minus2",
-    Minus3 = "Minus3"
-}
+import * as _new from "../../star-xpand-command/display/Contrast";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Display.Contrast` instead. */
+export import Contrast = _new.Contrast;

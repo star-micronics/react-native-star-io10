@@ -1,13 +1,3 @@
-export declare class PageModeAreaParameter {
-    private _width;
-    private _height;
-    private _x;
-    private _y;
-    get width(): number;
-    get height(): number;
-    get x(): number;
-    get y(): number;
-    constructor(width: number, height: number);
-    setX(x: number): PageModeAreaParameter;
-    setY(y: number): PageModeAreaParameter;
-}
+import * as _new from "../../star-xpand-command/printer/PageModeAreaParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Printer.PageModeAreaParameter` instead. */
+export import PageModeAreaParameter = _new.PageModeAreaParameter;

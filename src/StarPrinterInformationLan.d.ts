@@ -1,8 +1,3 @@
-export declare class StarPrinterInformationLan {
-    _macAddress: string | undefined;
-    _ipAddress: string | undefined;
-    _uniqueId: string | undefined;
-    get macAddress(): string | undefined;
-    get ipAddress(): string | undefined;
-    get uniqueId(): string | undefined;
-}
+import * as _new from "./star-printer-information/StarPrinterInformationLan";
+/** @deprecated Import `StarPrinterInformationLan` from 'react-native-star-io10' instead. */
+export import StarPrinterInformationLan = _new.StarPrinterInformationLan;

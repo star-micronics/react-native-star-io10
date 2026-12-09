@@ -1,5 +1,3 @@
-export declare enum BarcodeBarRatioLevel {
-    LevelPlus1 = "LevelPlus1",
-    Level0 = "Level0",
-    LevelMinus1 = "LevelMinus1"
-}
+import * as _new from "../../star-xpand-command/printer/BarcodeBarRatioLevel";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Printer.BarcodeBarRatioLevel` instead. */
+export import BarcodeBarRatioLevel = _new.BarcodeBarRatioLevel;

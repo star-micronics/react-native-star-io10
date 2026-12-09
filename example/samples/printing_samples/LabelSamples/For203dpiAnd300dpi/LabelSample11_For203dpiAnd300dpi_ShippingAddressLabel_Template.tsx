@@ -1,7 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
 
 export class LabelSample11_For203dpiAnd300dpi_ShippingAddressLabel_Template {
     static async createShippingAddressLabel(): Promise<string> {
@@ -14,8 +11,8 @@ export class LabelSample11_For203dpiAnd300dpi_ShippingAddressLabel_Template {
         //.settingPrintableArea(48.7)
         .addPrinter(
             new StarXpandCommand.PrinterBuilder()
-                .styleAlignment(Alignment.Center)
-                .styleMagnification(new MagnificationParameter(2, 2))
+                .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                 .actionPrintText(
                     "${name}\n"
                 )
@@ -33,7 +30,7 @@ export class LabelSample11_For203dpiAnd300dpi_ShippingAddressLabel_Template {
                 .actionPrintText(
                     "${country}\n"
                 )
-                .actionCut(CutType.Partial)
+                .actionCut(StarXpandCommand.Printer.CutType.Partial)
         )
         );
 

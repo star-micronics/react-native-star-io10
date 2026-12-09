@@ -1,14 +1,3 @@
-export declare class ModeParameter {
-    private _loop;
-    private _hold;
-    private _retract;
-    private _holdTime;
-    get loop(): boolean;
-    get hold(): boolean;
-    get retract(): boolean;
-    get holdTime(): number;
-    setLoop(loop: boolean): ModeParameter;
-    setHold(hold: boolean): ModeParameter;
-    setRetract(retract: boolean): ModeParameter;
-    setHoldTime(holdTime: number): ModeParameter;
-}
+import * as _new from "../../star-xpand-command/presenter/ModeParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Presenter.ModeParameter` instead. */
+export import ModeParameter = _new.ModeParameter;

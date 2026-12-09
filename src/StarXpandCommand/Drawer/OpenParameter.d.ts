@@ -1,9 +1,3 @@
-import { Channel } from './Channel';
-export declare class OpenParameter {
-    private _channel;
-    private _onTime;
-    get channel(): Channel;
-    get onTime(): number;
-    setChannel(channel: Channel): OpenParameter;
-    setOnTime(onTime: number): OpenParameter;
-}
+import * as _new from "../../star-xpand-command/drawer/OpenParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Drawer.OpenParameter` instead. */
+export import OpenParameter = _new.OpenParameter;

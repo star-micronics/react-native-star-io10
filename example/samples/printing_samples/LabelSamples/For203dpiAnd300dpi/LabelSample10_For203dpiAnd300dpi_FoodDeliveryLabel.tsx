@@ -1,7 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
 
 export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel {
     static async createFoodDeliveryLabel(): Promise<string> {
@@ -12,7 +9,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel {
         .add(
             new StarXpandCommand.PrinterBuilder()
                 .styleBold(true)
-                .styleMagnification(new MagnificationParameter(3, 3))
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(3, 3))
                 .actionPrintText(
                     "Star Eats\n"
                 )
@@ -24,7 +21,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel {
                         )
                 )
         )
-        .styleAlignment(Alignment.Center)
+        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
         .actionPrintText(
             "Placed at March 24 2021 1:30PM\n"
         )
@@ -38,7 +35,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel {
         .add(
             new StarXpandCommand.PrinterBuilder()
                 .styleBold(true)
-                .styleMagnification(new MagnificationParameter(2, 2))
+                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                 .actionPrintText(
                     "DELIVERY\n"
                 )
@@ -50,7 +47,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel {
                     "                                                \n"
                 )
         )
-        .styleAlignment(Alignment.Left)
+        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
         .actionPrintText(
             "1XStar's lunch box A *                    $10.95\n" +
             "------------------------------------------------\n" +
@@ -60,7 +57,7 @@ export class LabelSample10_For203dpiAnd300dpi_FoodDeliveryLabel {
             "------------------------------------------------\n" +
             "*Use special source as you like!\n"
         )
-        .actionCut(CutType.Partial)
+        .actionCut(StarXpandCommand.Printer.CutType.Partial)
         )
         );
 

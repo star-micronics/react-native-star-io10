@@ -1,11 +1,3 @@
-export declare enum SpoolJobReceivedInterface {
-    Unknown = "Unknown",
-    UsbPrinterClass = "UsbPrinterClass",
-    UsbAOA = "UsbAOA",
-    UsbiAP = "UsbiAP",
-    Bluetooth = "Bluetooth",
-    Lan = "Lan",
-    CloudPRNT = "CloudPRNT",
-    WebPRNT = "WebPRNT",
-    SMCS = "SMCS"
-}
+import * as _new from "./spooler/SpoolJobReceivedInterface";
+/** @deprecated Import `SpoolJobReceivedInterface` from 'react-native-star-io10' instead. */
+export import SpoolJobReceivedInterface = _new.SpoolJobReceivedInterface;

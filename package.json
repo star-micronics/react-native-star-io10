@@ -1,13 +1,9 @@
 {
   "name": "react-native-star-io10",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "description": "react-native-star-io10 is a library for supporting application development for Star Micronics devices.",
-  "main": "index.ts",
+  "main": "index.js",
   "types": "index.d.ts",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "clean": "rimraf node_modules && rimraf yarn.lock && rimraf package-lock.json && rimraf ios/Pods && rimraf ios/Podfile.lock && rimraf ios/build && rimraf android/app/build"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/star-micronics/react-native-star-io10.git",
@@ -40,7 +36,18 @@
     "react-native": "*"
   },
   "devDependencies": {
-    "react": "19.2.3",
-    "react-native": "^0.87.1"
+    "@eslint/js": "^9.34.0",
+    "eslint": "^9.34.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-sort-keys-fix": "^1.1.2",
+    "globals": "^16.3.0",
+    "jiti": "^2.5.1",
+    "madge": "^8.0.0",
+    "prettier": "3.9.9",
+    "typescript-eslint": "^8.41.0",
+    "react": "19.3.0",
+    "react-native": "^0.88.0"
   }
 }

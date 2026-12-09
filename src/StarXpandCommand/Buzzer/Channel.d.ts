@@ -1,6 +1,3 @@
-export declare enum Channel {
-    No1 = "No1",
-    No2 = "No2",
-    No3 = "No3",
-    No4 = "No4"
-}
+import * as _new from "../../star-xpand-command/buzzer/Channel";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.Buzzer.Channel` instead. */
+export import Channel = _new.Channel;

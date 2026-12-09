@@ -1,23 +1,3 @@
-export declare enum StarIO10ErrorCode {
-    None = 0,
-    DeviceHasError = 1000,
-    PrinterHoldingPaper = 1001,
-    PrintingTimeout = 1002,
-    BluetoothUnavailable = 2000,
-    NetworkUnavailable = 2001,
-    BluetoothLeDeviceIsNotPaired = 2003,
-    SpoolerIsDisabled = 3000,
-    SpoolerBufferIsNotEnough = 3001,
-    SpoolerJobIdNotExists = 3002,
-    InvalidPassword = 4000,
-    NeedToChangePassword = 4001,
-    JsonFormatError = 5000,
-    StarConfigurationFormatError = 6000,
-    StarConfigurationParameterError = 6001,
-    StarConfigurationSpecifiedFileError = 6002,
-    InvalidTemplate = 7000,
-    CouldNotConnectToServer = 8000,
-    ServerUrlError = 8001,
-    ServerRequestParameterError = 8002,
-    ServerAuthenticationError = 8003
-}
+import * as _new from "./star-io10-error/StarIO10ErrorCode";
+/** @deprecated Import `StarIO10ErrorCode` from 'react-native-star-io10' instead. */
+export import StarIO10ErrorCode = _new.StarIO10ErrorCode;

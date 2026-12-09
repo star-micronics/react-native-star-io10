@@ -1,12 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { CjkCharacterType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CjkCharacterType';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { PrinterParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PrinterParameter';
-import { RuledLineParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/RuledLineParameter';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
-import { TemplateExtensionParameter } from 'react-native-star-io10/src/StarXpandCommand/TemplateExtensionParameter';
 
 export class LabelSample04_For203dpiAnd300dpi_DrinkLabel3_Template {
     static async createLabelTemplate(): Promise<string> {
@@ -19,32 +11,32 @@ export class LabelSample04_For203dpiAnd300dpi_DrinkLabel3_Template {
                 .settingPrintableArea(72.0)
                 //.settingPrintableArea(48.7)
                 .addPrinter(
-                    new PrinterBuilder()
-                        .styleCjkCharacterPriority([CjkCharacterType.Japanese])
+                    new StarXpandCommand.PrinterBuilder()
+                        .styleCjkCharacterPriority([StarXpandCommand.Printer.CjkCharacterType.Japanese])
                         .actionPrintRuledLine(
-                            new RuledLineParameter(72.0)
+                            new StarXpandCommand.Printer.RuledLineParameter(72.0)
                                 .setThickness(0.1)
                         )
                         .actionPrintText(
                             "No.${order_number}(${item_number}/${number_of_items}) ${datetime}\n"
                         )
                         .actionPrintRuledLine(
-                            new RuledLineParameter(72.0)
+                            new StarXpandCommand.Printer.RuledLineParameter(72.0)
                                 .setThickness(0.1)
                         )
                         .add(
-                            new PrinterBuilder()
+                            new StarXpandCommand.PrinterBuilder()
                                 .styleBold(true)
-                                .styleMagnification(new MagnificationParameter(2, 2))
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                 .actionPrintText(
                                     "${product_name}\n"
                                 )
                         )
                         .add(
-                            new PrinterBuilder(
-                                new PrinterParameter()
+                            new StarXpandCommand.PrinterBuilder(
+                                new StarXpandCommand.Printer.PrinterParameter()
                                     .setTemplateExtension(
-                                        new TemplateExtensionParameter()
+                                        new StarXpandCommand.TemplateExtensionParameter()
                                             .setEnableArrayFieldData(true)
                                     )
                             )
@@ -54,17 +46,17 @@ export class LabelSample04_For203dpiAnd300dpi_DrinkLabel3_Template {
                                 )
                         )
                         .actionPrintRuledLine(
-                            new RuledLineParameter(72.0)
+                            new StarXpandCommand.Printer.RuledLineParameter(72.0)
                                 .setThickness(0.1)
                         )
                         .actionPrintText(
                             "${note}\n"
                         )
-                        .styleAlignment(Alignment.Right)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Right)
                         .actionPrintText(
                             "No:${number}\n"
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

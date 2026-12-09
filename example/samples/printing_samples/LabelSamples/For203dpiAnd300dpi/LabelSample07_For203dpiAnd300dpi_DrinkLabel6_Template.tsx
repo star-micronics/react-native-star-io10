@@ -1,12 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { MagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/MagnificationParameter';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { BaseMagnification } from 'react-native-star-io10/src/StarXpandCommand/Printer/BaseMagnification';
-import { BaseMagnificationParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/BaseMagnificationParameter';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { PrinterParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PrinterParameter';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
-import { TemplateExtensionParameter } from 'react-native-star-io10/src/StarXpandCommand/TemplateExtensionParameter';
 
 export class LabelSample07_For203dpiAnd300dpi_DrinkLabel6_Template {
     static async createLabelTemplate(): Promise<string> {
@@ -19,30 +11,30 @@ export class LabelSample07_For203dpiAnd300dpi_DrinkLabel6_Template {
                 .settingPrintableArea(48.0)
                 //.settingPrintableArea(48.7)
                 .addPrinter(
-                    new PrinterBuilder()
+                    new StarXpandCommand.PrinterBuilder()
                         // By setting the base print size of text to x1.5 for 300dpi,
                         // you can print text at the same size as 203dpi.
-                        //.styleBaseMagnification(new BaseMagnificationParameter().setText(BaseMagnification.X1_5))
-                        .styleAlignment(Alignment.Center)
+                        //.styleBaseMagnification(new StarXpandCommand.Printer.BaseMagnificationParameter().setText(StarXpandCommand.Printer.BaseMagnification.X1_5))
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                         .styleLineSpace(1.0)
                         .add(
-                            new PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(1, 2))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 2))
                                 .actionPrintText(
                                     "${order_types}${order_types_detail}\n"
                                 )
                         )
                         .add(
-                            new PrinterBuilder()
-                                .styleMagnification(new MagnificationParameter(2, 2))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(2, 2))
                                 .actionPrintText(
                                     "#${order_number%04d}\n"
                                 )
                         )
                         .add(
-                            new PrinterBuilder()
+                            new StarXpandCommand.PrinterBuilder()
                                 .styleInvert(true)
-                                .styleMagnification(new MagnificationParameter(1, 2))
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 2))
                                 .actionPrintText(
                                     "${number}\n" // ?
                                 )
@@ -54,17 +46,17 @@ export class LabelSample07_For203dpiAnd300dpi_DrinkLabel6_Template {
                             "--------------------------------\n"
                         )
                         .add(
-                            new PrinterBuilder()
-                                .styleAlignment(Alignment.Left)
-                                .styleMagnification(new MagnificationParameter(1, 2))
+                            new StarXpandCommand.PrinterBuilder()
+                                .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
+                                .styleMagnification(new StarXpandCommand.MagnificationParameter(1, 2))
                                 .actionPrintText(
                                     "${product_name}\n"
                                 )
                                 .add(
-                                    new PrinterBuilder(
-                                        new PrinterParameter()
+                                    new StarXpandCommand.PrinterBuilder(
+                                        new StarXpandCommand.Printer.PrinterParameter()
                                             .setTemplateExtension(
-                                                new TemplateExtensionParameter()
+                                                new StarXpandCommand.TemplateExtensionParameter()
                                                     .setEnableArrayFieldData(true)
                                             )
                                     )
@@ -77,7 +69,7 @@ export class LabelSample07_For203dpiAnd300dpi_DrinkLabel6_Template {
                         .actionPrintText(
                             "--------------------------------\n"
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

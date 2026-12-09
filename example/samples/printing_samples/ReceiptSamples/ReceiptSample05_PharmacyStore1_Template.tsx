@@ -1,15 +1,4 @@
 import { StarXpandCommand } from 'react-native-star-io10';
-import { Alignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/Alignment';
-import { BarcodeParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/BarcodeParameter';
-import { BarcodeSymbology } from 'react-native-star-io10/src/StarXpandCommand/Printer/BarcodeSymbology';
-import { CutType } from 'react-native-star-io10/src/StarXpandCommand/Printer/CutType';
-import { ImageParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/ImageParameter';
-import { PrinterParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/PrinterParameter';
-import { TextAlignment } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextAlignment';
-import { TextParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextParameter';
-import { TextWidthParameter } from 'react-native-star-io10/src/StarXpandCommand/Printer/TextWidthParameter';
-import { PrinterBuilder } from 'react-native-star-io10/src/StarXpandCommand/PrinterBuilder';
-import { TemplateExtensionParameter } from 'react-native-star-io10/src/StarXpandCommand/TemplateExtensionParameter';
 
 export class ReceiptSample05_PharmacyStore1_Template {
     static async createReceiptTemplate(): Promise<string> {
@@ -19,13 +8,13 @@ export class ReceiptSample05_PharmacyStore1_Template {
             new StarXpandCommand.DocumentBuilder()
                 .settingPrintableArea(72.0)
                 .addPrinter(
-                    new PrinterBuilder()
-                        .styleAlignment(Alignment.Center)
+                    new StarXpandCommand.PrinterBuilder()
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                         .styleLineSpace(3.0)
                         .actionPrintImage(
-                            new ImageParameter("logo_01.png", 300)
+                            new StarXpandCommand.Printer.ImageParameter("logo_01.png", 300)
                         )
-                        .styleAlignment(Alignment.Left)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                         .actionPrintText(
                             "I'm ${staff_name}, Thank you for allowing me to serve you today.\n"
                         )
@@ -34,28 +23,28 @@ export class ReceiptSample05_PharmacyStore1_Template {
                             "  270               10    9288   09136  027\n"
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Center)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                         .actionPrintText(
                             "RFN# ${rfn}\n"
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Left)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                         .add(
-                            new PrinterBuilder(
-                                new PrinterParameter()
+                            new StarXpandCommand.PrinterBuilder(
+                                new StarXpandCommand.Printer.PrinterParameter()
                                     .setTemplateExtension(
-                                        new TemplateExtensionParameter()
+                                        new StarXpandCommand.TemplateExtensionParameter()
                                             .setEnableArrayFieldData(true)
                                     )
                             )
                                 .actionPrintText(
                                     "${item_list.mark}",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(2)
                                 )
                                 .actionPrintText(
                                     "${item_list.name}",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(27)
                                 )
                                 .actionPrintText(
@@ -63,30 +52,30 @@ export class ReceiptSample05_PharmacyStore1_Template {
                                 )
                                 .actionPrintText(
                                     "${item_list.quantity}",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             2,
-                                            new TextWidthParameter()
-                                                .setAlignment(TextAlignment.Right)
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                         )
                                 )
                                 .actionPrintText(
                                     "${item_list.tax_mark}",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(2)
                                 )
                                 .actionPrintText(
                                     "${item_list.price%.2f}",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(
                                             8,
-                                            new TextWidthParameter()
-                                                .setAlignment(TextAlignment.Right)
+                                            new StarXpandCommand.Printer.TextWidthParameter()
+                                                .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                         )
                                 )
                                 .actionPrintText(
                                     "${item_list.remarks}\n",
-                                    new TextParameter()
+                                    new StarXpandCommand.Printer.TextParameter()
                                         .setWidth(6)
                                 )
                         )
@@ -96,11 +85,11 @@ export class ReceiptSample05_PharmacyStore1_Template {
                         )
                         .actionPrintText(
                             "${sales_tax%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     22,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -108,30 +97,30 @@ export class ReceiptSample05_PharmacyStore1_Template {
                         )
                         .actionPrintText(
                             "${total_price%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     32,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionFeedLine(1)
                         .actionPrintText(
                             "${payment_method}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     30,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Center)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Center)
                                 )
                         )
                         .actionPrintText(
                             "${payment_amount%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     12,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -139,11 +128,11 @@ export class ReceiptSample05_PharmacyStore1_Template {
                         )
                         .actionPrintText(
                             "${cash_back%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     28,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionFeedLine(1)
@@ -152,11 +141,11 @@ export class ReceiptSample05_PharmacyStore1_Template {
                         )
                         .actionPrintText(
                             "${mab_serving%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     23,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -164,20 +153,20 @@ export class ReceiptSample05_PharmacyStore1_Template {
                         )
                         .actionPrintText(
                             "${mfg_serving%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     27,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
                             "-----\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     48,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionPrintText(
@@ -185,21 +174,21 @@ export class ReceiptSample05_PharmacyStore1_Template {
                         )
                         .actionPrintText(
                             "${total_serving%.2f}\n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     27,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Center)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                         .actionPrintBarcode(
-                            new BarcodeParameter("${barcode}", BarcodeSymbology.Code128)
+                            new StarXpandCommand.Printer.BarcodeParameter("${barcode}", StarXpandCommand.Printer.BarcodeSymbology.Code128)
                                 .setBarDots(1)
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Left)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                         .actionPrintText(
                             "${address}\n" +
                             "STORE\t${telephone_number}\n"
@@ -209,7 +198,7 @@ export class ReceiptSample05_PharmacyStore1_Template {
                             "F=ELIGIBLE FLEX SPEND ACCT ITEM (FSA)\n"
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Center)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                         .actionPrintText(
                             "THANK YOU\n" +
                             "FOR FASTER SERVICE, CALL IN YOUR\n" +
@@ -217,23 +206,23 @@ export class ReceiptSample05_PharmacyStore1_Template {
                             "${host_name} 24 HOURS IN ADVANCE\n"
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Left)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                         .actionPrintText(
                             "   ${date}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(24)
                         )
                         .actionPrintText(
                             "${time}    \n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     24,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Center)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Center)
                         .actionPrintText(
                             "*********************************************** \n" +
                             "YOUR OPINION COUNTS!\n" +
@@ -286,7 +275,7 @@ export class ReceiptSample05_PharmacyStore1_Template {
                             "DE LOS REGLAS DEL CONCURSO.\n"
                         )
                         .actionFeedLine(1)
-                        .styleAlignment(Alignment.Left)
+                        .styleAlignment(StarXpandCommand.Printer.Alignment.Left)
                         .actionPrintText(
                             "STAR MICRONICS #${number}\n"
                         )
@@ -306,19 +295,19 @@ export class ReceiptSample05_PharmacyStore1_Template {
                         .actionFeedLine(2)
                         .actionPrintText(
                             "   ${date}",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(24)
                         )
                         .actionPrintText(
                             "${time}    \n",
-                            new TextParameter()
+                            new StarXpandCommand.Printer.TextParameter()
                                 .setWidth(
                                     24,
-                                    new TextWidthParameter()
-                                        .setAlignment(TextAlignment.Right)
+                                    new StarXpandCommand.Printer.TextWidthParameter()
+                                        .setAlignment(StarXpandCommand.Printer.TextAlignment.Right)
                                 )
                         )
-                        .actionCut(CutType.Partial)
+                        .actionCut(StarXpandCommand.Printer.CutType.Partial)
                 )
         );
         return await builder.getCommands();

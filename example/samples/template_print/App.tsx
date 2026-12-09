@@ -16,7 +16,8 @@ import {
     InterfaceType,
     StarConnectionSettings,
     StarXpandCommand,
-    StarPrinter
+    StarPrinter,
+    Options
 } from 'react-native-star-io10';
 
 export default function App() {
@@ -90,11 +91,12 @@ export default function App() {
             }
         }
 
-        printer.template = template;
+        var printOptions = new Options.PrintOptions();
+        printOptions.template = template;
 
         try {
             await printer.open();
-            await printer.print(fieldData);
+            await printer.print(fieldData, printOptions);
 
             console.log(`Success`);
         }

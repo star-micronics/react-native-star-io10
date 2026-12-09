@@ -1,11 +1,3 @@
-import { SoundStorageArea } from './SoundStorageArea';
-export declare class DriveRegisteredSoundParameter {
-    private _area;
-    private _number;
-    private _volume;
-    get area(): SoundStorageArea;
-    get number(): number;
-    get volume(): number;
-    constructor(area: SoundStorageArea, number: number);
-    setVolume(volume: number): DriveRegisteredSoundParameter;
-}
+import * as _new from "../../star-xpand-command/melodySpeaker/DriveRegisteredSoundParameter";
+/** @deprecated Import `StarXpandCommand` from 'react-native-star-io10' and use `StarXpandCommand.MelodySpeaker.DriveRegisteredSoundParameter` instead. */
+export import DriveRegisteredSoundParameter = _new.DriveRegisteredSoundParameter;

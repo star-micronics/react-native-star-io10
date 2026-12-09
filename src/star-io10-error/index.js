@@ -1,0 +1,16 @@
+export { StarIO10Error } from "./StarIO10Error";
+export { StarIO10ArgumentError } from "./StarIO10ArgumentError";
+export { StarIO10BadResponseError } from "./StarIO10BadResponseError";
+export { StarIO10CommunicationError } from "./StarIO10CommunicationError";
+export { StarIO10IllegalDeviceStateError } from "./StarIO10IllegalDeviceStateError";
+export { StarIO10InvalidOperationError } from "./StarIO10InvalidOperationError";
+export { StarIO10InUseError } from "./StarIO10InUseError";
+export { StarIO10NotFoundError } from "./StarIO10NotFoundError";
+export { StarIO10UnknownError } from "./StarIO10UnknownError";
+export { StarIO10UnprintableError } from "./StarIO10UnprintableError";
+export { StarIO10UnsupportedModelError } from "./StarIO10UnsupportedModelError";
+export { StarIO10AuthenticationError } from "./StarIO10AuthenticationError";
+export { StarIO10ServerCommunicationError } from "./StarIO10ServerCommunicationError";
+export { StarIO10MemoryAllocationFailedError } from "./StarIO10MemoryAllocationFailedError";
+export { StarIO10ErrorCode } from "./StarIO10ErrorCode";
+export { StarIO10ErrorDetail } from "./StarIO10ErrorDetail";
