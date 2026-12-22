@@ -2,6 +2,12 @@
 
 # Change Log
 
+## 1.15.1 (2026/12/22)
+
+#### Fixed
+
+* Fixed an issue where `InputDeviceDelegate.onDataReceived` could be called repeatedly with the same data when a barcode was scanned once with an mPOP.
+
 ## 1.15.0 (2026/11/30)
 
 #### Added
